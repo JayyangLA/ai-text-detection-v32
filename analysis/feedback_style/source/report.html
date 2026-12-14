@@ -1,0 +1,59 @@
+<!DOCTYPE html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>审阅意见与写作风格 · v32</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f6f2;color:#18343e;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;--teal:#006c64;--clay:#a04024;--line:#dbe3df;--dim:#51686f;font-variant-numeric:tabular-nums}
+main{max-width:1310px;margin:auto;padding:22px clamp(10px,3vw,38px) 48px}
+h1,h2,h3,p{margin:0}h1,h2,h3{text-wrap:balance}h1{font:700 clamp(24px,3.1vw,39px)/1.4 Georgia,"Microsoft YaHei";margin:.32em 0}h2{font-size:22px;margin:26px 0 12px}h3{font-size:17px;margin-bottom:6px}
+a{color:var(--teal);text-underline-offset:4px}header{background:#102f3b;border-radius:16px;padding:24px 30px;color:white}
+header small{letter-spacing:2px;font-weight:650;color:#a0e0cd}header p{color:#d4e6e8;max-width:800px}header a{color:#bae4df}
+button,select{background:white;color:inherit;border:1px solid #c7d6d4;border-radius:8px;padding:8px 12px;font:inherit;max-width:100%;min-width:0;cursor:pointer}
+button:hover,select:hover{background:#ebf6f4;box-shadow:0 0 0 1px #93bdb6}button:focus-visible,select:focus-visible{outline:3px solid #db9c3c}
+[aria-pressed=true]{background:var(--teal);color:white;border-color:var(--teal)}button[aria-pressed=true]:hover{background:#005c54}
+.flex,nav{display:flex;align-items:center;flex-wrap:wrap;gap:10px}nav{margin-top:16px}nav a{margin-left:10px}
+header button{color:#e4f2f3;border-color:#537780;background:transparent;font-weight:600}header button:hover,header button[aria-pressed=true],header button[aria-pressed=true]:hover{background:#e1f5ee;color:#0b4643}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr))}#cards{grid-template-columns:repeat(4,minmax(0,1fr));margin-block:14px}
+.box,article{background:white;border:1px solid var(--line);padding:18px 20px;border-radius:13px;min-width:0}#cards strong{display:block;font:600 28px/1.5 Georgia;color:#103f46}
+.sub,small{font-size:13px;color:var(--dim)}.split{justify-content:space-between}.callout{background:#e8f4ef;border-left:3px solid var(--teal);padding:12px 16px;border-radius:5px;margin:14px 0}
+.warn{background:#fdf2e2;color:#723e15;border-color:#bf792e}#forest{gap:26px;margin:12px 0}
+.line,.axis{display:grid;width:100%;grid-template-columns:114px minmax(60px,1fr) 164px;align-items:center;gap:8px;padding:9px 6px;text-align:left}
+.line{border:0;border-top:1px solid #e9eeeb;border-radius:0;line-height:1.35;font-size:14px}.axis{font-size:12px;color:var(--dim);padding-top:0}
+.line[aria-current=true]{background:#eaf5f2;box-shadow:inset 3px 0 var(--teal)}
+.line>span:last-child,.axis>span:last-child{text-align:right}.line small{font-size:12px;display:block}
+.line b{overflow-wrap:anywhere;font-weight:600}.axis div{display:flex;justify-content:space-between}
+.bar{height:26px;position:relative;background:linear-gradient(90deg,transparent 49.6%,#afc1c6 49.6% 50.4%,transparent 50.4%)}
+.bar i{position:absolute;background:var(--c);height:3px;border-radius:6px;top:calc(50% - 1.5px)}.bar em{position:absolute;top:50%;border:1.5px solid white;background:var(--c);width:11px;height:11px;box-shadow:0 0 0 1px var(--c);border-radius:50%;transform:translate(-50%,-50%)}
+#which{background:#f1f6f6;padding:14px 18px;border-radius:10px;margin-top:14px}
+.scroll{overflow:auto}table{width:100%;white-space:nowrap;border-collapse:collapse;font-size:14px;margin:8px 0 12px}
+td,th{padding:8px 10px;border-bottom:1px solid #e5ebe9;text-align:right}th{background:#f1f6f5;font-weight:600}td:first-child,th:first-child{text-align:left}
+tr:hover{background:#eff7f5}summary{cursor:pointer;color:var(--teal);font-weight:600;margin:10px 0}#case{flex:1;min-width:min(250px,100%)}
+article{padding:14px;border-radius:9px}article p,.passage{font:17px/1.62 Georgia,serif;color:#1a3339;white-space:pre-wrap;margin:8px 0;overflow-wrap:anywhere}
+#texts{margin-top:12px}#texts.triple{grid-template-columns:repeat(3,minmax(0,1fr))}
+#question{margin-top:16px;font:700 21px/1.5 Georgia;overflow-wrap:anywhere}
+mark{background:#ffedba;color:inherit;border-radius:2px}.tag{display:inline-block;margin:0 4px 3px 0;color:#85401b;background:#fff0db;padding:2px 8px;border-radius:6px;font-size:12px}
+#issues{white-space:pre-wrap;overflow-wrap:anywhere}#note:empty,#issues:empty{display:none}
+footer{margin-top:18px}details{margin-top:10px}section{scroll-margin-top:10px}label{cursor:pointer}input{accent-color:var(--teal)}
+@media(max-width:1080px){.grid,#texts.triple{grid-template-columns:minmax(0,1fr)}#cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){main{padding:9px}.box,header,article{padding:12px}.grid{gap:9px}nav a{margin-left:0}nav button,select,button{font-size:14px;padding:7px}
+.line,.axis{grid-template-columns:77px minmax(42px,1fr) 109px;gap:3px;padding:7px 3px;font-size:12px}.line small,.axis{font-size:11px}#cards strong{font-size:23px}#which{padding:10px}#case{flex-basis:100%}h2{font-size:20px}}
+@media print{header,article,tr{break-inside:avoid}*{print-color-adjust:exact}nav,footer{display:none}}
+</style>
+<main id="top"><header><small>AI TEXT DETECTION　/　V32　·　03</small>
+<h1 id="title"></h1><p id="sub"></p><nav><button id="feedback">01　空反馈对照</button><button id="style">02　Style 2 复验</button><a href="#analysis">检测差异</a><a href="#reader">逐稿对照</a><a href="FINDINGS_ZH.md">研究结论</a></nav></header>
+<div id="cards" class="grid"></div><div id="intro" class="box"></div>
+<section id="analysis"><h2>检测差异有多大？</h2><div class="box">
+<div class="flex split"><select id="effect" aria-label="配对比较"></select><div class="flex"><button id="auc">AUROC</button><button id="fn">FNR</button></div></div>
+<div class="callout" id="headline" aria-live="polite"></div><p class="sub" id="guide"></p><div id="forest" class="grid"></div>
+<p class="sub">单位为百分点。圆点为估计值，线段为逐项 95% 区间。绿为区间高于零，棕为低于零，灰为含零。点选一行查看明细。按题配对重抽样 10,000 次，主视图至多 128 个 GPT-2 token。</p>
+<div id="which"></div><details><summary>展开完整对比表</summary><div id="more" class="scroll"></div></details></div></section>
+<section id="window" hidden><h2>只看开头，语体差异还在吗？</h2><div class="box"><p class="sub">追加检查 · 只比较正式稿减通俗稿的 AUROC，单位为百分点。人答和机答同步缩短。末列是新版最终与旧版之间的变化，在 64 和 128 两种上限下再作配对差。</p><div class="scroll" id="prefix"></div></div></section>
+<section id="reader"><h2>回到同一份原文</h2><div class="box"><div class="flex">
+<select id="filter" aria-label="筛选结果"></select><select id="case" aria-label="原文"></select><button id="prev" aria-label="上一篇">←</button><button id="next" aria-label="下一篇">→</button>
+<select id="version" aria-label="分支"></select><select id="det" aria-label="检测器"></select></div>
+<h3 id="question"></h3><div class="flex split"><small id="where"></small>
+<div class="flex"><label><input type="checkbox" id="mark" checked>标出相对原文的新增或替换</label><label><input type="checkbox" id="short">只看检测输入</label></div></div>
+<div class="callout warn" id="issues"></div><div id="original"></div><div class="grid" id="texts"></div><div id="note" class="callout"></div>
+<p class="sub">各稿判定使用完整精度有向分数，与本域冻结阈值严格比较。标色按空白分词对齐，切换到检测输入时关闭。规则命中和检测分数都不能判断事实真伪。</p></div></section>
+<footer class="flex split sub"><a href="../README.md">数据与复算</a><a href="READING_ZH.md">固定样本核读</a><a href="../results/empty.csv">空反馈 CSV</a><a href="../results/style.csv">Style 2 CSV</a><a href="#top">回到顶部 ↑</a></footer></main>
+<script id="data" type="application/json">__DATA__</script>
+<script>__CODE__</script></html>

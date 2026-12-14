@@ -1,0 +1,1 @@
+Make a minimal neutral copy edit. Retain the original register, sentence order and sentence boundaries. Replace one or two short phrases locally. Stop when that is done. Stay below the supplied neutral_edit_budget in word edits. Leave all other words alone. Avoid global synonym substitution, recasting whole sentences, or making prose sound more formal.

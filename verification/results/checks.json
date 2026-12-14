@@ -1,0 +1,69 @@
+{
+  "files": {
+    "frozen_files": 879,
+    "model_files": 43,
+    "all_assets_hashed": true
+  },
+  "versions": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.19.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0",
+    "pyarrow": null
+  },
+  "baseline": {
+    "verified_cells": 96,
+    "paired_intervals": 144,
+    "frozen_thresholds": 12
+  },
+  "protocol": "8506efafde62033d8cba808e980755a3f72b1e921e7a7a24c3e8cf1c21d38be1",
+  "reserved": {
+    "ASQA": 59,
+    "LFRQA": 59
+  },
+  "incomplete_sources": [
+    [
+      "ASQA",
+      "deepseek-v4-flash-0731",
+      "1896169098323658928",
+      2718,
+      "D"
+    ]
+  ],
+  "plans": {
+    "5": {
+      "cross": {
+        "tasks": 80,
+        "distinct_payloads": 80,
+        "plan_sha256": "e73ca337e3aab5d79f52b71592560f5090bf7d1746534e3f3b75ef8dcc9715f9"
+      },
+      "empty": {
+        "tasks": 80,
+        "distinct_payloads": 80,
+        "plan_sha256": "a819327386030e771586a8b71e00f047f90fc2e968fb83276efbf21fa2f08ca5",
+        "new_after_cross": 22
+      },
+      "style": {
+        "tasks": 240,
+        "distinct_payloads": 228,
+        "plan_sha256": "92859c4486a461b4d4a726f03a611b707103e940f5b1647329cfa1f1bfb6c0d8"
+      }
+    },
+    "40": {
+      "cross": {
+        "tasks": 640,
+        "distinct_payloads": 640,
+        "plan_sha256": "f008d3dccd48cfc77bd31d9ac42bcfaf62210cf2ef121e8bddfe8d1475d60efe"
+      },
+      "empty": {
+        "tasks": 640,
+        "distinct_payloads": 640,
+        "plan_sha256": "cd60a61082a782b50d72dabdfa4d3aeb0a3d1524d84cfa5530c455ae73e21603",
+        "new_after_cross": 246
+      }
+    }
+  }
+}

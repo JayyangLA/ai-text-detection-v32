@@ -1,0 +1,1 @@
+Use precise formal prose for a general audience. Express links already in the source through grammar, with complete clauses and specific verbs. Replace informal phrases locally. Prefer concise words to ornamental synonyms. Do not lengthen the argument, invent a causal link, or add a closing evaluation.

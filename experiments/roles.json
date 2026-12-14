@@ -1,0 +1,7 @@
+{
+  "planner": "qwen3.6-plus-2026-04-02",
+  "writer": "deepseek-v4-flash-0731",
+  "reviewer": "qwen3.6-plus-2026-04-02",
+  "reviser": "deepseek-v4-flash-0731",
+  "styler": "qwen3.6-plus-2026-04-02"
+}

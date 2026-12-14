@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>读懂 v32 · 用四个数字看懂交叉修订</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#19233b;background:white;font:17px/1.8 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:920px;margin:auto;padding:26px 24px 70px}h1,h2,h3{line-height:1.5;text-wrap:balance}h1{font-size:clamp(26px,4vw,37px);margin:8px 0}h2{font-size:23px;margin:40px 0 8px;padding-top:20px;border-top:2px solid #dee6f3}
+p{margin:12px 0}b,strong,a,small{color:#403990}small{font-weight:bold;letter-spacing:1px}
+aside,details{border-left:4px solid #80a6e2;padding:10px 16px;background:#f5f8ff;margin:15px 0}aside.warm{border-color:#f46f43;background:#fff8ee}
+select,button{border:1px solid #aabada;background:white;padding:7px 10px;border-radius:7px;font:inherit;color:#25376a;font-size:16px;cursor:pointer}
+button[aria-pressed=true]{background:#403990;color:white;border-color:#403990}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:16px 0}
+table{border-collapse:collapse;width:100%;text-align:center;font-size:16px}
+td,th{border:1px solid #d2dbef;padding:10px 6px}th{font-weight:600;background:#f5f8ff}
+#matrix td{font-size:19px;color:#403990;font-weight:650}
+#matrix.rows td:nth-child(3){border-left:3px dashed #80a6e2}
+#matrix.cols tr:last-child td{border-top:3px dashed #f46f43}
+#matrix.rows td:nth-child(2){border-right:0}
+#matrix.cols tr:nth-child(2) td{border-bottom:0}
+#calc{font-size:17px}summary{cursor:pointer;font-weight:bold;color:#403990}
+figure{margin:16px 0;overflow:auto}img{display:block;width:100%;min-width:710px}
+.note{font-size:15px;color:#4f5e79}a{text-underline-offset:4px}label{display:flex;gap:6px;align-items:center}
+@media(max-width:600px){main{padding:20px 13px}body{font-size:16px}td,th{padding:7px 3px}table{font-size:13px}#matrix td{font-size:16px}#calc{font-size:15px}button,select{font-size:14px}h2{font-size:21px}figure:before{content:"左右滑动查看全图";font-size:14px;color:#526380}}
+</style></head><body><main>
+<small>AI TEXT DETECTION　 /　 v32</small>
+<h1>从四个数字读懂交叉修订</h1>
+<p>先看两个模型怎样接力写出一份答案，再看同一个模型怎样改出三种写法。页面上的数字取自已有实验，切换选项即可查看其他检测器。</p>
+<a href="README.html">回到 README</a>　·　<a href="#style">直接看 Style</a>
+<h2>起点　v3 一次换了几个环节？</h2>
+<p>v3 的直接写作 D 只生成初稿。审阅修订 M 让同一个模型再审阅和修改这份初稿。把整个 M 从 Qwen 换成 DeepSeek 时，起草、审阅和修订都跟着换了。</p>
+<aside><b>为什么要拆开？</b> 假如两种模型各自写完整篇时，检测结果相差很大，要知道这种差别能否在终稿阶段产生，最直接的办法就是把同一份初稿连同同一份意见分别交给两个模型。</aside>
+<p>下面所有差值都用 AUROC 百分点表示。AUROC 为 0.90，表示从模型答案和人答中各随机抽一份时，模型答案的检测分数排在前面的概率约为 90%，同分计一半。实际检出多少份还要看阈值。</p>
+<h2>01　固定一行看修订，固定一列看来源</h2>
+<p>这里使用每个数据集的后 35 题。每格有 35 道题 × 2 个种子，共 70 份终稿，与同一组 100 份人答比较。先按默认设置算一遍，再切换比较方向。</p>
+<div class="controls"><label>数据集<select id="d"></select></label><label>检测器<select id="n"></select></label></div>
+<div class="controls"><button id="rows">横向 · 换修订模型</button><button id="cols">纵向 · 换初稿和审阅来源</button></div>
+<table id="matrix"><tr><th>初稿及审阅 ↓</th><th>Qwen 修订</th><th>DeepSeek 修订</th></tr>
+<tr><th>Qwen 来源</th><td></td><td></td></tr><tr><th>DeepSeek 来源</th><td></td><td></td></tr></table>
+<aside id="calc" aria-live="polite"></aside>
+<p class="note">四格显示 AUROC × 100，先用完整精度计算，再显示两位小数。两种差值的方向均为 Qwen 减 DeepSeek。</p>
+<p id="compare"></p>
+<p id="sample"></p>
+<details><summary>为什么把前 5 题和后 35 题分开？</summary>前 5 题用于发现现象。余下 35 题没有参与这次小试，用来检查换一批题后方向能否保持。例如 ASQA 的 Fast-GPT2 从 +9.05 变成 −1.61。两批都来自 v3 题库。计算区间时按题重抽 10,000 次，同一题的不同稿件一起抽取，主要结果再对 12 组同时计算区间。</details>
+<figure><img src="reviser.svg" alt="修订模型与来源的两种差值"></figure>
+<h2>02　拿掉建议，还能看到修订差吗？</h2>
+<p>这一问使用每域全部 40 题。原题、初稿、词数报告和修订指令都保留。320 份初稿中，197 份原本就没有建议，直接复用对应的 394 份终稿。只需为其余 123 份重新生成 246 份终稿。</p>
+<aside id="feedback"></aside>
+<p>为什么单看有建议的初稿？原本没有建议的样本，两种条件下用的是同一份终稿，反馈差必然为零。把它们混进来，平均差值自然会变小。</p>
+<p>例如 ASQA 第 27 题，初稿写“第六集”。有了“核查是否为第五集”的建议，两个模型都改成第五集。去掉建议后，两者都保留第六集。题库给出第三集。这个例子能说明模型采纳了意见，但采纳意见和改对答案是两回事。</p>
+<h2 id="style">03　同一个模型改写，为什么仍要做两轮？</h2>
+<p>两轮都从 v3 的 D 和 M 出发，统一由 Qwen 分别改成中性、正式、通俗三版。每个数据集 5 题，合计 80 个原文任务。中性版让我们看见单是再写一遍能带来多大变化。</p>
+<table><tr><th>同一份 90 词原文</th><th>中性</th><th>正式</th><th>通俗</th></tr><tr><th>Style 1</th><td>86</td><td>98</td><td><strong>127</strong></td></tr><tr><th>Style 2 最终</th><td>90</td><td>87</td><td><strong>92</strong></td></tr></table>
+<p>这道题问谁铸造了魔戒。要求是 81 至 99 词。第一轮通俗版补写了两句主题和象征意义，句子短了，全文却更长。第二轮更明确地限制篇幅与改动，新增数字、条件和语气检查，触发时只纠偏一次。</p>
+<aside class="warm"><b>分开看首次稿和最终稿，才能知道变化发生在哪一步。</b> 三稿词数都合规的任务从 10 组升到 45 组，再升到 62 组。89 份首次稿触发纠偏，44 份纠偏后仍有标记，也保留在统计中。</aside>
+<h2>04　MAGE 的反转是纠偏带来的吗？</h2>
+<p>下表默认显示 MAGE。差值按正式稿减通俗稿计算，正数表示正式稿更容易与人答区分。先看哪个阶段变号，再看输入缩短后的变化。</p>
+<div class="controls"><label>检测器<select id="sn"></select></label><button id="long">前 128 个 token</button><button id="short">前 64 个 token</button></div>
+<table><thead><tr><th>数据集</th><th>Style 1</th><th>新版首次</th><th>新版最终</th><th>最终 − 旧版</th></tr></thead><tbody id="stages"></tbody></table>
+<p class="note" id="ci"></p>
+<figure><img src="style.svg" alt="MAGE 在前 128 个 token 下的新旧对照"></figure>
+<p>图中固定展示 MAGE 的 128-token 结果。在两个数据集上，纠偏前的首次稿就已经变号。缩短人答和机答后，两轮差距都缩小了。输入上限改变时，可见内容也跟着变，所以无法单独估计句长、结尾内容和语体各自的影响。</p>
+<details><summary>师兄问起“到底证明了什么”，可以怎么回答？</summary>在这两组题和两个模型上，多数检测器对更换修订模型更敏感。Style 2 提高了篇幅合规率，但两种写法的句长差也缩小了。Style 两轮共用 10 道独立题，结果体现的是这两套改写流程的差异。</details>
+<p><a href="../cross_40/deliverables/CROSS.html">逐题看交叉修订</a>　·　<a href="../feedback_style/deliverables/INDEX.html">空反馈对照</a>　·　<a href="../feedback_style/deliverables/INDEX.html#style">逐稿看 Style</a></p>
+</main><script>
+const data=__ESTIMATES__, $=id=>document.getElementById(id);
+const fmt=v=>(v<0?'−':'')+(Math.round(Math.abs(v)*10000+1e-8)/100).toFixed(2);
+const pp=v=>(v>1e-10?'+':'')+fmt(v), ci=a=>'['+a.map(pp).join(', ')+']';
+const opts=(id,obj)=>Object.keys(obj).forEach(s=>$(id).add(new Option(s,s)));
+opts('d',data);opts('n',data.ASQA);opts('sn',data.ASQA);$('sn').value='MAGE';
+let rows=true,len=128;
+function cross(){
+ const d=$('d').value,n=$('n').value,z=data[d][n],[a,b,c,e]=z.values;
+ const r=(a-b+c-e)/2,s=(a+b-c-e)/2;
+ $('matrix').className=rows?'rows':'cols';
+ $('rows').setAttribute('aria-pressed',rows);$('cols').setAttribute('aria-pressed',!rows);
+ document.querySelectorAll('#matrix td').forEach((t,i)=>t.textContent=fmt(z.values[i]));
+ const vals=rows?[[a,b],[c,e]]:[[a,c],[b,e]];
+ $('calc').className=rows?'':'warm';
+ $('calc').innerHTML=vals.map(([x,y],i)=>'固定 '+['Qwen','DeepSeek'][i]+(rows?' 初稿及意见':' 修订')+'　'+fmt(x)+' − '+fmt(y)+' ≈ '+pp(x-y)).join('<br>')+'<br><b>两项取平均，'+(rows?'修订差为 '+pp(r):'来源差为 '+pp(s))+' 个百分点。</b>';
+ $('compare').textContent=d+' · '+n+'　修订差 '+pp(r)+'，来源差 '+pp(s)+'。比较绝对值，'+(Math.abs(r)>Math.abs(s)?'换修订模型':'换初稿及审阅来源')+'的变化幅度更大。';
+ $('sample').textContent='修订差在前 5 题为 '+pp(z.pilot)+'，后 35 题为 '+pp(r)+'。后 35 题的同时 95% 区间为 '+ci(z.ci)+(z.ci[0]>0?'，整个区间都高于零。':'，区间包含零。');
+ $('feedback').innerHTML='<b>'+d+' · '+n+'</b><br>比较两个修订模型，保留建议时修订差为 '+pp(z.keep)+'，清空后为 '+pp(z.cleared)+'。<br>固定修订模型，只看原本有建议的稿件，保留建议减清空建议的平均差为 '+pp(z.active)+' 个百分点。';
+}
+function style(){
+ const n=$('sn').value;
+ $('long').setAttribute('aria-pressed',len===128);$('short').setAttribute('aria-pressed',len===64);
+ $('stages').innerHTML=Object.keys(data).map(d=>'<tr><th>'+d+'</th>'+['old','first','final','shift'].map(k=>'<td>'+pp(data[d][n].style[k+len].estimate)+'</td>').join('')+'</tr>').join('');
+ $('ci').textContent='最终减旧版的逐项 95% 区间　'+Object.keys(data).map(d=>d+' '+ci(data[d][n].style['shift'+len].ci95)).join('　');
+}
+$('rows').onclick=()=>{rows=true;cross()};$('cols').onclick=()=>{rows=false;cross()};
+$('long').onclick=()=>{len=128;style()};$('short').onclick=()=>{len=64;style()};
+$('sn').onchange=style;$('d').onchange=$('n').onchange=cross;cross();style();
+</script></body></html>

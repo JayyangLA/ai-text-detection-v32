@@ -1,0 +1,39 @@
+{
+  "mode": "offline_identity_control",
+  "stage_checks": 1920,
+  "network": false,
+  "started": "2026-12-13T02:20:42.691305+00:00",
+  "pilot": {
+    "cross": {
+      "assignments": 80,
+      "score_checks": 480,
+      "max_error": 0.0,
+      "blind": {
+        "single": 120,
+        "pair": 80
+      }
+    },
+    "style": {
+      "assignments": 240,
+      "score_checks": 1440,
+      "max_error": 0.0,
+      "blind": {
+        "single": 320,
+        "pair": 240
+      }
+    },
+    "empty": {
+      "assignments": 80,
+      "score_checks": 480,
+      "max_error": 0.0,
+      "blind": {
+        "single": 120,
+        "pair": 80
+      }
+    }
+  },
+  "device": "cuda",
+  "simulated_calls": 342,
+  "reused": 58,
+  "finished": "2026-12-13T02:21:44.653697+00:00"
+}

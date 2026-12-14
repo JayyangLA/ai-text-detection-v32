@@ -1,0 +1,1 @@
+Use a formal written register for an educated general reader. Prefer precise vocabulary, complete clauses, and explicit grammatical relationships. Avoid contractions and colloquialisms. Do not pad the paragraph or introduce new terminology.

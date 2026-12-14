@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v32 · 多模型协作与 Style 小试</title>
+<style>
+:root{--ink:#162e3c;--dim:#516671;--paper:#f6f7f4;--teal:#006e69;--rust:#b34624;--line:#dce3e3}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+main{max-width:1270px;margin:0 auto;padding:26px 28px 65px}
+header{padding:23px 32px 26px;background:#122f3d;border-radius:20px;color:white}
+header small{color:#8ae1cc;letter-spacing:1.6px}header a{color:#ccefe7}
+h1{margin:6px 0;font-size:clamp(23px,3vw,37px);font-weight:680;letter-spacing:-.03em}
+h2{margin:32px 0 10px;font-weight:660;font-size:23px}h2 b{font-size:13px;letter-spacing:1px;color:var(--teal);margin-right:10px}
+h3{font-size:16px;margin:0 0 8px}p{margin:6px 0 10px}small,.sub{font-size:13px;color:var(--dim)}a{color:#006467;text-underline-offset:4px}
+nav,.filters,.flex,.group{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+nav{gap:18px;margin-top:10px;font-size:14px}
+.group{gap:4px;background:#edf1f0;padding:4px;border-radius:10px}
+button,select{font:inherit;cursor:pointer;max-width:100%;background:white;color:var(--ink);border:1px solid #cbd6d9;padding:7px 12px;border-radius:7px}
+button{background:transparent;border:0;padding:6px 13px;font-weight:550}button[aria-pressed=true]{color:white;background:var(--teal)}
+button:focus-visible,select:focus-visible{outline:3px solid #e3ad52}
+.cards,.grid,.stories{display:grid;grid-template-columns:1fr 1fr;gap:14px}.cards{grid-template-columns:repeat(4,1fr);margin:14px 0}.stories{grid-template-columns:repeat(3,minmax(0,1fr))}
+.cards div,.surface{background:white;border:1px solid var(--line);border-radius:14px;padding:15px 19px;min-width:0}
+.cards strong{display:block;font-family:Georgia,serif;font-size:30px;line-height:1.3}
+.note{padding:8px 14px;border-left:3px solid #c18934;background:#fcf7eb;margin-top:10px;overflow-wrap:anywhere}
+#forest{column-gap:32px}.axis span:last-child{line-height:1.35}.row small{font-size:12px}
+.take{font-size:17px;font-weight:550;margin:15px 0 6px}.grid{margin:16px 0}.domain{padding:12px 0 2px;min-width:0}
+.domain h3{color:#00645e;letter-spacing:.7px}
+.axis,.row{display:grid;grid-template-columns:110px minmax(110px,1fr) 159px;align-items:center;gap:6px;min-height:43px}
+.row{border-top:1px solid #edf1f1;font-size:13px}.row span:last-child{text-align:right}.row b{font-weight:560}.axis{font-size:12px;color:var(--dim);min-height:25px}
+.axis span:last-child{text-align:right}.ruler{display:flex;justify-content:space-between}
+.track{position:relative;height:30px;background:linear-gradient(to right,transparent 49.6%,#a4b8b8 49.7% 50.3%,transparent 50.4%)}
+.range,.point{position:absolute;top:50%;background:var(--color);border-radius:20px;transform:translateY(-50%);height:3px}.point{width:10px;height:10px;border:1.5px solid white;transform:translate(-50%,-50%);box-shadow:0 0 0 1px var(--color)}
+.legend{display:inline-block;width:9px;height:9px;border-radius:100%;margin:0 3px 0 7px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
+th,td{text-align:right;padding:9px 10px;border-bottom:1px solid #e7eceb}td:first-child,th:first-child{text-align:left}
+th{color:var(--dim);font-weight:560;background:#f4f7f6}tbody tr:hover{background:#f4faf9}
+details{margin:15px 0}summary{cursor:pointer;color:var(--teal);font-weight:550}details .scroll{margin-top:8px}
+.story{background:white;border:1px solid var(--line);border-radius:11px;padding:15px;min-width:0;display:flex;flex-direction:column}
+.annotation{color:#24545a;background:#eff7f5;border-radius:7px;font-size:14px;padding:10px 12px;margin-top:auto}
+.annotation b{font-size:12px;color:#00645e;display:block}
+.story h3{color:var(--teal)}.story p{font:17px/1.56 Georgia,serif;overflow-wrap:anywhere;white-space:pre-wrap}
+#qtitle{font: bold 20px/1.5 Georgia,serif;margin:12px 0}.tag{background:#e5f4ef;color:#00645e;border-radius:6px;padding:2px 7px;font-size:12px}
+.warn{background:#fff1e7;color:#97390e}.floater{margin:16px 0}
+#shortview label{display:inline-flex;align-items:center;gap:5px}input{accent-color:var(--teal)}.split{justify-content:space-between}
+footer{margin:23px 0;color:var(--dim)}footer a{margin-right:10px}section{scroll-margin-top:10px}
+@media(max-width:1060px){.grid{grid-template-columns:1fr}.stories{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){main{padding:12px 10px 36px}.surface,.cards div,header{padding:12px}.cards{gap:8px}.cards strong{font-size:24px}
+.row,.axis{grid-template-columns:86px 1fr 105px;gap:4px;font-size:12px}.row small{display:block;font-size:11px}.row b{overflow-wrap:anywhere}button{padding:6px 10px}
+nav{gap:8px}select{width:100%}.filters{gap:7px}.ruler{font-size:10px}.group{gap:1px}}
+@media print{.filters,nav,footer{display:none}.surface,.story{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><main id="top">
+<header><small>AI TEXT DETECTION　 /　 V32　 •　 PILOT 05</small>
+<h1>谁写终稿，怎样写？</h1>
+<p>ASQA 与 LFRQA 各 5 题，每题用两个随机种子。先比较谁负责修订，再看同一答案换种写法会怎样。</p>
+<nav><a href="#effects">检测差异</a><a href="#checks">质量核验</a><a href="#prefix">短前缀复查</a><a href="#texts">逐题阅读</a></nav>
+</header>
+<div class="cards" id="cards"></div>
+<section id="effects"><h2><b>01</b>检测器对写作阶段和风格的响应</h2>
+<div class="surface">
+<div class="filters split">
+<div class="group" id="routes"><button value="cross">交叉修订</button><button value="style">Style</button></div>
+<select id="effect" aria-label="选择对比项"></select>
+<div class="group" id="metrics"><button value="auroc">AUROC</button><button value="fnr">FNR</button></div>
+</div>
+<div id="summary" class="take" aria-live="polite"></div>
+<div id="guide" class="sub"></div>
+<div id="forest" class="grid"></div>
+<div class="sub">单位为百分点，圆点为估计值，横线为 95% 区间。<i class="legend" style="background:var(--teal)"></i>高于零<i class="legend" style="background:var(--rust)"></i>低于零<i class="legend" style="background:#748693"></i>含零。两域共用横轴。</div>
+<details><summary>查看四个版本的原始指标与差距</summary>
+<p class="sub" id="rawHint"></p><div class="scroll" id="rawTable"></div></details>
+<details><summary>稳定性检查 · 分种子、逐题删除、各题贡献</summary>
+<p class="sub">删题时去掉该题的全部机器文本，固定 100 份人答。Q1 至 Q5 表示各题贡献，五题均值等于图中的点估计。按种子单算会减少重复数。</p>
+<div class="scroll" id="loo"></div></details>
+<div class="note">每域只有 5 道独立问题。区间按题配对重抽 10,000 次，未校正多重比较。每题的两个种子一起抽取。</div>
+</div></section>
+<section id="checks"><h2><b>02</b>全文改动与输入覆盖</h2>
+<div class="surface"><div class="scroll" id="quality"></div>
+<p class="sub">相对原稿的词级编辑距离除以两稿较长的词数。ARI 为英文可读性指数，数值高通常对应更复杂的表达。数字变化只标出字面差异。±10% 是 Style 的目标，对交叉修订仅作描述。</p>
+<div id="qcnotes"></div>
+<p><a href="CONTENT_AUDIT_ZH.md">阅读固定样本的逐题核读记录</a></p>
+</div></section>
+<section id="prefix"><h2><b>03</b>只看前 64 个 token，方向会变吗？</h2>
+<div class="surface"><div class="scroll" id="shortTable"></div>
+<p class="sub" id="shortNotes"></p>
+<p class="sub">主视图取前至多 128 个 GPT-2 tokens。短视图同步重评两域人答，展示 AUROC 差值及其变化。阈值只适用于主视图。</p></div></section>
+<section id="texts"><h2><b>04</b>逐题阅读 · 全文与检测输入</h2>
+<div class="surface">
+<div class="filters">
+<select id="question" aria-label="题目"></select>
+<select id="writer" aria-label="来源模型"><option value="Q">Qwen 初稿</option><option value="DS">DeepSeek 初稿</option></select>
+<select id="seed" aria-label="种子"><option>1729</option><option>2718</option></select>
+<select id="branch" aria-label="比较版本"><option value="cross">交叉修订</option><option value="D">Style · D 原稿</option><option value="M">Style · M 原稿</option></select>
+<select id="det" aria-label="检测器"></select>
+</div><div id="qtitle"></div>
+<div id="feedback" class="note floater"></div>
+<div class="flex split" id="shortview"><label><input type="checkbox" id="seen">只显示检测器输入</label><small id="threshold"></small></div>
+<div id="stories" class="stories floater"></div>
+<p class="sub">按完整精度判定，显示的有向分数经过舍入。人类测试误报率来自同一领域的 100 份人答。<a href="CONTENT_AUDIT_ZH.md">全文核读批注</a>覆盖 Qwen 初稿、种子 1729 对应的两份修订和三份 D 改写。批注由 Codex 对照原文撰写。</p></div></section>
+<footer><a href="PILOT_ZH.md">小试结论</a><a href="../../../experiments/cross/n05/deliverables/REPORT.html">交叉修订分层报告</a>
+<a href="../../../experiments/style/n05/deliverables/REPORT.html">Style 分层报告</a>
+<a href="../results/effects.csv">导出对比表</a><a href="#top">返回顶部</a></footer>
+</main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($("data").textContent),docs=["ASQA","LFRQA"],ns=Object.keys(d.names);
+const cross={"reviser_average":"修订模型 · Qwen − DeepSeek","source_average":"初稿和审阅来源 · Qwen − DeepSeek","interaction":"交互效应 · (A−B) − (C−D)","reviser_given_Q":"固定 Qwen 初稿 · A − B","reviser_given_DS":"固定 DeepSeek 初稿 · C − D","source_given_Q":"固定 Qwen 修订 · A − C","source_given_DS":"固定 DeepSeek 修订 · B − D","C - B":"交换两个模型的分工 · C − B","A - D":"同模型写作 · A − D"};
+const style={"formal - plain":"正式 − 通俗","formal - neutral":"正式 − 中性","plain - neutral":"通俗 − 中性","neutral - original":"中性 − 原文","formal - original":"正式 − 原文","plain - original":"通俗 − 原文","gap_change_neutral":"D − M 差距变化 · 中性","gap_change_formal":"D − M 差距变化 · 正式","gap_change_plain":"D − M 差距变化 · 通俗"};
+Object.assign(style,{"gap_vs_neutral_formal":"D − M 差距 · 正式相对中性","gap_vs_neutral_plain":"D − M 差距 · 通俗相对中性","generator_gap_change_neutral":"来源模型差距变化 · 中性","generator_gap_change_formal":"来源模型差距变化 · 正式","generator_gap_change_plain":"来源模型差距变化 · 通俗"});
+let route="cross",metric="auroc";
+const fmt=(x,n=2)=>Math.abs(x)<1e-10?"0":(x>0?"+":"−")+(Math.round((Math.abs(x)*100+1e-9)*10**n)/10**n).toFixed(n);
+const pct=x=>(100*x).toFixed(1)+"%";
+const interval=x=>"["+fmt(x.ci95[0])+", "+fmt(x.ci95[1])+"]";
+const rows=(heads,body)=>"<table><thead><tr>"+heads.map(h=>"<th>"+h+"</th>").join("")+"</tr></thead><tbody>"+body.map(r=>"<tr>"+r.map(v=>"<td>"+v+"</td>").join("")+"</tr>").join("")+"</tbody></table>";
+const setOptions=(id,pairs)=>$(id).replaceChildren(...Object.entries(pairs).map(([key,text])=>new Option(text,key)));
+const pressed=(id,value)=>$(id).querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.value===value)));
+function selectRoute(r){
+ route=r;setOptions("effect",r==="cross"?cross:style);pressed("routes",r);draw()
+}
+function raw(key){
+ const multi=route==="cross",idx=metric==="auroc"?0:1;
+ const generator=key.startsWith("generator_gap"),gap=generator||key.startsWith("gap_");
+ const gapLabel=generator?"Qwen 来源 − DeepSeek 来源":"D − M";
+ const heads=multi?["A · Q → Q","B · Q → DS","C · DS → Q","D · DS → DS"]:["原文","中性","正式","通俗"];
+ $("rawHint").textContent=(gap?"各版本的 "+gapLabel+"，单位为百分点。":metric==="auroc"?"各版本的 AUROC，范围为 0 到 1。":"各版本的 FNR，按本域冻结阈值计算。")+" 末列为图中所选对比的差值，单位为百分点。";
+ $("rawTable").innerHTML=rows(["数据集","检测器",...heads,"所选差值"],docs.flatMap(dom=>ns.map(n=>{
+  const cell=d[route].points[n][dom],stat=k=>cell[k][idx];
+  const values=multi?["Q>Q","Q>DS","DS>Q","DS>DS"].map(stat):["","/neutral","/formal","/plain"].map(s=>{
+   const [a,b,c,e]=["Q/D","Q/M","DS/D","DS/M"].map(k=>stat(k+s));
+   return generator?(a+b-c-e)/2:gap?(a-b+c-e)/2:(a+b+c+e)/4;
+  });
+  return [dom,d.names[n],...values.map(x=>gap?fmt(x):idx?pct(x):x.toFixed(4)),fmt(d[route].effects[dom][n][key][metric].estimate)]
+ })));
+}
+function draw(){
+ pressed("metrics",metric);
+ const key=$("effect").value;
+ raw(key);
+ const read=(dom,name)=>d[route].effects[dom][name][key][metric];
+ const stats=docs.flatMap(dom=>ns.map(n=>read(dom,n)));
+ const bound=Math.max(5,Math.ceil(Math.max(...stats.flatMap(x=>x.ci95.map(y=>Math.abs(y)*100)))/5)*5);
+ const pos=x=>Math.max(0,Math.min(100,50+5000*x/bound));
+ const positive=stats.filter(x=>x.estimate>1e-10).length,negative=stats.filter(x=>x.estimate< -1e-10).length;
+ const nozero=stats.filter(x=>x.ci95[0]>1e-10||x.ci95[1]< -1e-10).length,stable=stats.filter(x=>x.same_sign_loo).length;
+ const signs=[positive+" 组为正",negative+" 组为负",(12-positive-negative)+" 组为零"].filter(x=>!x.startsWith("0 ")).join("，");
+ $("summary").textContent=(signs.includes("，")?"12 组中，"+signs:signs.replace("组为","组均为"))+"。"+nozero+" 个区间不含零，"+stable+" 组删去任一题仍严格同号。";
+ const measured=metric==="auroc"?"AUROC":"漏检率";
+ const explain=key.includes("gap_")?"以"+(key.startsWith("generator")?"Qwen 来源减 DeepSeek 来源":"直接写作 D 减审阅修订 M")+"为有向差距，再用目标语体减"+(key.includes("vs_neutral")?"中性":"原文")+"。正值表示 "+measured+" 的有向差距增大。":key==="interaction"?"正值表示在 Qwen 初稿上更换修订器时，Q 减 DS 的 "+measured+" 差值更大。":metric==="auroc"?"正值表示左侧版本的 AUROC 更高。":"正值表示左侧漏检更多。";
+ $("guide").textContent=explain+(route==="cross"?"Q 为 Qwen，DS 为 DeepSeek。A 为 Q→Q，B 为 Q→DS，C 为 DS→Q，D 为 DS→DS。箭头前的模型负责初稿和审阅。":"固定 Qwen 改写，来源模型和工作流按相同权重汇总。");
+ $("forest").innerHTML=docs.map(dom=>'<div class="domain"><h3>'+dom+'</h3><div class="axis"><span>检测器</span><div class="ruler"><span>−'+bound+'</span><span>0</span><span>+'+bound+'</span></div><span>估计值　[95% 区间]</span></div>'+
+ ns.map(n=>{
+ const x=read(dom,n),[a,b]=x.ci95,color=a>1e-10?"var(--teal)":b< -1e-10?"var(--rust)":"#748693";
+ return '<div class="row" style="--color:'+color+'"><b>'+d.names[n]+'</b><span class="track"><i class="range" style="left:'+pos(a)+'%;width:'+(pos(b)-pos(a))+'%"></i><i class="point" style="left:'+pos(x.estimate)+'%"></i></span><span>'+fmt(x.estimate)+' <small>'+interval(x)+'</small></span></div>'
+ }).join("")+"</div>").join("");
+ $("loo").innerHTML=rows(["数据集","检测器","种子 1729","种子 2718","删题最小","删题最大","Q1","Q2","Q3","Q4","Q5"],docs.flatMap(dom=>ns.map(n=>{const x=read(dom,n);return [dom,d.names[n],...x.seed.map(v=>fmt(v)),fmt(Math.min(...x.leave_one_out)),fmt(Math.max(...x.leave_one_out)),...x.per_question.map(v=>fmt(v))]})));
+}
+function fixed(){
+ $("cards").innerHTML=[["独立题目","5 + 5"],["交叉修订","80"],["Style 改写","240"],["新增检测分数","1,920"]].map(([k,v])=>"<div><small>"+k+"</small><strong>"+v+"</strong></div>").join("");
+ $("quality").innerHTML=rows(["版本","份数","词数 ±10% 内","平均词数","平均词长","平均句长","ARI","词编辑率","数字变化","超 128 tokens"],[["cross","Q","Qwen 修订"],["cross","DS","DeepSeek 修订"],["style","neutral","中性"],["style","formal","正式"],["style","plain","通俗"]].map(([r,k,name])=>{const x=d[r].quality[k],t=x.target;return [name,x.n,x.within_10pct+" / "+x.n,t.words.toFixed(1),t.mean_word.toFixed(2),t.mean_sentence.toFixed(1),t.ari.toFixed(2),pct(x.edit),x.flags.numbers||0,x.over_128]}));
+ $("qcnotes").textContent="80 份原文中，"+d.style.aligned+" 份的三种改写都符合词数要求。12 对输入完全相同的 Style 请求有 "+d.style.repeat.same_text+" 对输出逐字相同。40 份同模型重修稿中，"+d.cross.repeat.same_text+" 份与历史 M 逐字相同。";
+ $("shortTable").innerHTML=rows(["数据集","检测器","修订器 · 128","修订器 · 64","变化与 95% 区间","正式减通俗 · 128","正式减通俗 · 64","变化与 95% 区间"],docs.flatMap(dom=>ns.map(n=>[dom,d.names[n],...["cross","style"].flatMap(r=>{const x=d.prefix[r][dom][n];return [fmt(x.main.estimate),fmt(x.short.estimate),fmt(x.difference.estimate)+" "+interval(x.difference)]})])));
+ $("shortNotes").textContent="短于 64 个 token 的人类答案有 "+d.prefix.short.people+" 份，机器答案有 "+(d.prefix.short.style+d.prefix.short.cross)+" 份。保留这些答案的全文。";
+}
+function stories(){
+ const q=$("question").value,w=$("writer").value,s=$("seed").value,n=$("det").value,c=$("branch").value;
+ const dom=docs.find(a=>d.questions[a].some(i=>i.id===q));
+ const block=d.cases[q+"/"+w+"/"+s],cutoff=d.thresholds[n][dom].threshold;
+ const issues=d.reviews[q+"/"+w+"/"+s];
+ $("feedback").hidden=c!=="cross";
+ $("feedback").textContent=issues.length?"两个模型收到相同的内容建议（模型意见，未经事实核实）。"+issues.map(t=>"「"+t.quote+"」 → "+t.suggestion).join("　"):"这份初稿没有通过校验的内容建议。两个模型均收到原问题、初稿和相同的词数报告。";
+ $("qtitle").textContent=d.questions[dom].find(i=>i.id===q).text;
+ $("threshold").textContent=d.names[n]+"　阈值 "+cutoff.toPrecision(9)+"　实际 FPR "+pct(d.thresholds[n][dom].test_fp/100);
+ const labels=c==="cross"?[["D","原始初稿"],["rev/Q","Qwen 修订"],["rev/DS","DeepSeek 修订"]]:[[c,c==="D"?"初稿":"历史 M"],[c+"/neutral","中性改写"],[c+"/formal","正式书面"],[c+"/plain","通俗说明"]];
+ $("stories").style.gridTemplateColumns=labels.length===4&&window.innerWidth>1060?"1fr 1fr":"";
+ $("stories").replaceChildren(...labels.map(([key,label])=>{
+ const item=block[key],box=document.createElement("section"),score=item.scores[n],hit=score>cutoff;
+ box.className="story";
+ const h=document.createElement("h3"),sub=document.createElement("small"),p=document.createElement("p"),badge=document.createElement("span");
+ h.textContent=label+"　";badge.textContent=hit?"检出":"漏检";badge.className=hit?"tag":"tag warn";h.append(badge);
+ const orig=block[c]?.words,delta=item.words-orig;
+ const length=c!=="cross"&&key!==c?" · "+(delta>0?"+":"")+delta+" 词"+(Math.abs(delta)*10>orig?"（超出范围）":""):"";
+ sub.textContent="有向分数 "+score.toPrecision(8)+" · 全文 "+item.words+" 词"+length+(item.text!==item.view?" · 视图有差异":"");
+ p.textContent=$("seen").checked?item.view:item.text;box.append(h,sub,p);
+ if(item.annotation){
+  const note=document.createElement("div"),title=document.createElement("b");
+  note.className="annotation";title.textContent="Codex · 全文核读";
+  note.append(title,document.createTextNode(item.annotation));box.append(note);
+ }
+ return box;
+ }));
+}
+$("routes").querySelectorAll("button").forEach(b=>b.onclick=()=>selectRoute(b.value));
+$("metrics").querySelectorAll("button").forEach(b=>b.onclick=()=>{metric=b.value;draw()});
+$("effect").onchange=draw;
+setOptions("question",Object.fromEntries(docs.flatMap(dom=>d.questions[dom].map((q,i)=>[q.id,dom+" "+(i+1)+" · "+q.title]))));
+$("question").value=d.questions.ASQA[2].id;
+setOptions("det",d.names);$("det").value="desklib";
+for (const id of ["question","writer","seed","branch","det","seen"]) $(id).onchange=stories;
+window.addEventListener("resize",stories);
+fixed();selectRoute("cross");stories();
+</script></body></html>

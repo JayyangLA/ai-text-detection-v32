@@ -1,0 +1,1 @@
+Use everyday explanatory English. Prefer short direct verbs and familiar alternatives of equal or shorter length. You may split a long sentence at an existing idea boundary, without explaining it twice. Spend the words already present. Never add a wrap-up sentence, audience address, extra advice or filler. Keep the final claim as the final claim.

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>v32 · 谁负责修订？</title>
+<style>
+:root{--navy:#12303e;--ink:#163440;--teal:#006e67;--blue:#2865a0;--line:#dce6e5;--bg:#f3f6f5;--dim:#4e6770;--warm:#9e3d21;--tint:#e6f3ef}
+*{box-sizing:border-box}body{font:15px/1.6 "Segoe UI","Microsoft YaHei",system-ui,sans-serif;color:var(--ink);background:var(--bg);margin:0;font-variant-numeric:tabular-nums}
+main{max-width:1330px;padding:26px 30px 80px;margin:auto}
+header{padding:26px 32px 24px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center;background:#112f40;border-radius:18px;color:#f7fcfc}
+h1,h2,h3,h4,p{margin:0}h1{font-size:clamp(27px,3.3vw,39px);font-weight:650;margin:6px 0;letter-spacing:-1px}
+h2{font-size:23px;margin:30px 0 10px;font-weight:650}h2 b{font-size:13px;color:var(--teal);letter-spacing:1px;margin-right:12px}h3{font-size:17px;margin:5px 0 8px}
+h4{font-size:15px}p{margin:6px 0 10px}small,.sub{color:var(--dim);font-size:13px}
+header small{color:#90dfca;letter-spacing:1.8px;font-weight:600}header p{color:#d4e5ec;max-width:605px}
+a{color:#00635d;text-underline-offset:4px}header a{color:#ceeee7;font-size:14px}nav,.flex,.group{display:flex;flex-wrap:wrap;gap:9px;align-items:center}nav{gap:18px;margin-top:14px}
+.split{justify-content:space-between}#design{display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;text-align:center;font-size:14px;align-items:center}
+#design strong{background:#254759;border:1px solid #45677a;border-radius:9px;color:white;padding:12px 6px;font-size:15px}
+#design strong.accent{background:#0d635f;border-color:#3b8a7b}
+#design span{color:#c3dbe5}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:18px 20px;min-width:0}
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:14px 0}
+.cards .card{padding:14px 18px}
+.cards strong{font:600 30px/1.3 Georgia,serif;display:block;margin-top:3px}
+button,select{color:inherit;cursor:pointer;border-radius:8px;background:white;font:inherit;padding:7px 12px;max-width:100%;min-width:0;border:1px solid #c5d5d6}
+button{font-weight:550}button:hover,select:hover{background:#e8f4f0}button:focus-visible,select:focus-visible{outline:3px solid #d69a36;outline-offset:1px}.group{padding:4px;background:#eef3f2;gap:2px;border-radius:11px}
+.group button{border:none;background:transparent;padding:6px 12px}button[aria-pressed=true]{background:var(--teal);color:white}
+.lead{font-weight:600;font-size:18px;margin:15px 0 6px}
+#forest{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin:16px 0 13px}
+.domain h3{color:var(--teal);font-weight:650;letter-spacing:.6px;font-size:16px}
+.row,.axis{display:grid;grid-template-columns:111px minmax(100px,1fr) 167px;align-items:center;gap:6px;width:100%;font-size:14px}
+.row{border:none;border-radius:0;border-top:1px solid #ebefef;text-align:left;background:transparent;padding:6px 4px;height:auto;min-height:45px;font-weight:400}
+.row.active{background:var(--tint);color:var(--ink);box-shadow:inset 3px 0 0 var(--teal)}
+.row b{font-weight:590;padding-left:3px;overflow-wrap:anywhere}
+.row span:last-child,.axis>span:last-child{text-align:right}.row small{font-size:12px}
+.axis{font-size:12px;padding:3px 4px;color:var(--dim)}
+.ruler{display:flex;justify-content:space-between}
+.line{display:block;position:relative;height:28px;background:linear-gradient(to right,transparent 49.65%,#a7b9bb 49.65% 50.35%,transparent 50.35%)}
+.line i{position:absolute;display:block;top:50%;transform:translateY(-50%);border-radius:20px;height:3px;background:var(--c)}
+.line i.dot,.line i.ring{height:10px;width:10px;transform:translate(-50%,-50%);border:1.5px solid white;box-shadow:0 0 0 1px var(--c)}
+.line i.ring{top:14%;width:7px;height:7px;box-shadow:none;border:1.6px solid #536c90;background:white}
+.legend i{display:inline-block;border-radius:10px;width:9px;height:9px;margin:0 3px 0 9px}
+.note{padding:10px 15px;background:#fdf7e9;border-left:3px solid #c18a33;border-radius:3px;margin:12px 0 0;color:#64461d}
+.two,.stories{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.stories{grid-template-columns:repeat(3,minmax(0,1fr));margin:15px 0}
+.two{margin-top:10px}.two>div{min-width:0}
+.scroll{overflow:auto}table{border-collapse:collapse;white-space:nowrap;width:100%;font-size:14px}
+td,th{text-align:right;border-bottom:1px solid #e2eaea;padding:9px 10px}td:first-child,th:first-child{text-align:left}
+th{background:#f3f7f6;font-weight:550;color:#49636c}tbody tr:hover{background:#f2f9f7}
+details{margin:14px 0 0}summary{cursor:pointer;color:var(--teal);font-weight:600}details .scroll{margin-top:10px}
+#detail{margin-top:14px;background:#f6f9f8;border-radius:11px;padding:14px 18px;scroll-margin:15px}
+#detail th{background:#e9f0ee}#detail h3{margin-top:0}.pill{display:inline-block;font-size:12px;color:var(--teal);padding:2px 8px;border-radius:6px;background:var(--tint)}
+#qlist{flex:1;min-width:165px}#qtitle{font:bold 21px/1.45 Georgia,serif;margin:16px 0 10px;overflow-wrap:anywhere}
+.story{border:1px solid var(--line);border-radius:10px;padding:14px;min-width:0;background:white}
+.story p{overflow-wrap:anywhere;font:17px/1.6 Georgia,serif;white-space:pre-wrap}
+.story h3{color:var(--teal)}.warn{color:var(--warm);background:#ffefe3}
+#feedback{white-space:pre-wrap;overflow-wrap:anywhere}input{accent-color:var(--teal)}label{display:inline-flex;gap:5px;align-items:center}
+footer{margin-top:22px}section{scroll-margin-top:12px}.topline{align-items:baseline}
+@media(max-width:1090px){#forest{grid-template-columns:1fr;gap:14px}.two{grid-template-columns:1fr}.stories{grid-template-columns:1fr}.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:840px){header{grid-template-columns:1fr;gap:10px}#design{max-width:520px}#design strong{padding:7px}.flex{gap:7px}#qlist{flex-basis:100%}}
+@media(max-width:620px){main{padding:10px 9px 42px}.card,header,.cards .card,#detail{padding:12px}h2{font-size:20px}.cards{gap:8px}.cards strong{font-size:25px}
+.row,.axis{grid-template-columns:80px minmax(40px,1fr) 107px;gap:4px;font-size:12px}.row small{display:block;font-size:11px}.axis{font-size:11px}button,.group button,select{padding:5px 8px;font-size:14px}.ruler{font-size:10px}.lead{font-size:16px}
+#design, #design strong{font-size:12px}nav{gap:10px}#effect{width:100%}}
+#dots{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:5px;margin-top:10px}
+#dots button{padding:6px 2px;font-size:13px;line-height:1.55;font-variant-numeric:tabular-nums}
+#dots button:hover,#dots button[aria-current=true]{outline:2px solid #254759;outline-offset:-2px}
+#dots span{display:block;font-size:11px;font-weight:400}
+#quick{margin:0 0 14px;max-width:100%}
+@media print{nav,.filters,footer{display:none}header,.card,.story{break-inside:avoid}*{print-color-adjust:exact}}
+</style></head>
+<body><main id="top">
+<header><div><small>AI TEXT DETECTION　 /　 V32</small>
+<h1>同一份初稿，谁来修订？</h1>
+<p>初稿和审阅意见保持不变，每份初稿分别交给两个模型。先看每域后 35 题的结果，再对照原先的 5 题。</p>
+<nav><a href="#effectPanel">修订差异</a><a href="#replication">样本与视图</a><a href="#quality">全文质量</a><a href="#examples">逐题核读</a></nav></div>
+<div id="design"><span>初稿与审阅 ↓</span><span>Q 修订</span><span>DS 修订</span><span>Qwen</span><strong>A　Q → Q</strong><strong class="accent">B　Q → DS</strong><span>DeepSeek</span><strong>C　DS → Q</strong><strong class="accent">D　DS → DS</strong></div></header>
+<div class="cards" id="cards"></div>
+<section id="effectPanel"><h2><b>01</b>哪个阶段的影响更大？</h2>
+<div class="card">
+<div class="flex filters split"><div class="group" id="groups"><button value="rest">后 35 题</button><button value="pilot">前 5 题</button><button value="all">合并 40 题</button></div>
+<select id="effect" aria-label="选择对比"></select><div class="group" id="metrics"><button value="auroc">AUROC</button><button value="fnr">FNR</button></div></div>
+<p id="headline" class="lead" aria-live="polite"></p><div class="sub" id="guide"></div>
+<div id="forest"></div>
+<div class="sub legend">单位为百分点。实点为估计值，横线为逐项 95% 区间，空心点为前 5 题估计。<i style="background:var(--teal)"></i>高于零<i style="background:var(--warm)"></i>低于零<i style="background:#6a7f91"></i>含零。</div>
+<div class="note" id="family"></div>
+<div id="detail"><div class="flex split"><h3 id="which"></h3><small>点选图中任一检测器可切换细节</small></div>
+<div class="two"><div class="scroll" id="raw"></div><div id="recap"></div></div></div>
+<details id="perQuestion"><summary>逐题查看差值，点击题号跳到原文</summary>
+<p class="sub" id="byTitle"></p><div id="dots"></div>
+<p class="sub">沿用图中选定的指标和对比。每格把该题的两个种子等权平均，AUROC 以本域 100 份人答为参照。所有格子的均值等于图中的点估计。单位为百分点。★ 表示该题有固定样本核读记录。</p></details>
+<details><summary>按种子拆分、逐题删除与方向计数</summary><p class="sub">每题贡献先平均同一题的两个种子。删题固定人答，去掉该题全部机器版本。题数为此数据集内贡献的正、零、负计数。</p><div class="scroll" id="stable"></div></details>
+<details><summary>比较修订差与来源差的大小</summary><p class="sub">R 为修订差，S 为来源差。若 R−S 与 R+S 都为正，则 R 大于 |S|。以下按上方所选样本和指标计算，两项相互关联。</p><div class="scroll" id="dominate"></div></details>
+</div></section>
+<section id="replication"><h2><b>02</b>换一批题，或只看开头，结论怎样变？</h2>
+<div class="card"><h3 id="popTitle"></h3>
+<p class="sub">此表固定比较两批题。合并值包含小试。两批分别重抽机器问题和对应人答，共享同一批重抽的人答参照。变化为后 35 题减前 5 题，单位为百分点。</p>
+<div class="scroll" id="pop"></div>
+<details open><summary>输入从 128 缩到 64 个 token · 仅看 AUROC</summary>
+<p class="sub" id="viewNote"></p><div class="scroll" id="views"></div></details></div></section>
+<section id="quality"><h2><b>03</b>修订后的文字和内容</h2>
+<div class="card"><h3 id="qcTitle"></h3><div class="scroll" id="qc"></div><p class="sub" id="qcNote"></p>
+<details><summary>按初稿来源和审阅意见分层</summary>
+<p class="sub" id="adviceTitle"></p>
+<p class="sub">在每份初稿内计算 Qwen 减 DeepSeek 的修订差。分层由原始审阅结果决定。带意见的初稿和不带意见的初稿可能存在内容差异，这里只能描述组内差值。</p>
+<div class="scroll" id="advice"></div></details></div></section>
+<section id="examples"><h2><b>04</b>回到原题和两份终稿</h2><div class="card">
+<select id="quick" class="filters" aria-label="跳至带批注的初稿"></select>
+<div class="flex filters"><select id="dataset" aria-label="数据集"><option>ASQA</option><option>LFRQA</option></select>
+<select id="qlist" aria-label="问题与题序"></select><select id="writer" aria-label="来源模型"><option value="Q">Qwen 初稿</option><option value="DS">DeepSeek 初稿</option></select><select id="seed" aria-label="种子"><option>1729</option><option>2718</option></select><select id="det" aria-label="检测器"></select></div>
+<div id="qtitle"></div><div class="flex split"><label><input type="checkbox" id="visible">只显示主视图输入</label><small id="cutoff"></small></div>
+<div class="note" id="feedback"></div><div class="stories" id="stories"></div><p id="reading"></p>
+<p class="sub">检出条件为完整有向分数严格高于本域阈值。文字来自模型，意见也可能有误。<a href="READING_ZH.md">查看固定样本核读记录</a>。</p></div></section>
+<footer><nav><a href="FINDINGS_ZH.md">中文结论</a><a href="../../../experiments/cross/rest35/deliverables/REPORT.html">后 35 题分层报告</a><a href="../../../experiments/cross/n40/deliverables/REPORT.html">40 题分层报告</a><a href="../results/contrasts.csv">对比数据 CSV</a><a href="#top">返回顶部</a></nav></footer></main>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+const $=id=>document.getElementById(id),d=JSON.parse($('data').textContent);
+const R='reviser_average',S='source_average',domains=['ASQA','LFRQA'],names=Object.keys(d.names);
+const E={[R]:['修订模型 · Qwen − DeepSeek','R = [(A − B) + (C − D)] / 2。对两种来源等权。'],[S]:['初稿与审阅来源 · Qwen − DeepSeek','S = [(A − C) + (B − D)] / 2。初稿和审阅意见随来源同时变化。'],interaction:['交互 · (A − B) − (C − D)','正值表示修订差在 Qwen 初稿上更大。'],reviser_given_Q:['固定 Qwen 初稿 · A − B','初稿和审阅意见相同。'],reviser_given_DS:['固定 DeepSeek 初稿 · C − D','初稿和审阅意见相同。'],source_given_Q:['固定 Qwen 修订 · A − C','交换初稿与审阅来源。'],source_given_DS:['固定 DeepSeek 修订 · B − D','交换初稿与审阅来源。'],'C - B':['交换两模型分工 · C − B','修订差减去来源差。'],'A - D':['同一模型完成 · A − D','修订差加上来源差。']};
+let g='rest',m='auroc',dom='ASQA',det='desklib';
+const labels={rest:'每域后 35 题',all:'每域合并 40 题',pilot:'每域前 5 题'};
+const sets=(key,obj)=>$(key).replaceChildren(...Object.entries(obj).map(([k,v])=>new Option(v,k)));
+const setText=(id,s)=>$(id).textContent=s;
+const pressed=(id,val)=>$(id).querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===val)));
+const fmt=(x,n=2)=>(Math.abs(x)<1e-10?'0':(x>0?'+':'−')+(Math.round((Math.abs(x)*100+1e-9)*10**n)/10**n).toFixed(n));
+const pct=x=>(100*x).toFixed(1)+'%',ci=xs=>'['+xs.map(x=>fmt(x)).join(', ')+']',point=x=>fmt(x.estimate)+' '+ci(x.ci95);
+const data=(ds,name,group=g)=>d[group].domains[ds][name];
+const table=(id,heads,rows)=>$(id).innerHTML='<table><thead><tr>'+heads.map(h=>'<th>'+h+'</th>').join('')+'</tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(v=>'<td>'+v+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+const all=f=>domains.flatMap(ds=>names.map(n=>f(ds,n,data(ds,n))));
+const effect=(ds,n,k=$('effect').value,group=g)=>data(ds,n,group).effects[k][m];
+const pairNames={'Q>Q':'A　Q → Q','Q>DS':'B　Q → DS','DS>Q':'C　DS → Q','DS>DS':'D　DS → DS'};
+function draw(){
+ pressed('groups',g);pressed('metrics',m);const k=$('effect').value;
+ const stats=all((ds,n)=>effect(ds,n));
+ const pos=stats.filter(x=>x.estimate>1e-10).length,neg=stats.filter(x=>x.estimate< -1e-10).length,
+ above=stats.filter(x=>x.ci95[0]>1e-10).length,below=stats.filter(x=>x.ci95[1]< -1e-10).length;
+ const num=stats.filter(x=>x.same_sign_loo).length;
+ $('cards').innerHTML=[['每域所选题数',d[g].ids.ASQA.length],['配对初稿',d.trace['usage_'+g].n/2],['所选终稿',d.trace['usage_'+g].n],['删去任一题仍同号',num+' / 12']].map(([title,value])=>'<div class="card"><small>'+title+'</small><strong>'+value+'</strong></div>').join('');
+ const signs=[pos+' 组为正',neg+' 组为负',(12-pos-neg)+' 组为零'].filter(s=>s[0]!=='0').join('，');
+ setText('headline',labels[g]+'，'+signs+'。'+above+' 个区间高于零，'+below+' 个低于零。');
+ setText('guide',E[k][1]+(m==='auroc'?' AUROC 衡量机器答案按既定方向排在人答之前的概率。':' FNR 指冻结阈值下被漏检的机器答案比例。')+' Q 指 Qwen，DS 指 DeepSeek。');
+ const bound=Math.max(5,Math.ceil(Math.max(...all((ds,n)=>Math.max(...effect(ds,n).ci95.map(Math.abs),Math.abs(effect(ds,n,k,'pilot').estimate))))*20)*5);
+ const at=x=>Math.max(0,Math.min(100,50+5000*x/bound));
+ $('forest').innerHTML=domains.map(ds=>'<div class="domain"><h3>'+ds+'</h3><div class="axis"><span>检测器</span><div class="ruler"><span>−'+bound+'</span><span>0</span><span>+'+bound+'</span></div><span>估计值　[95% 区间]</span></div>'+names.map(n=>{
+ const x=effect(ds,n),old=effect(ds,n,k,'pilot').estimate,[lo,hi]=x.ci95,c=lo>1e-10?'var(--teal)':hi< -1e-10?'var(--warm)':'#6a7f91';
+ const active=ds===dom&&n===det;
+ return '<button class="row'+(active?' active':'')+'" data-d="'+ds+'" data-n="'+n+'" style="--c:'+c+'" aria-pressed="'+active+'"><b>'+d.names[n]+'</b><span class="line"><i style="left:'+at(lo)+'%;width:'+(at(hi)-at(lo))+'%"></i><i class="dot" style="left:'+at(x.estimate)+'%"></i>'+(g==='pilot'?'':'<i class="ring" style="left:'+at(old)+'%"></i>')+'</span><span>'+fmt(x.estimate)+' <small>'+ci(x.ci95)+'</small></span></button>'
+ }).join('')+'</div>').join('');
+ document.querySelectorAll('.row').forEach(b=>b.onclick=()=>{dom=b.dataset.d;det=b.dataset.n;syncCase();detail();document.querySelectorAll('.row').forEach(x=>{x.classList.toggle('active',x===b);x.setAttribute('aria-pressed',String(x===b))});if(innerWidth<1091)$('detail').scrollIntoView()});
+ const primary=g==='rest'&&k===R&&m==='auroc';
+ setText('family',primary?('将 12 项主要对比一起考虑时，'+d.rest.counts.simultaneous_positive+' 个同时 95% 区间仍高于零。点选检测器查看两种区间。'):'按题配对重抽样 10,000 次。图中为逐项 95% 区间，未校正多重比较。每域前 5 题只用于探索。');
+ table('stable',['数据集','检测器','1729','2718','删题最小','删题最大','正 / 零 / 负'],all((ds,n)=>{const v=effect(ds,n);return [ds,d.names[n],...v.seed.map(y=>fmt(y)),fmt(v.loomin),fmt(v.loomax),[v.positive_q,v.ties,v.negative_q].join(' / ')]}));
+ table('dominate',['数据集','检测器','R','S','R − S · C − B','R + S · A − D'],all((ds,n)=>[ds,d.names[n],fmt(effect(ds,n,R).estimate),fmt(effect(ds,n,S).estimate),point(effect(ds,n,'C - B')),point(effect(ds,n,'A - D'))]));
+ table('pop',['数据集','检测器','前 5 题','后 35 题','合并 40 题','后 35 减前 5 [95% 区间]'],all((ds,n)=>[ds,d.names[n],...['pilot','rest','all'].map(key=>fmt(effect(ds,n,R,key).estimate)),point(d.shift[ds][n][m])]));
+ setText('viewNote',labels[g]+'。人答与机器答案同步缩短，未达到 64 个 token 的保留全文。两种视图按相同抽样直接求差。');
+ table('views',['数据集','检测器','128 tokens','64 tokens','64 减 128 [95% 区间]'],all((ds,n,v)=>[ds,d.names[n],point(v.effects[R].auroc),point(v.short),point(v.difference)]));
+ const qc=d[g].quality;
+ setText('qcTitle',labels[g]+' · 全文与初稿的比较');
+ table('qc',['修订模型','份数','全文词数','词长','每句词数','ARI','词编辑率','数字变化','超 128 tokens'],['Q','DS'].map(code=>{const x=qc[code],f=x.features;return [code==='Q'?'Qwen':'DeepSeek',x.n,f.words.toFixed(1),f.mean_word.toFixed(2),f.mean_sentence.toFixed(1),f.ari.toFixed(2),pct(x.edit),x.flags.numbers||0,x.over128]}));
+ const q=qc.repeat;setText('qcNote','同模型重修的 '+q.diagonal+' 份中，'+q.unchanged+' 份与历史 M 逐字相同。六个检测器共 '+q.diagonal*6+' 对判定中 '+Object.values(q.decision_changes).reduce((a,b)=>a+b,0)+' 对变化。数字变化只是字面差异。ARI 由句长和词长计算。');
+ const strata=['Q/with','Q/without','DS/with','DS/without'];
+ setText('popTitle','前 5 题与后 35 题 · '+m.toUpperCase()+' 平均修订差');
+ setText('adviceTitle',labels[g]+' · '+m.toUpperCase()+' 平均修订差，单位为百分点。括号内为初稿数。');
+ table('advice',['数据集','检测器','Q 有意见','Q 无意见','DS 有意见','DS 无意见'],all((ds,n,v)=>[ds,d.names[n],...strata.map(k=>{const x=v.pairs[k];return x?fmt(x[m])+' ('+x.pairs+' 对)':'无样本'})]));
+ detail();
+}
+function detail(){
+ const x=data(dom,det),f=effect(dom,det),p=x.pairs['all/any'];
+ setText('which',dom+' · '+d.names[det]+'　'+(m==='auroc'?'AUROC':'FNR')+' 差 '+point(f));
+ table('raw',['条件','AUROC','FNR','漏检 / 份数'],Object.entries(pairNames).map(([key,label])=>{const a=x.cells[key];return [label,a.auroc.estimate.toFixed(4),pct(a.fnr.estimate),a.misses+' / '+a.n]}));
+ $('recap').innerHTML='<p>同一初稿交给 Qwen 修订，漏检 <b>'+p.q_misses+' / '+p.pairs+'</b>。交给 DeepSeek 修订，漏检 <b>'+p.ds_misses+' / '+p.pairs+'</b>。只漏 Qwen 的有 '+p.q_only_missed+' 对，只漏 DeepSeek 的有 '+p.ds_only_missed+' 对。</p><p class="sub">本域人答误报率 '+x.human_fp+'%，阈值 '+x.threshold.toPrecision(9)+'。</p>'+
+ (f.simultaneous95?'<p><b>同时 95% 区间　'+ci(f.simultaneous95)+'</b></p>':'')+
+ (x.omit_cut?'<p class="sub">删除含截断初稿的 ASQA 第 35 题后，'+m.toUpperCase()+' 的平均修订差 R 为 '+fmt(x.omit_cut[m])+' 个百分点。</p>':'')+'<a href="#examples">查看本检测器的逐题结果</a>';
+ const offset=g==='rest'?6:1;
+ setText('byTitle',labels[g]+'　'+dom+' · '+d.names[det]+' · '+m.toUpperCase()+'　'+E[$('effect').value][0]);
+ $('dots').replaceChildren(...f.contributions.map((v,i)=>{
+   const num=i+offset,q=d.questions[dom][num-1],b=document.createElement('button'),s=document.createElement('span');
+   const note=Object.keys(q.cases).find(key=>q.cases[key].note),sign=Math.abs(v)<1e-10?0:Math.sign(v);
+   b.dataset.no=num;b.title=q.text;b.style.backgroundColor=sign>0?'#d9f3ec':sign<0?'#ffebdf':'white';
+   b.style.color=sign>0?'#015d58':sign<0?'#8d3514':'#465c6a';
+   b.setAttribute('aria-current',String(num===Number($('qlist').value)));
+   s.textContent='第 '+num+' 题'+(note?' ★':'');b.append(s,fmt(v));
+   b.onclick=()=>{selectCase(dom,num,note);$('examples').scrollIntoView();$('qlist').focus({preventScroll:true})};
+   return b
+ }));
+}
+function selectCase(ds,num,code){
+ if(g==='pilot'&&num>5)g='rest';
+ dom=ds;syncCase();$('qlist').value=String(num);
+ if(code){$('writer').value=code.slice(0,-4);$('seed').value=code.slice(-4)}
+ stories();draw()
+}
+function syncCase(){
+ $('dataset').value=dom;$('det').value=det;
+ const current=Number($('qlist').value);
+ const list=d.questions[dom].filter(x=>g==='all'||(g==='rest'?x.number>5:x.number<=5));
+ sets('qlist',Object.fromEntries(list.map(x=>[x.number,x.number+' · '+x.text.slice(0,68)])));
+ if(list.some(x=>x.number===current))$('qlist').value=String(current);
+ stories()
+}
+function stories(){
+ const ds=$('dataset').value,n=$('det').value,x=data(ds,n);
+ const q=d.questions[ds][Number($('qlist').value)-1],block=q.cases[$('writer').value+$('seed').value];
+ $('quick').value=block.note?[ds,q.number,$('writer').value+$('seed').value].join('/'):'';
+ $('dots').querySelectorAll('button').forEach(b=>b.setAttribute('aria-current',String(Number(b.dataset.no)===q.number)));
+ setText('qtitle',ds+' '+q.number+'　'+q.text);
+ setText('cutoff',d.names[n]+'　有向阈值 '+x.threshold.toPrecision(9)+'　实际人答 FPR '+x.human_fp+'%');
+ setText('feedback',(block.draft.finish!=='stop'?'该历史初稿因输出上限截断。':'')+(block.issues.length?
+ '两个修订模型收到相同建议，内容尚未核实。\n'+block.issues.map(v=>'「'+v.quote+'」 → '+v.suggestion).join('\n'):'没有通过校验的内容建议，两个修订模型均收到初稿、原问题和词数报告。'));
+ $('stories').replaceChildren(...[['draft','原始初稿'],['Q','Qwen 修订'],['DS','DeepSeek 修订']].map(([key,title])=>{
+ const r=block[key],box=document.createElement('article'),h=document.createElement('h3'),p=document.createElement('p'),tag=document.createElement('span'),s=document.createElement('small');
+ box.className='story';const hit=r.scores[n]>x.threshold;
+ tag.textContent=hit?'检出':'漏检';tag.className='pill'+(hit?'':' warn');h.append(title+'　',tag);
+ s.textContent='有向分数 '+r.scores[n].toPrecision(8)+' · 全文 '+r.words+' 词'+(r.view!==r.text?' · 输入已截短':'')+(r.finish==='length'?' · 输出触顶':'');
+ p.textContent=$('visible').checked?r.view:r.text;box.append(h,s,p);
+ if(block.note&&key!=='draft'){const label=document.createElement('div');label.className='note';label.textContent=block.note[key];box.append(label)}
+ return box
+ }));
+ setText('reading',block.note?'Codex 全文核读　'+block.note.summary:'');
+}
+sets('det',d.names);sets('effect',Object.fromEntries(Object.entries(E).map(([k,v])=>[k,v[0]])));
+const annotated={'':'快速跳至 13 份带批注的初稿…'};
+for(const ds of domains)for(const q of d.questions[ds])for(const [code,c] of Object.entries(q.cases)){
+ if(c.note)annotated[[ds,q.number,code].join('/')]=ds+' '+q.number+' · '+c.note.title+' · '+code.slice(0,-4)+' / '+code.slice(-4)
+}
+sets('quick',annotated);
+$('quick').onchange=()=>{if(!$('quick').value){stories();return}const [ds,n,code]=$('quick').value.split('/');selectCase(ds,Number(n),code)};
+$('groups').querySelectorAll('button').forEach(b=>b.onclick=()=>{g=b.value;draw();syncCase()});
+$('metrics').querySelectorAll('button').forEach(b=>b.onclick=()=>{m=b.value;draw()});
+$('effect').onchange=draw;
+$('dataset').onchange=()=>{dom=$('dataset').value;syncCase();draw()};
+$('det').onchange=()=>{det=$('det').value;stories();draw()};
+for(const id of ['qlist','writer','seed','visible'])$(id).onchange=stories;
+draw();syncCase();
+</script></body></html>

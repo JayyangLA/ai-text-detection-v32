@@ -1,0 +1,66 @@
+{
+  "start": "2026-12-12T17:06:46.450438+00:00",
+  "device": "NVIDIA GeForce RTX 3050 Laptop GPU",
+  "versions": {
+    "python": "3.11.17",
+    "torch": "2.14.1+cu126",
+    "transformers": "5.19.0",
+    "tokenizers": "0.23.3",
+    "numpy": "2.4.6",
+    "safetensors": "0.8.0",
+    "huggingface-hub": "1.33.0",
+    "pyarrow": null
+  },
+  "files": {
+    "frozen_files": 879,
+    "model_files": 43,
+    "all_assets_hashed": true
+  },
+  "detectors": {
+    "fast_gpt2": {
+      "max_abs_error": 0.0,
+      "exact": 1680,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "8d23bb1c9689014b0d0eb4b1f77d143664b29afa9c7af8bd9273c1ee8aa517ee"
+    },
+    "desklib": {
+      "max_abs_error": 0.0,
+      "exact": 1680,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "4ba0933fae7ab234f19afdd40e30bc73735d93da2fd9378e4b32afe0627614fd"
+    },
+    "roberta": {
+      "max_abs_error": 0.0,
+      "exact": 1680,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "b52122425df914066949340737606a396beabf17f7f646408bab4160113c6d19"
+    },
+    "superannotate": {
+      "max_abs_error": 0.0,
+      "exact": 1680,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "1832422e17b6d6a55ed7a65fc7a50ad08379e9b9deb2d4334a6dd196905622e3"
+    },
+    "radar": {
+      "max_abs_error": 0.0,
+      "exact": 1680,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "7a7f4490cc7fff75de145192496a1ee7893b1652578e091920e60d9dc1f98b0c"
+    },
+    "mage": {
+      "max_abs_error": 3.2782554626464844e-06,
+      "exact": 1677,
+      "count_above_1e_5": 0,
+      "decision_changes": [],
+      "ordered_values_hash": "0f09c52f99b9b9c5550e6b4fb815561f4104b440678dd4ca8693e01a89e30a43"
+    }
+  },
+  "rows": 1680,
+  "unique_views": 1666,
+  "elapsed_s": 393.06
+}

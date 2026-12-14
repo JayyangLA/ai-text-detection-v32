@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英文问答 · 盲评</title>
+<style>
+p{overflow-wrap:anywhere}
+*{box-sizing:border-box}body{margin:0;color:#192b3b;background:#f4f6f8;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1020px;margin:auto;padding:32px 18px}
+h1{font-size:25px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+section{background:white;border:1px solid #dce5ea;border-radius:14px;padding:22px 28px;margin:15px 0}
+h2,small{font:600 14px system-ui;color:#08766d;letter-spacing:.04em}p{font:19px/1.65 Georgia,serif;white-space:pre-wrap}
+button,.upload{cursor:pointer;border:1px solid #c5d6dc;color:#193246;background:white;padding:9px 16px;border-radius:8px;font:inherit}
+button:disabled{opacity:.45}button[aria-pressed=true],.go{background:#08695f;border-color:#08695f;color:white}
+.row{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:10px 0}.row span{flex:1;min-width:240px}
+progress{width:100%;height:7px;accent-color:#08766d}#msg{color:#945312}#q{font-weight:bold}hr{border:0;border-bottom:1px solid #e8eff1}
+</style>
+<main><header><h1 id="title">英文问答 · 盲评</h1><nav><label class="upload">导入进度<input id="file" type="file" hidden accept=".json"></label><button id="save">导出评分</button></nav></header>
+<small id="hint">请独立评分。事实和覆盖度无法核实时选 0。进度保存在当前页面内，关闭前请导出。</small>
+<p id="msg" role="status"></p><progress id="bar"></progress>
+<header><span id="position"></span><button id="nextEmpty">跳到未完成</button></header>
+<section><h2>问题</h2><p id="q"></p><div id="source"><hr><h2>改写前</h2><p id="before"></p></div><hr><h2 id="label">待评答案</h2><p id="answer"></p></section>
+<section id="rates"></section><footer><button id="back">上一份</button><span id="status"></span><button class="go" id="next">下一份</button></footer>
+</main>
+<script type="application/json" id="data">__KIT__</script>
+<script>
+const el=id=>document.getElementById(id), data=JSON.parse(el("data").textContent), {kit,items,mode,rubric}=data;
+let ratings={},index=0,dirty=false;
+if(mode==="pair")el("hint").textContent="请对照两份答案。无法判断遗漏或新增时选 0。进度保存在当前页面内，关闭前请导出。";
+const done=i=>Object.keys(rubric).every(k=>Number.isInteger(ratings[i.code]?.[k]));
+const choices=k=>["omission","addition"].includes(k)?[0,1,2]:["correctness","coverage"].includes(k)?[0,1,2,3,4,5]:[1,2,3,4,5];
+function render(){
+ const i=items[index],count=items.filter(done).length;
+ el("title").textContent=mode==="single"?"英文问答 · 单篇盲评":"英文问答 · 内容保持";
+ el("position").textContent="第 "+(index+1)+" / "+items.length+" 份　已完成 "+count;
+ el("bar").max=items.length;el("bar").value=count;el("q").textContent=i.question;
+ el("source").hidden=!i.source;el("before").textContent=i.source||"";el("answer").textContent=i.answer;
+ el("back").disabled=index===0;el("next").disabled=index===items.length-1;
+ el("status").textContent=done(i)?"本份已完成":"请完成全部项目";
+ el("rates").replaceChildren();
+ for(const [k,text] of Object.entries(rubric)){
+  const row=document.createElement("div"),label=document.createElement("span");
+  row.className="row";label.textContent=text;row.append(label);
+  for(const v of choices(k)){
+   const b=document.createElement("button");b.textContent=v;b.setAttribute("aria-pressed",ratings[i.code]?.[k]===v);
+   b.onclick=()=>{(ratings[i.code]??={})[k]=v;dirty=true;el("msg").textContent="";render()};row.append(b);
+  }el("rates").append(row);
+ }
+}
+el("back").onclick=()=>{if(index>0)index--;render()};
+el("next").onclick=()=>{if(index<items.length-1)index++;render()};
+el("nextEmpty").onclick=()=>{const k=items.findIndex(i=>!done(i));if(k>=0)index=k;else el("msg").textContent="全部完成，请导出评分。";render()};
+el("save").onclick=()=>{
+ const a=document.createElement("a"),url=URL.createObjectURL(new Blob([JSON.stringify({kit,mode,ratings})],{type:"application/json"}));
+ a.href=url;a.download=mode+"_"+kit.slice(0,8)+".json";a.click();dirty=false;setTimeout(()=>URL.revokeObjectURL(url),1000);
+};
+el("file").onchange=async e=>{
+ try{const x=JSON.parse(await e.target.files[0].text()),allowed=new Set(items.map(i=>i.code));
+ if(x.kit!==kit||x.mode!==mode||!x.ratings||!Object.entries(x.ratings).every(([code,r])=>allowed.has(code)&&Object.entries(r).every(([k,v])=>Object.hasOwn(rubric,k)&&choices(k).includes(v))))throw Error();
+ if(dirty&&!confirm("用导入的记录覆盖当前进度？"))return;
+ ratings=x.ratings;dirty=false;el("msg").textContent="已导入。";el("nextEmpty").click();
+ }catch{el("msg").textContent="文件格式或任务编号不符。"}
+};
+window.onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=""}};render();
+</script>
+</html>

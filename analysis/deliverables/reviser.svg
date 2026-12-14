@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="452" viewBox="0 0 1040 452" role="img" aria-labelledby="title desc">
+<title id="title">12 组比较中，有 11 组在更换修订模型时差异更大</title><desc id="desc">每域后 35 题。12 组中有 11 组的修订差绝对值大于来源差，例外是 ASQA 的 RADAR。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="452" fill="#FFFFFF"/>
+<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">12 组比较中，有 11 组在更换修订模型时差异更大</text>
+<circle cx="37" cy="74" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="53" y="80" fill="#403990" font-size="17" font-weight="700" text-anchor="start">换修订模型</text>
+<path d="M190 67l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<text x="207" y="80" fill="#CF433E" font-size="17" font-weight="700" text-anchor="start">换初稿和审阅来源</text>
+<text x="1010" y="80" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">每域后 35 题   /   Qwen − DeepSeek   /   AUROC 百分点</text>
+<line x1="28" y1="100" x2="1012" y2="100" stroke="#E5EAF3" stroke-width="1"/>
+<text x="29" y="164" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">Desklib</text>
+<text x="29" y="207" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">MAGE</text>
+<text x="29" y="250" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">SuperAnnotate</text>
+<text x="29" y="293" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">Fast-GPT2</text>
+<text x="29" y="336" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">RADAR</text>
+<text x="29" y="379" fill="#19233B" font-size="17" font-weight="600" text-anchor="start">RoBERTa</text>
+<text x="188" y="128" fill="#19233B" font-size="19" font-weight="700" text-anchor="start">ASQA</text>
+<text x="494" y="128" fill="#403990" font-size="16" font-weight="700" text-anchor="end">修订差</text>
+<text x="568" y="128" fill="#CF433E" font-size="16" font-weight="700" text-anchor="end">来源差</text>
+<line x1="188.0" y1="139" x2="188.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="188.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">−5</text>
+<line x1="220.0" y1="139" x2="220.0" y2="394" stroke="#9BAAC3" stroke-width="1.5"/>
+<text x="220.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<line x1="284.0" y1="139" x2="284.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="284.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">10</text>
+<line x1="348.0" y1="139" x2="348.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="348.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">20</text>
+<line x1="412.0" y1="139" x2="412.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="412.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<line x1="220.0" y1="150" x2="361.85" y2="150" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="166" x2="235.68" y2="166" stroke="#F46F43" stroke-width="3"/>
+<path d="M235.68 159l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="361.85" cy="150" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="164" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+22.16</text>
+<text x="568" y="164" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+2.45</text>
+<line x1="220.0" y1="193" x2="351.75" y2="193" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="209" x2="283.04" y2="209" stroke="#F46F43" stroke-width="3"/>
+<path d="M283.04 202l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="351.75" cy="193" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="207" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+20.59</text>
+<text x="568" y="207" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+9.85</text>
+<line x1="220.0" y1="236" x2="292.27" y2="236" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="252" x2="218.86" y2="252" stroke="#F46F43" stroke-width="3"/>
+<path d="M218.86 245l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="292.27" cy="236" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="250" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+11.29</text>
+<text x="568" y="250" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">−0.18</text>
+<line x1="220.0" y1="279" x2="209.71" y2="279" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="295" x2="218.86" y2="295" stroke="#F46F43" stroke-width="3"/>
+<path d="M218.86 288l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="209.71" cy="279" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="293" fill="#403990" font-size="17" font-weight="700" text-anchor="end">−1.61</text>
+<text x="568" y="293" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">−0.18</text>
+<line x1="220.0" y1="322" x2="240.43" y2="322" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="338" x2="241.26" y2="338" stroke="#F46F43" stroke-width="3"/>
+<path d="M241.26 331l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="240.43" cy="322" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="336" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+3.19</text>
+<text x="568" y="336" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+3.32</text>
+<line x1="220.0" y1="365" x2="241.9" y2="365" stroke="#80A6E2" stroke-width="4"/>
+<line x1="220.0" y1="381" x2="205.33" y2="381" stroke="#F46F43" stroke-width="3"/>
+<path d="M205.33 374l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="241.9" cy="365" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="494" y="379" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+3.42</text>
+<text x="568" y="379" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">−2.29</text>
+<text x="614" y="128" fill="#19233B" font-size="19" font-weight="700" text-anchor="start">LFRQA</text>
+<text x="920" y="128" fill="#403990" font-size="16" font-weight="700" text-anchor="end">修订差</text>
+<text x="994" y="128" fill="#CF433E" font-size="16" font-weight="700" text-anchor="end">来源差</text>
+<line x1="614.0" y1="139" x2="614.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="614.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">−5</text>
+<line x1="646.0" y1="139" x2="646.0" y2="394" stroke="#9BAAC3" stroke-width="1.5"/>
+<text x="646.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">0</text>
+<line x1="710.0" y1="139" x2="710.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="710.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">10</text>
+<line x1="774.0" y1="139" x2="774.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="774.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">20</text>
+<line x1="838.0" y1="139" x2="838.0" y2="394" stroke="#E5EAF3" stroke-width="1"/>
+<text x="838.0" y="424" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">30</text>
+<line x1="646.0" y1="150" x2="816.06" y2="150" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="166" x2="685.13" y2="166" stroke="#F46F43" stroke-width="3"/>
+<path d="M685.13 159l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="816.06" cy="150" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="164" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+26.57</text>
+<text x="994" y="164" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+6.11</text>
+<line x1="646.0" y1="193" x2="814.07" y2="193" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="209" x2="672.86" y2="209" stroke="#F46F43" stroke-width="3"/>
+<path d="M672.86 202l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="814.07" cy="193" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="207" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+26.26</text>
+<text x="994" y="207" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+4.20</text>
+<line x1="646.0" y1="236" x2="751.37" y2="236" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="252" x2="689.93" y2="252" stroke="#F46F43" stroke-width="3"/>
+<path d="M689.93 245l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="751.37" cy="236" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="250" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+16.46</text>
+<text x="994" y="250" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+6.86</text>
+<line x1="646.0" y1="279" x2="698.98" y2="279" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="295" x2="657.38" y2="295" stroke="#F46F43" stroke-width="3"/>
+<path d="M657.38 288l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="698.98" cy="279" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="293" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+8.28</text>
+<text x="994" y="293" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+1.78</text>
+<line x1="646.0" y1="322" x2="675.17" y2="322" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="338" x2="662.82" y2="338" stroke="#F46F43" stroke-width="3"/>
+<path d="M662.82 331l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="675.17" cy="322" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="336" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+4.56</text>
+<text x="994" y="336" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+2.63</text>
+<line x1="646.0" y1="365" x2="656.33" y2="365" stroke="#80A6E2" stroke-width="4"/>
+<line x1="646.0" y1="381" x2="652.77" y2="381" stroke="#F46F43" stroke-width="3"/>
+<path d="M652.77 374l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
+<circle cx="656.33" cy="365" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
+<text x="920" y="379" fill="#403990" font-size="17" font-weight="700" text-anchor="end">+1.61</text>
+<text x="994" y="379" fill="#CF433E" font-size="17" font-weight="600" text-anchor="end">+1.06</text>
+</svg>

@@ -1,0 +1,1 @@
+Use a neutral, minimal paraphrase. Make small lexical substitutions or local grammatical changes while keeping the source register, sentence structure, and complexity as close as possible. Do not deliberately simplify or elevate the language.

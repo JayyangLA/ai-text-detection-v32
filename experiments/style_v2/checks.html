@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Style 2 · 旧稿质量回放</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7f4;color:#16353c;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{width:min(1140px,100%);margin:auto;padding:26px}header{border-radius:18px;background:#183441;padding:24px 30px;color:white}
+small{color:#526973}header small{color:#91e6d3;letter-spacing:1.9px}h1{font-size:clamp(23px,4vw,34px);margin:8px 0}h2{font-size:21px;margin:21px 0 10px}h3,p{margin:5px 0 8px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:15px 0}.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}article,section{min-width:0;background:white;border:1px solid #d9e4e3;border-radius:14px;padding:17px 20px}article strong{font-size:28px;color:#056966}
+.bar{height:8px;border-radius:4px;overflow:hidden;background:#e3edeb;margin:9px 0}.bar i{display:block;background:#057771;height:100%}
+label{display:flex;gap:5px;align-items:center}.flex{display:flex;align-items:center;flex-wrap:wrap;gap:9px}select,button{background:white;border:1px solid #bdcfd2;border-radius:7px;font:inherit;color:inherit;padding:6px 11px;cursor:pointer;max-width:100%}button:hover{background:#e4f4f0}button:disabled{opacity:.45}
+#item{flex:1;min-width:100px}#left,#right{font:18px/1.7 Georgia,serif;overflow-wrap:anywhere}
+mark{background:#fee5cf;color:#782c16}#right mark{background:#d9f1e7;color:#094b41}body.plain mark{color:inherit;background:none}
+.chip{background:#fdf0df;color:#883910;border-radius:6px;font-size:13px;font-weight:550;padding:3px 8px}.good{background:#daefe8;color:#10504b}
+#why{background:#f3f6f5;border-radius:9px;padding:12px;margin:14px 0 0;overflow-wrap:anywhere}
+#q{font:bold 20px/1.45 Georgia,serif;margin:16px 0;overflow-wrap:anywhere}input{accent-color:#08746a}
+header a{color:#a0e0cd}a{color:#006963;text-underline-offset:3px}#count{margin-left:auto}
+@media(max-width:760px){main{padding:12px}.grid,.grid.two{grid-template-columns:1fr;gap:8px}header,section,article{padding:13px}.flex{gap:6px}article strong{font-size:23px}#item{flex-basis:100%}}
+</style></head><body><main>
+<header><small>V32　 /　 STYLE 2　 •　 OFFLINE REPLAY</small>
+<h1>同一份原文，改写改动了什么？</h1>
+<p>用 Style 2 的规则检查 240 份 Style 1 改写稿，查看哪些改动会触发纠偏。<a href="../../../analysis/feedback_style/deliverables/INDEX.html#style">查看 Style 2 实测</a></p></header>
+<div class="grid" id="stats"></div>
+<section><div class="flex"><select id="v" aria-label="语体"><option value="">全部语体</option><option value="neutral">中性</option><option value="formal">正式</option><option value="plain">通俗</option></select>
+<select id="reason" aria-label="复查原因"><option value="">全部稿件</option><option value="repair">触发纠偏</option><option value="ok">未触发纠偏</option><option value="named">名称待复查</option></select>
+<label><input type="checkbox" id="length">只看词数合规的稿件</label><b id="count"></b></div>
+<div class="flex" style="margin-top:12px"><button id="prev">上一份</button><select id="item" aria-label="选择具体稿件"></select><button id="next">下一份</button><label><input type="checkbox" id="highlight" checked>标出差异</label></div>
+<div id="info"><div id="q"></div><div class="flex" id="tags"></div><div id="why"></div></div></section>
+<div class="grid two" id="pair"><section><h3 id="a"></h3><small>橙色表示在旧版改写中删掉或替换的词</small><p id="left"></p></section>
+<section><h3 id="b"></h3><small>绿色表示相对原文新增或替换的词</small><p id="right"></p></section></div>
+<p><small>对齐按空白分词，忽略词间空格差异。编辑预算使用去标点、统一大小写的词级距离，两者分词不同。D 为直接初稿，M 为历史审阅稿。</small></p>
+<a href="../README.md">规则与复算</a>　<a href="../../../analysis/pilot_05/deliverables/PILOT.html">回到第一轮报告</a></main>
+<script id="payload" type="application/json">__PAYLOAD__</script><script>
+const $=id=>document.getElementById(id),data=JSON.parse($('payload').textContent);
+const label={neutral:'中性',formal:'正式',plain:'通俗'},tag={above_maximum:'超出词数',below_minimum:'词数不足',numbers:'数字变化',quantities:'数量或单位变化',modality:'语气或限定词',scope:'否定或条件',literals:'技术字面值',neutral_edit_budget:'中性版编辑过多',neutral_sentences:'中性版句数变化',format:'格式',unchanged_wording:'词序未变',incomplete:'输出未完成'};
+for(const k in data.overall.reasons) if(data.overall.reasons[k])$('reason').add(new Option(tag[k]+' · '+data.overall.reasons[k],k));
+$('stats').innerHTML=Object.entries(data.groups).map(([k,r])=>'<article><b>'+label[k]+' · 旧稿中会触发纠偏的份数</b><div><strong>'+r.would_repair+' / '+r.n+'</strong></div><div class="bar"><i style="width:'+100*r.would_repair/r.n+'%"></i></div><small>'+r.words_ok+' 份符合词数要求，其中 '+(r.would_repair+r.words_ok-r.n)+' 份因其他规则触发。</small></article>').join('');
+let rows=[];
+function paint(id,pieces){
+ const box=$(id);box.replaceChildren();for(const [changed,t] of pieces){if(box.childNodes.length)box.append(' ');const elem=document.createElement(changed?'mark':'span');elem.textContent=t;box.append(elem)}}
+function choose(){
+ const idx=$('item').selectedIndex,r=rows[idx];$('info').hidden=!r;$('pair').style.display=r?'grid':'none';
+ $('prev').disabled=idx<1;$('next').disabled=idx<0||idx>=rows.length-1;$('count').textContent=r?(idx+1)+' / '+rows.length+' 份':'无匹配稿件';
+ if(!r)return;
+ $('q').textContent=r.question;
+ $('tags').replaceChildren();for(const key of (r.reasons.length?r.reasons:['ok'])){
+ const e=document.createElement('span');e.className='chip'+(key==='ok'?' good':'');e.textContent=tag[key]||'未触发纠偏';$('tags').append(e)}
+ const l=r.limits;$('why').replaceChildren();
+ const line=t=>{const p=document.createElement('div');p.textContent=t;$('why').append(p)};
+ line('允许 '+l.min_words+'–'+l.max_words+' 词，实际 '+r.observed_words+' 词。词级编辑 '+r.distance+' 处'+(r.variant==='neutral'?'，中性版预算 '+l.neutral_edit_budget+' 处':'')+'。');
+ for(const [k,x] of Object.entries(r.changes))line(tag[k]+'　'+(x.expected.join(' · ')||'无')+' → '+(x.observed.join(' · ')||'无'));
+ if(r.name_review.removed.length+r.name_review.added.length)line('名称候选，单列复查　减少 '+(r.name_review.removed.join(' · ')||'无')+'，增加 '+(r.name_review.added.join(' · ')||'无'));
+ $('a').textContent='原文 · '+l.target_words+' 词';$('b').textContent='旧版'+label[r.variant]+'改写 · '+r.observed_words+' 词';
+ paint('left',r.before);paint('right',r.after)
+}
+function filter(first=false){
+ const reason=$('reason').value,v=$('v').value;
+ rows=data.items.filter(r=>(!v||r.variant===v)&&(!$('length').checked||r.words_ok)&&(!reason||r.reasons.includes(reason)||(reason==='repair'&&r.repair)||(reason==='ok'&&!r.repair)||(reason==='named'&&r.name_review.removed.length+r.name_review.added.length>0)));
+ $('item').replaceChildren(...rows.map((r,i)=>new Option([r.domain+' '+r.index,r.code==='Q'?'Qwen':'DeepSeek',r.source,r.seed,label[r.variant]].join(' · '),i)));
+ if(first)$('item').selectedIndex=rows.findIndex(r=>r.domain==='LFRQA'&&r.index===4&&r.code==='Q'&&r.source==='D'&&r.seed===1729&&r.variant==='formal');
+ choose()
+}
+for(const k of ['reason','v','length'])$(k).onchange=()=>filter();
+$('next').onclick=()=>{$('item').selectedIndex++;choose()};$('prev').onclick=()=>{$('item').selectedIndex--;choose()};$('item').onchange=choose;
+$('highlight').onchange=()=>document.body.classList.toggle('plain',!$('highlight').checked);filter(true);
+</script></body></html>

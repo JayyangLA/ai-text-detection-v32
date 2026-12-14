@@ -1,0 +1,1 @@
+Use plain explanatory English for a general reader. Prefer familiar words, direct verbs, and short, clear clauses. Split a long sentence where helpful. Keep necessary technical terms intact. Do not add examples or address the reader.
