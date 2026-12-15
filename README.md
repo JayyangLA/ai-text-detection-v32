@@ -1,6 +1,6 @@
 # AI 文本检测 v32 · 多模型协作与写作风格
 
-> 仓库包含源码、实验协议、汇总结果和交互讲解。权重、原始数据与包含逐份答案的详细报告只保留在本机；对应的详细报告链接需在完整本地目录中打开。
+> 仓库包含源码、实验协议、汇总结果和交互讲解。原始数据、模型权重和含逐份答案的报告只保留在本机；查看逐题结果或运行完整复算，请使用完整本地目录。
 
 **同一份初稿，换个模型来改，或是换种写法，检测结果会变多少？**
 
@@ -8,8 +8,8 @@ v3 比较了直接写作、规划、检索和审阅修订四种流程。v32 沿�
 
 | v32 新增的实验 | 完成规模 | 主要发现 |
 | --- | --- | --- |
-| **[多模型协作](analysis/cross_40/deliverables/CROSS.html)** · 交叉修订与空反馈 | ASQA、LFRQA 各 40 题，320 份初稿、640 份终稿 | 复验时，换修订模型带来的 AUROC 变化在 **12 组中有 11 组**大于换初稿和审阅来源。清空建议后，修订模型间仍有差异。 |
-| **[Style](analysis/feedback_style/deliverables/INDEX.html#style)** · 两轮风格改写 | ASQA、LFRQA 各 5 题，两轮各 240 份改写稿 | 同一批原文中，三种改写都符合篇幅要求的比例从 **12.5% 升到 77.5%**。在 MAGE 上，第一轮通俗稿的 AUROC 更高，第二轮正式稿更高。 |
+| **[多模型协作](analysis/cross_40/deliverables/FINDINGS_ZH.md)** · 交叉修订与空反馈 | ASQA、LFRQA 各 40 题，320 份初稿、640 份终稿 | 在每域后 35 题的复验中，**12 组有 11 组**的点估计显示，换修订模型带来的 AUROC 变化幅度，大于同时更换初稿和审阅来源。 |
+| **[Style](analysis/feedback_style/deliverables/FINDINGS_ZH.md)** · 两轮风格改写 | ASQA、LFRQA 各 5 题，两轮各 240 份改写稿 | 在这 10 道题的小试中，三种改写均符合篇幅要求的任务从 **10/80 增至 62/80**。MAGE 上，正式稿与通俗稿的 AUROC 排序在第二轮首次改写时就已反转，早于纠偏。 |
 
 [浏览器阅读版](analysis/deliverables/README.html)　·　[跟着算一遍](analysis/deliverables/WALKTHROUGH.html)　·　[一页简报](analysis/deliverables/PROGRESS_ZH.md)　·　[交叉修订](analysis/cross_40/deliverables/FINDINGS_ZH.md)　·　[空反馈与两版 Style](analysis/feedback_style/deliverables/FINDINGS_ZH.md)　·　[项目导航](WORKSPACE_PATHS.md)　·　[离线复算](RUNBOOK_ZH.md)
 
@@ -26,7 +26,7 @@ v3 比较了直接写作、规划、检索和审阅修订四种流程。v32 沿�
 
 两组实验各自从 v3 出发。Style 直接读取 v3 的答案，交叉修订产生的终稿只用于第一组实验。下文的 **12 组**指 ASQA、LFRQA 各用 6 个检测器。差值统一用 AUROC 百分点表示。
 
-## 01　多模型协作 · 谁写初稿、谁改终稿，哪一步影响更大？
+## 01　多模型协作 · 换修订模型和换初稿及审阅来源，哪种变化更大？
 
 ### 第一步　让两个模型修改同一份初稿
 
@@ -47,12 +47,12 @@ v3 比较了直接写作、规划、检索和审阅修订四种流程。v32 沿�
 
 图中每个点到零的距离表示变化幅度。读这张图时，可以分开看两个问题。
 
-- **哪一步影响更大？** 12 组里有 11 组的修订差绝对值更大。以 ASQA 的 Desklib 为例，换修订模型相差 **22.16** 个百分点，换初稿和审阅来源相差 **2.45** 个百分点。唯一例外是 ASQA 的 RADAR，分别为 3.19 和 3.32。
-- **哪种修订稿更容易与人答区分？** 11 组的 Qwen 修订稿 AUROC 更高，其中 8 组的同时 95% 置信区间完全高于零。唯一反向的是 ASQA 的 Fast-GPT2，差值为 −1.61，区间包含零。
+- **哪种变化的幅度更大？** 12 组里有 11 组的修订差绝对值更大，这是按点估计比较。以 ASQA 的 Desklib 为例，换修订模型相差 **22.16** 个百分点，换初稿和审阅来源相差 **2.45** 个百分点。唯一例外是 ASQA 的 RADAR，分别为 3.19 和 3.32。
+- **哪种修订稿更容易与人答区分？** 12 组里有 11 组的 Qwen 修订稿 AUROC 点估计更高，其中 8 组的 Qwen 减 DeepSeek 修订差的同时 95% 置信区间完全高于零。唯一反向的是 ASQA 的 Fast-GPT2，差值为 −1.61，区间包含零。
 
-AUROC 衡量排序，实际检出数还取决于阈值。以 LFRQA 的后 35 题为例，两种模型各修订 140 份。换成 Qwen 修订后，Desklib 多检出 83 份，SuperAnnotate 只多检出 1 份。
+AUROC 衡量排序，实际检出数还取决于阈值。以 LFRQA 的后 35 题为例，两种模型各修订 140 份。在冻结阈值下，与 DeepSeek 修订稿相比，Desklib 对 Qwen 修订稿净多检出 83 份，SuperAnnotate 净多检出 1 份。
 
-[查看全部区间](analysis/cross_40/deliverables/FINDINGS_ZH.md) · [按题查看初稿和两份修订](analysis/cross_40/deliverables/CROSS.html#examples) · [合并 40 题的分层结果](experiments/cross/n40/deliverables/REPORT.html)
+[查看全部区间与合并 40 题的汇总](analysis/cross_40/deliverables/FINDINGS_ZH.md)。逐题原稿、修订稿和分层报告见完整本地目录。
 
 ### 第三步　去掉审阅建议，再看一次
 
@@ -62,12 +62,12 @@ AUROC 衡量排序，实际检出数还取决于阈值。以 LFRQA 的后 35 题
 
 | 比较对象 | 怎么比较 | 结果 |
 | --- | --- | --- |
-| 全部 320 份初稿 | 清空建议后，再比较两个修订模型 | 12 组的 Qwen 修订稿 AUROC 都更高，8 组的同时 95% 区间高于零。 |
-| 原本有建议的 123 份初稿 | 固定修订模型，比较保留建议与清空建议 | 只有 2 组的同时 95% 区间不含零，方向相反。LFRQA 上 Fast-GPT2 为 **+4.88**，Desklib 为 **−7.92**。 |
+| 全部 320 份初稿 | 清空建议后，两个修订模型还有差异吗？比较 Qwen 减 DeepSeek 的 AUROC。 | 12 组的点估计都为正，8 组的同时 95% 区间高于零。 |
+| 原本有建议的 123 份初稿 | 保留建议会让 AUROC 变多少？固定修订模型，计算保留建议减清空建议的 AUROC 差。 | 只有 2 组的同时 95% 区间不含零，且方向相反。LFRQA 上 Fast-GPT2 为 **+4.88** 个百分点，Desklib 为 **−7.92** 个百分点。 |
 
-原本没有建议的 197 份初稿，清空前后请求相同，直接复用 394 份终稿。其余 123 份初稿各生成两份新修订，共 246 份。**即使去掉内容建议，最后由谁修订，仍然会影响多数检测器的区分能力。**
+原本没有建议的 197 份初稿，清空前后请求相同，直接复用 394 份终稿。其余 123 份初稿各生成两份新修订，共 246 份。**清空内容建议后，仍有 8 组比较支持 Qwen 修订稿比 DeepSeek 修订稿更容易与人答区分。**
 
-[空反馈交互报告](analysis/feedback_style/deliverables/INDEX.html) · [配对结果与区间](analysis/feedback_style/deliverables/FINDINGS_ZH.md)
+[空反馈配对结果与区间](analysis/feedback_style/deliverables/FINDINGS_ZH.md)。含逐题答案的交互报告仅在本地。
 
 ## 02　Style · 同一份答案，换种写法会怎样？
 
@@ -90,7 +90,7 @@ ASQA 和 LFRQA 各 5 题，每题有 2 个来源模型、2 个种子和 D、M �
 
 ### Style 2　把写作要求变成能逐稿检查的规则
 
-我们用新规则[回查第一轮的 240 份稿件](experiments/style_v2/deliverables/CHECKS.html)，发现 107 份超长，另有 99 份词数合规却触发其他检查。第二轮据此做了三处调整。
+我们用新规则回查了第一轮的 240 份稿件，发现 107 份超长，另有 99 份词数合规却触发其他检查。第二轮据此做了三处调整。
 
 1. **控制篇幅。** 在每份请求中列出原文词数、目标值和允许范围。通俗版可以拆句，不能额外补例子或总结。
 2. **限制改动。** 给中性版设定 20% 的词级编辑上限，同时检查数字、单位、否定、条件和语气限定词。疑似专名变化单独标记。
@@ -119,17 +119,17 @@ ASQA 和 LFRQA 各 5 题，每题有 2 个来源模型、2 个种子和 D、M �
 
 这 10 道题显示，改写规则和检测器能看到多少文字，都会影响实验结果。两轮同时改变了篇幅、措辞和改写幅度，现有小试还分不开这些因素各自的作用。
 
-[两轮逐稿对照](analysis/feedback_style/deliverables/INDEX.html#style) · [Style 1 结果](analysis/pilot_05/deliverables/STYLE_ZH.md) · [Style 2 规则](experiments/style_v2/README.md) · [短输入复查与完整区间](analysis/feedback_style/deliverables/FINDINGS_ZH.md)
+[Style 1 结果](analysis/pilot_05/deliverables/STYLE_ZH.md) · [Style 2 规则](experiments/style_v2/README.md) · [短输入复查与完整区间](analysis/feedback_style/deliverables/FINDINGS_ZH.md)
 
 ## 数据与复现
 
 v32 从 v3 独立发展。本地完整目录自带题目、证据、模型答案、人类答案、检测器权重和分词器，运行时只读取项目内的研究材料。HTML 报告可以离线打开。
 
-- **基线**　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。[基线结果](analysis/baseline/results/metrics.json) · [验证记录](verification/REPORT_ZH.md)
+- **基线**　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。[基线汇总](analysis/baseline/deliverables/REPORT.html) · [验证记录](verification/REPORT_ZH.md)
 - **统计**　每个数据集使用 100 份人类测试答案，另有 100 份用于校准。按题配对重抽 10,000 次，同一题的各版本一起抽取。同时区间把一组实验中的 12 项比较一起考虑。[实验协议](experiments/PROTOCOL_ZH.md)
 - **复算**　[前 5 题](analysis/pilot_05/README.md) · [后 35 题与合并结果](analysis/cross_40/README.md) · [空反馈和两版 Style](analysis/feedback_style/README.md) · [图表代码](analysis/source/readme_figures.py)
 
-在项目根目录使用已安装依赖的 Python 3.11 环境执行以下命令，均为离线检查。
+以下命令需在完整本地目录的项目根目录运行，使用已安装依赖的 Python 3.11 环境，均为离线检查。
 
 ~~~powershell
 python -I -B -X utf8 v32.py verify --assets
