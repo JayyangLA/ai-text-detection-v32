@@ -8,6 +8,9 @@ from markdown_it import MarkdownIt
 ROOT = Path(__file__).resolve().parents[2]
 OUTPUT = ROOT / 'analysis/deliverables/README.html'
 CSS = """
+summary{cursor:pointer;color:#135f5b;font-weight:650;padding:.65em 0}
+details{border-top:1px solid #cedcd9}
+details[open]{padding-bottom:1em}
 *{box-sizing:border-box}
 html{scroll-padding-top:68px}
 body{margin:0;background:#f7f9f8;color:#233f48;font:17px/1.8 system-ui,'Microsoft YaHei',sans-serif;
@@ -71,6 +74,10 @@ footer{padding-bottom:40px;font-size:15px}
 def build():
     raw = (ROOT / 'README.md').read_text(encoding='utf8')
     body = MarkdownIt('commonmark', {'html': False}).enable('table').render(raw)
+    # Allow only the plain disclosure markup used by the README.
+    body = re.sub(r'<p>&lt;details&gt;&lt;summary&gt;([^<]+)&lt;/summary&gt;</p>',
+                  r'<details><summary>\1</summary>', body)
+    body = body.replace('<p>&lt;/details&gt;</p>', '</details>')
     body = body.replace('v32 · 多模型协作与写作风格</h1>',
                         'v32<span> · </span><b>多模型协作与写作风格</b></h1>')
     body = body.replace('<a href="analysis/deliverables/README.html">浏览器阅读版</a>　·　', '')
