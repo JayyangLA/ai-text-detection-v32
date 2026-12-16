@@ -1,6 +1,5 @@
 """Five independent roles. Only writing inputs cross the generation boundary."""
 
-import json
 from dataclasses import dataclass
 from itertools import product
 
@@ -10,14 +9,22 @@ from workflow import (
     build_messages,
     build_payload,
     digest,
-    load_protocol,
     sanitized_passages,
     validate_plan,
 )
 
-STYLES = ("neutral", "formal", "plain")
-SKILL = ROOT / "skills/style"
-PROTOCOL = load_protocol()
+from style import (
+    DEFAULT,
+    PROTOCOL,
+    PROTOCOLS,
+    STYLES as STYLES,
+    assignments,
+    bounds as bounds,
+    request,
+    rewrite,
+)
+
+style_request = request  # Historical public name.
 ROUTES = ("cross", "empty", "style")
 
 
@@ -43,45 +50,19 @@ def stage(role, model, seed, question, passages, **kwargs):
     return payload
 
 
-def bounds(text):
-    n = len(text.split())
-    require(n > 0, "Empty style input")
-    return (9 * n + 9) // 10, (11 * n) // 10
-
-
-def style_request(text, style, seed, model=MODELS[0]):
-    require(style in STYLES, "Unknown style")
-    lo, hi = bounds(text)
-    shared = (
-        (SKILL / "SKILL.md").read_text(encoding="utf8").split("## Shared instructions\n", 1)[1].strip()
-    )
-    instruction = (SKILL / "styles" / (style + ".md")).read_text(encoding="utf8").strip()
-    user = json.dumps(dict(source_text=text, min_words=lo, max_words=hi), ensure_ascii=False)
-    messages = [
-        dict(role="system", content=shared + "\n\n" + instruction),
-        dict(role="user", content=user),
-    ]
-    return dict(
-        model=model, seed=seed, messages=messages, **PROTOCOL["sampling"], max_tokens=256, stream=False
-    )
-
-
-def flow(question, seed, roles, send, *, arm="D", passages=(), style=None):
+def flow(question, seed, roles, send, *, arm="D", passages=(), style=None, protocol=DEFAULT):
     """Execute one full workflow with stage-level provenance and no access to scoring."""
     flags = {r["condition"].replace("P", "S"): r for r in PROTOCOL["conditions"]}
     require(arm in flags, "Expected D, R, S, M, RS, RM, SM or RSM")
     require(style is None or style in STYLES, "Unknown style")
+    require(protocol in PROTOCOLS, "Unknown Style protocol")
     refs = sanitized_passages(passages) if flags[arm]["rag"] else []
     require(not flags[arm]["rag"] or len(refs) == 3, "R requires three passages")
     stages = []
 
     def call(role, **kw):
         model = getattr(roles, role)
-        request = (
-            style_request(kw["text"], style, seed, model)
-            if role == "styler"
-            else stage(role, model, seed, question, refs, **kw)
-        )
+        request = stage(role, model, seed, question, refs, **kw)
         result = send(request)
         stages.append(dict(role=role, model=model, request_sha256=digest(request), **result))
         require(result["finish"] == "stop", "Incomplete workflow stage: " + role)
@@ -97,9 +78,34 @@ def flow(question, seed, roles, send, *, arm="D", passages=(), style=None):
         validation = validate_review(raw, text)
         stages[-1]["validation"] = validation
         text = call("reviser", draft=text, feedback=revision_feedback(validation))
+    audit = {}
     if style:
-        text = call("styler", text=text)
+        identity = digest(["flow", protocol, roles.styler, style, seed, text])
+        step = rewrite(
+            text,
+            style,
+            seed,
+            identity,
+            lambda payload, slot: send(payload),
+            protocol=protocol,
+            model=roles.styler,
+        )
+        for item in step["history"]:
+            stages.append(
+                dict(
+                    role="styler",
+                    model=roles.styler,
+                    request_sha256=item["request_sha256"],
+                    stage=item["stage"],
+                    checks=item.get("checks"),
+                    **item["response"],
+                )
+            )
+        require(stages[-1]["finish"] == "stop", "Incomplete workflow stage: styler")
+        text = stages[-1]["text"]
+        audit = dict(protocol=protocol, selected=step["selected"], unresolved=step["unresolved"])
     return dict(
+        **audit,
         arm=arm,
         seed=seed,
         style=style,
@@ -112,6 +118,9 @@ def flow(question, seed, roles, send, *, arm="D", passages=(), style=None):
 def make_jobs(archive, route, n):
     """Paired assignments. All branches start at a frozen D or M, never another rewrite."""
     require(route in ROUTES, "Unknown route")
+    if route == "style":
+        # The original single-call ledger and offline replay scripts use the basic schema.
+        return assignments(archive, n, protocol="basic")
     jobs = []
     for d, ids in selected(n).items():
         for q, model, seed in product(ids, MODELS, SEEDS):
@@ -120,54 +129,34 @@ def make_jobs(archive, route, n):
             draft, revised = (archive.ai[*k, c] for c in ("D", "M"))
             review = revised["review"]
 
-            def add(source, variant, request):
-                source_row = archive.ai[*k, source]
+            feedback = revision_feedback(
+                review if route == "cross" else dict(review, accepted_issues=[])
+            )
+            for target, code in zip(MODELS, ("Q", "DS")):
+                payload = stage(
+                    "reviser", target, seed, question, [], draft=draft["text"], feedback=feedback
+                )
                 job = dict(
                     route=route,
                     domain=d,
                     model=model,
                     task_id=q,
                     seed=seed,
-                    source=source,
-                    source_sha256=source_row["text_sha256"],
-                    source_finish=source_row["finish"],
-                    variant=variant,
-                    target_model=request["model"],
-                    request_sha256=digest(request),
+                    source="D",
+                    source_sha256=draft["text_sha256"],
+                    source_finish=draft["finish"],
+                    variant=code,
+                    target_model=target,
+                    request_sha256=digest(payload),
+                    reviewer=model,
+                    advice_count=len(review["accepted_issues"]) if route == "cross" else 0,
+                    feedback_sha256=digest(feedback.encode()),
                 )
-                if route != "style":
-                    job.update(
-                        reviewer=model,
-                        advice_count=len(review["accepted_issues"]) if route == "cross" else 0,
-                        feedback_sha256=digest(feedback.encode()),
-                    )
-                jobs.append(dict(job, id=digest(job), payload=request))
-
-            if route == "style":
-                for arm, style in product(("D", "M"), STYLES):
-                    add(arm, style, style_request(archive.ai[*k, arm]["text"], style, seed))
-            else:
-                feedback = revision_feedback(
-                    review if route == "cross" else dict(review, accepted_issues=[])
-                )
-                for target, code in zip(MODELS, ("Q", "DS")):
-                    add(
-                        "D",
-                        code,
-                        stage(
-                            "reviser",
-                            target,
-                            seed,
-                            question,
-                            [],
-                            draft=draft["text"],
-                            feedback=feedback,
-                        ),
-                    )
-                pair = [{k: v for k, v in j["payload"].items() if k != "model"} for j in jobs[-2:]]
-                require(pair[0] == pair[1], "Non-model variation in paired revision")
+                jobs.append(dict(job, id=digest(job), payload=payload))
+            pair = [{k: v for k, v in j["payload"].items() if k != "model"} for j in jobs[-2:]]
+            require(pair[0] == pair[1], "Non-model variation in paired revision")
     require(
-        len({j["id"] for j in jobs}) == len(jobs) == n * (48 if route == "style" else 16),
+        len({j["id"] for j in jobs}) == len(jobs) == n * 16,
         "Assignment count mismatch",
     )
     # Interleave paired assignments deterministically to avoid time-of-day blocks by model.

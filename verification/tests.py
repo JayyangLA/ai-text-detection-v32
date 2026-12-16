@@ -165,12 +165,19 @@ class ResearchTests(unittest.TestCase):
                     self.assertEqual(refs[0]["id"] in req["messages"][1]["content"], "R" in arm)
                 return dict(text=text, finish="stop")
 
-            output = flow("Test?", 1729, roles, send, arm=arm, passages=refs, style="formal")
-            self.assertEqual(
-                "".join(r["model"] for r in output["stages"]),
-                ("p" if "S" in arm else "") + "w" + ("re" if "M" in arm else "") + "s",
-            )
-            self.assertEqual(output["final_text"], "Styled.")
+            for protocol, expected in (("basic", "s"), ("controlled", "ss")):
+                with self.subTest(arm=arm, protocol=protocol):
+                    output = flow(
+                        "Test?", 1729, roles, send, arm=arm, passages=refs,
+                        style="formal", protocol=protocol,
+                    )
+                    self.assertEqual(
+                        "".join(r["model"] for r in output["stages"]),
+                        ("p" if "S" in arm else "") + "w" + ("re" if "M" in arm else "") + expected,
+                    )
+                    self.assertEqual(output["final_text"], "Styled.")
+                    if protocol == "controlled":
+                        self.assertTrue(output["unresolved"])
 
     def test_quality_and_short_answers(self):
         a = "Alice might not pay $23 to Bob in 2025."

@@ -336,6 +336,15 @@ footer{padding-bottom:40px;font-size:15px}
 <p><strong>六个检测器的结果有多一致？</strong> 在默认的 128 token 窗口下，正式稿 AUROC 更高的组合从第一轮的 9/12 增至第二轮最终稿的 10/12。最终稿中有 5 组的同时 95% 置信区间完全高于零。MAGE 的变化最大，也对输入长度敏感。两轮共用 10 道题，篇幅、措辞和句长差一起变化，这次小试还无法分清它们各自对检测结果的影响。</p>
 <p class="links"><a href="../../analysis/feedback_style/deliverables/INDEX.html#style">两轮逐稿对照</a> · <a href="../../analysis/pilot_05/deliverables/STYLE_ZH.md">第一轮结果</a> · <a href="../../experiments/style_v2/README.md">第二轮规则</a> · <a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">短输入复查与完整区间</a></p>
 <h2 id="methods">数据与复现</h2>
+<p><strong>两轮改写共用一个 <a href="../../source/style.py">Style 模块</a>。</strong> 批量实验和多模型写作链默认使用 <code>controlled</code>，先检查首次稿，触发规则时由同一个模型纠偏一次。要复现第一轮，指定 <code>--protocol basic</code>。两种配置都从原文独立改写。</p>
+<pre><code class="language-powershell"># 公开仓库可直接运行的离线测试（安装依赖后）
+python -I -B -X utf8 verification/test_style_unified.py
+
+# 以下命令读取本地实验档案，只检查已有回执
+python -I -B -X utf8 v32.py status --route style
+python -I -B -X utf8 v32.py status --route style --protocol basic
+</code></pre>
+<p class="links"><a href="../../RUNBOOK_ZH.md">运行指南</a>列出了两种配置的结果目录、请求预算和断点恢复方法。</p>
 <p>权重、原始数据和包含逐份答案的详细报告仅保存在本机，相关链接需在完整本地目录中打开。本地完整目录自带题目、证据、模型答案、人类答案、检测器权重和分词器，运行时只读取项目内的研究材料。HTML 报告可以离线打开。</p>
 <ul>
 <li><strong>基线</strong>　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。<a href="../../analysis/baseline/results/metrics.json">基线结果</a> · <a href="../../verification/REPORT_ZH.md">验证记录</a></li>

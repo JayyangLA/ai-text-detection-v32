@@ -32,7 +32,7 @@
 ~~~powershell
 $py = 'F:/Anaconda/envs/harness/python.exe'
 $src = 'analysis/pilot_05/source'
-& $py -I -B -X utf8 v32.py status --route both --n 5
+& $py -I -B -X utf8 v32.py status --route both --n 5 --protocol basic
 & $py -I -B -X utf8 "$src/preflight.py"
 & $py -I -B -X utf8 "$src/audit.py" cross
 & $py -I -B -X utf8 "$src/audit.py" style
@@ -51,7 +51,7 @@ $src = 'analysis/pilot_05/source'
 若要从现有生成记录重建主评分与短输入缓存，在上面的 preflight 和 audit 之间执行下列命令。已有缓存经校验后复用。依赖本机 CUDA 环境，评分不连接生成服务。
 
 ~~~powershell
-& $py -I -B -X utf8 v32.py evaluate --route both --n 5
+& $py -I -B -X utf8 v32.py evaluate --route both --n 5 --protocol basic
 & $py -I -B -X utf8 "$src/prefix.py" people
 & $py -I -B -X utf8 "$src/prefix.py" cross
 & $py -I -B -X utf8 "$src/prefix.py" style

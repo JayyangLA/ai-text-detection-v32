@@ -1,4 +1,4 @@
-# Style 2　·　控制篇幅和改写幅度
+# Style 受控改写　·　控制篇幅和改写幅度
 
 [逐份对照旧稿](deliverables/CHECKS.html) · [规则回放](n05/results/replay.json) · [独立清单](n05/plan.json) · [请求样例](n05/example_requests.json) · [旧版实测结果](../../analysis/pilot_05/deliverables/STYLE_ZH.md)
 
@@ -54,13 +54,13 @@
 
 ~~~powershell
 $py = 'F:/Anaconda/envs/harness/python.exe'
-& $py -I -B -X utf8 style_v2.py plan
-& $py -I -B -X utf8 style_v2.py replay
+& $py -I -B -X utf8 v32.py plan --route style
+& $py -I -B -X utf8 v32.py replay
 & $py -I -B -X utf8 experiments/style_v2/build_checks.py
-& $py -I -B -X utf8 style_v2.py status
+& $py -I -B -X utf8 v32.py status --route style
 & $py -I -B -X utf8 verification/test_style_v2.py
 ~~~
 
-[入口](../../style_v2.py)与[检查代码](../../source/style_controls.py)使用单独的 `local/style_v2/` 请求档案。只有 run 同时接收 --live 与 --max-calls 才能发出付费请求。中断后已成功的首次稿和纠偏稿都可复用。缺失任一必要阶段时停止统计。任务齐备后，quality 生成全文质量记录，evaluate 还会执行本地评分，分别写入 n05/first 与 n05/final。
+[统一入口](../../v32.py)默认使用 [controlled 配置](../../source/style.py)。批量改写按[检查规则](../../source/style_controls.py)执行，使用单独的 `local/style_v2/` 请求档案。只有 run 同时接收 --live 与 --max-calls 才能发出付费请求。中断后已成功的首次稿和纠偏稿都可复用。缺失任一必要阶段时停止统计。任务齐备后，quality 生成全文质量记录，evaluate 还会执行本地评分，分别写入 n05/first 与 n05/final。
 
 [10 项测试](../../verification/test_style_v2.py)覆盖语气与否定、数量单位、词数边界、最小改动、不同版本隔离、纠偏上限、失败保留、请求预算、断点恢复及历史回放。模拟模型原样返回时，每份必触发一次纠偏，共测试 480 个模拟请求，最终 240 份均保留并标记。

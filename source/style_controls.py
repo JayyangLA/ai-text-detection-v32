@@ -1,4 +1,4 @@
-"""Second Style protocol. Pure request and audit functions. No score or network input."""
+"""Controlled Style rules. Pure request and audit functions. No score or network input."""
 
 import json
 import re
@@ -7,7 +7,7 @@ from collections import Counter
 from project import MODELS, ROOT, require
 from quality import NUMBER, compare_text, edit_count, markers, normalized, tokens
 from workflow import digest, read_json
-from writing import STYLES, bounds
+from style import STYLES, bounds
 
 SETTINGS = ROOT / "experiments/style_v2/protocol.json"
 SPEC = read_json(SETTINGS)
@@ -114,7 +114,7 @@ def inspect(text, version, style, finish="stop"):
     )
 
 
-def request(source, style, seed, prior=None):
+def request(source, style, seed, prior=None, *, model=SPEC["model"]):
     shared = (PROMPTS / "shared.md").read_text(encoding="utf8").strip()
     user = {**constraints(source, style), "protected": invariants(source), "source_text": source}
     rule = (PROMPTS / (style + ".md")).read_text(encoding="utf8").strip()
@@ -129,7 +129,7 @@ def request(source, style, seed, prior=None):
         )
     content = json.dumps(user, ensure_ascii=False, separators=(",", ":"))
     return dict(
-        model=SPEC["model"],
+        model=model,
         seed=seed,
         messages=[
             dict(role="system", content=shared + "\n\n" + rule),
@@ -139,12 +139,14 @@ def request(source, style, seed, prior=None):
     )
 
 
-def run_assignment(source, style, seed, identity, send):
+def run_assignment(source, style, seed, identity, send, *, model=SPEC["model"], expected_first=None):
     """Always use a triggered second version, even if its checks still fail."""
     history = []
     for stage in ("first", "repair"):
         previous = history[0]["response"] if history else None
-        payload = request(source, style, seed, previous)
+        payload = request(source, style, seed, previous, model=model)
+        if previous is None and expected_first is not None:
+            require(digest(payload) == expected_first, "Changed first request")
         # Tie a second call to the exact first output, never another assignment.
         slot = digest(
             [VERSION, identity, stage, digest(previous["text"].encode()) if previous else None]

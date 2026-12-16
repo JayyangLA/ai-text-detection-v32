@@ -11,12 +11,20 @@ from workflow import digest, read_json, read_jsonl, sanitized_passages
 ROOT = Path(__file__).resolve().parents[1]
 REFERENCE = ROOT / "reference"
 DATA = ROOT / "data"
-DESIGN = read_json(DATA / "design.json")
+# Public checkouts can render CLI help and run synthetic Style tests without raw data.
+# Archive construction always requires the actual experiment files.
+DESIGN_PATH = DATA / "design.json"
+DETECTORS_PATH = REFERENCE / "detectors.json"
+DESIGN = read_json(DESIGN_PATH) if DESIGN_PATH.is_file() else {
+    "models": [read_json(ROOT / "source/protocol.json")["model"]["id"]],
+    "domains": ["ASQA", "LFRQA"],
+    "seeds": [1729, 2718],
+}
 MODELS = tuple(DESIGN["models"])
 DOMAINS = tuple(DESIGN["domains"])
 SEEDS = tuple(DESIGN["seeds"])
 ARMS = ("D", "S", "R", "M")
-CONFIG = read_json(REFERENCE / "detectors.json")
+CONFIG = read_json(DETECTORS_PATH) if DETECTORS_PATH.is_file() else {"detectors": []}
 SPECS = {s["id"]: s for s in CONFIG["detectors"]}
 
 
@@ -50,6 +58,10 @@ def inspect_asset(config, asset_id, *, full_hash=True):
 
 
 def verify_files(full=False):
+    require(
+        DESIGN_PATH.is_file() and DETECTORS_PATH.is_file() and (REFERENCE / "frozen.json").is_file(),
+        "需要本地实验档案 data/ 和 reference/。公开版离线测试见 RUNBOOK_ZH.md。",
+    )
     frozen = read_json(REFERENCE / "frozen.json")
     for name, sha in frozen.items():
         if full or not name.startswith(("resources/", "data/lotte/")):

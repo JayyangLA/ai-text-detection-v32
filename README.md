@@ -164,6 +164,19 @@ ASQA 和 LFRQA 各 5 题，每题有 2 个来源模型、2 个种子和 D、M �
 
 ## 数据与复现
 
+**两轮改写共用一个 [Style 模块](source/style.py)。** 批量实验和多模型写作链默认使用 `controlled`，先检查首次稿，触发规则时由同一个模型纠偏一次。要复现第一轮，指定 `--protocol basic`。两种配置都从原文独立改写。
+
+~~~powershell
+# 公开仓库可直接运行的离线测试（安装依赖后）
+python -I -B -X utf8 verification/test_style_unified.py
+
+# 以下命令读取本地实验档案，只检查已有回执
+python -I -B -X utf8 v32.py status --route style
+python -I -B -X utf8 v32.py status --route style --protocol basic
+~~~
+
+[运行指南](RUNBOOK_ZH.md)列出了两种配置的结果目录、请求预算和断点恢复方法。
+
 权重、原始数据和包含逐份答案的详细报告仅保存在本机，相关链接需在完整本地目录中打开。本地完整目录自带题目、证据、模型答案、人类答案、检测器权重和分词器，运行时只读取项目内的研究材料。HTML 报告可以离线打开。
 
 - **基线**　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。[基线结果](analysis/baseline/results/metrics.json) · [验证记录](verification/REPORT_ZH.md)

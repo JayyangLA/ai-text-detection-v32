@@ -26,7 +26,7 @@ CSV 的 pp、low、high 为百分点和逐项 95% 区间，sim_low 与 sim_high 
 $py = 'F:/Anaconda/envs/harness/python.exe'
 $s = 'analysis/feedback_style/source'
 & $py -I -B -X utf8 v32.py evaluate --route empty --n 40
-& $py -I -B -X utf8 style_v2.py evaluate
+& $py -I -B -X utf8 v32.py evaluate --route style --protocol controlled
 & $py -I -B -X utf8 "$s/test_paired.py"
 & $py -I -B -X utf8 "$s/compile.py"
 & $py -I -B -X utf8 "$s/sensitivity.py"
