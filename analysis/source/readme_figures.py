@@ -114,7 +114,7 @@ def cross():
 def style():
     terms = [s+'_formal_plain' for s in ('old', 'first', 'final')]
     vals = estimates('feedback_style/results/style.csv', terms, 'pp')
-    figure = Figure(426, 'Style 2 首次改写后，MAGE 的 AUROC 差值由负转正',
+    figure = Figure(426, '第二轮首次改写时，MAGE 的 AUROC 差值已由负转正',
                     '两域正式稿减通俗稿的 AUROC 差值都在纠偏前由负转正。')
     figure.text(29, 73, '正式稿 − 通俗稿   /   AUROC 百分点   /   每域 5 题，最多取前 128 个 token', 17, MUTED)
     figure.line(28, 89, 1012, 89)
@@ -146,7 +146,7 @@ def style():
                 else:
                     figure.line(px, py, x, y, ORANGE if v<0 else BLUE, 3.5)
             points.append((x, y, v))
-            figure.text(x, 401, ['Style 1','Style 2 首次','Style 2 最终'][i], 17, INK, 600, 'middle')
+            figure.text(x, 401, ['第一轮', '第二轮首次稿', '第二轮最终稿'][i], 17, INK, 600, 'middle')
         for x, y, v in points:
             figure.point(x, y, v>0)
             figure.text(x, y+29 if v<0 else y-15, signed(v), 20, INDIGO if v>0 else RED, 700, 'middle')
