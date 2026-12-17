@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="506" viewBox="0 0 1040 506" role="img" aria-labelledby="title desc">
+<title id="title">审阅建议从哪里来</title><desc id="desc">v3 生成初稿和审阅记录，v32 从记录中取出有效意见，比较保留和清空意见后的终稿。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="506" fill="#FFFFFF"/>
+<text x="520" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v3 生成初稿和审阅记录</text>
+<rect x="24" y="67" width="272" height="76" rx="10" fill="#F2F5FA"/>
+<text x="160.0" y="100" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">根据问题写初稿</text>
+<text x="160.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">程序统计初稿词数</text>
+<path d="M296 105 H326 V105 H346" fill="none" stroke="#46546D" stroke-width="2"/><path d="M354 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="356" y="67" width="328" height="76" rx="10" fill="#F2F5FA"/>
+<text x="520.0" y="100" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">写初稿的模型自行审阅</text>
+<text x="520.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">引用初稿原句，提出修改建议</text>
+<path d="M684 105 H714 V105 H734" fill="none" stroke="#46546D" stroke-width="2"/><path d="M742 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="744" y="67" width="272" height="76" rx="10" fill="#F2F5FA"/>
+<text x="880.0" y="100" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">程序筛选建议</text>
+<text x="880.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">核对引文、条数和总词数</text>
+<path d="M880 143 V170 H520" stroke="#46546D" stroke-width="2" fill="none"/>
+<line x1="520" y1="170" x2="520" y2="186" stroke="#46546D" stroke-width="2"/>
+<path d="M520 194 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="185" y="196" width="670" height="76" rx="10" fill="#F2F5FA"/>
+<text x="520.0" y="229" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v32 取出同一份审阅记录，设置两种条件</text>
+<text x="520.0" y="256" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">两组都保留问题、初稿、修订要求和程序生成的词数报告</text>
+<line x1="260" y1="294" x2="780" y2="294" stroke="#46546D" stroke-width="2"/>
+<line x1="520" y1="272" x2="520" y2="294" stroke="#46546D" stroke-width="2"/>
+<line x1="260" y1="294" x2="260" y2="309" stroke="#46546D" stroke-width="2"/>
+<path d="M260 317 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="51" y="319" width="418" height="76" rx="10" fill="#EFEEFF"/>
+<text x="260.0" y="352" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">交叉修订</text>
+<text x="260.0" y="379" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">保留通过检查的内容建议</text>
+<line x1="260" y1="395" x2="260" y2="418" stroke="#46546D" stroke-width="2"/>
+<path d="M260 426 l-6 -10 h12 Z" fill="#46546D"/>
+<text x="260" y="449" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">Qwen 修订稿和 DeepSeek 修订稿</text>
+<line x1="780" y1="294" x2="780" y2="309" stroke="#46546D" stroke-width="2"/>
+<path d="M780 317 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="571" y="319" width="418" height="76" rx="10" fill="#FFF2E7"/>
+<text x="780.0" y="352" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">空反馈对照</text>
+<text x="780.0" y="379" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">清空内容建议</text>
+<line x1="780" y1="395" x2="780" y2="418" stroke="#46546D" stroke-width="2"/>
+<path d="M780 426 l-6 -10 h12 Z" fill="#46546D"/>
+<text x="780" y="449" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">Qwen 修订稿和 DeepSeek 修订稿</text>
+<text x="520" y="488" fill="#46546D" font-size="19" font-weight="400" text-anchor="middle">分别检测终稿，固定修订模型比较有无建议时的 AUROC</text>
+</svg>

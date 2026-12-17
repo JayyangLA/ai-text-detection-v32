@@ -1,33 +1,46 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="262" viewBox="0 0 1040 262" role="img" aria-labelledby="title desc">
-<title id="title">两项实验分别从 v3 取材</title><desc id="desc">交叉修订用初稿和审阅记录。Style 直接改写 v3 的初稿和历史修订稿。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="title desc">
+<title id="title">交叉修订</title><desc id="desc">同一道题、同一个种子。两个模型各写一份初稿并自行审阅，每份分别交给两个模型修订。</desc>
 <style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
-<rect width="1040" height="262" fill="#FFFFFF"/>
-<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">两项实验分别从 v3 取材</text>
-<rect x="28" y="117" width="184" height="76" rx="10" fill="#F2F5FA"/>
-<text x="120.0" y="150" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v3 答案与记录</text>
-<text x="120.0" y="177" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">ASQA 与 LFRQA</text>
-<path d="M212 155 H241 V105 H260" fill="none" stroke="#46546D" stroke-width="2"/><path d="M268 105 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="270" y="67" width="246" height="76" rx="10" fill="#F2F5FA"/>
-<text x="393.0" y="100" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">初稿 D 和审阅记录</text>
-<text x="393.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每个数据集 40 题</text>
-<path d="M516 105 H539 V105 H552" fill="none" stroke="#46546D" stroke-width="2"/><path d="M560 105 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="562" y="67" width="210" height="76" rx="10" fill="#EFEEFF"/>
-<text x="667.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">交叉修订</text>
-<text x="667.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">换修订模型</text>
-<path d="M772 105 H795 V105 H808" fill="none" stroke="#46546D" stroke-width="2"/><path d="M816 105 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="818" y="67" width="194" height="76" rx="10" fill="#EFEEFF"/>
-<text x="915.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">比较两份终稿</text>
-<text x="915.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">另做空反馈对照</text>
-<path d="M212 155 H241 V205 H260" fill="none" stroke="#46546D" stroke-width="2"/><path d="M268 205 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="270" y="167" width="246" height="76" rx="10" fill="#F2F5FA"/>
-<text x="393.0" y="200" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">初稿 D、历史修订稿 M</text>
-<text x="393.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每个数据集前 5 题</text>
-<path d="M516 205 H539 V205 H552" fill="none" stroke="#46546D" stroke-width="2"/><path d="M560 205 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="562" y="167" width="210" height="76" rx="10" fill="#FFF2E7"/>
-<text x="667.0" y="200" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">Style 改写</text>
-<text x="667.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">固定 Qwen，换写法</text>
-<path d="M772 205 H795 V205 H808" fill="none" stroke="#46546D" stroke-width="2"/><path d="M816 205 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="818" y="167" width="194" height="76" rx="10" fill="#FFF2E7"/>
-<text x="915.0" y="200" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">比较三种写法</text>
-<text x="915.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">中性、正式、通俗</text>
+<rect width="1040" height="480" fill="#FFFFFF"/>
+<text x="127" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">同一道题</text>
+<text x="393" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">谁写初稿、提意见？</text>
+<text x="710" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">谁修订？</text>
+<text x="946" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">得到终稿</text>
+<rect x="24" y="202" width="206" height="76" rx="10" fill="#F2F5FA"/>
+<text x="127.0" y="235" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">同一个问题</text>
+<text x="127.0" y="262" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">固定随机种子</text>
+<path d="M230 240 H253 V144 H266" fill="none" stroke="#46546D" stroke-width="2"/><path d="M274 144 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="276" y="106" width="234" height="76" rx="10" fill="#EFEEFF"/>
+<text x="393.0" y="139" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">Qwen</text>
+<text x="393.0" y="166" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">初稿和对应的审阅意见</text>
+<path d="M510 144 H552 V98 H584" fill="none" stroke="#46546D" stroke-width="2"/><path d="M592 98 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="594" y="60" width="232" height="76" rx="10" fill="#EFEEFF"/>
+<text x="710.0" y="93" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">Qwen 修订</text>
+<text x="710.0" y="120" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用左侧初稿和意见</text>
+<path d="M826 98 H848 V98 H860" fill="none" stroke="#46546D" stroke-width="2"/><path d="M868 98 l-10 -6 v12 Z" fill="#46546D"/>
+<text x="944" y="104" fill="#19233B" font-size="21" font-weight="700" text-anchor="middle">Q → Q</text>
+<path d="M510 144 H552 V190 H584" fill="none" stroke="#46546D" stroke-width="2"/><path d="M592 190 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="594" y="152" width="232" height="76" rx="10" fill="#EFEEFF"/>
+<text x="710.0" y="185" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">DeepSeek 修订</text>
+<text x="710.0" y="212" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用左侧初稿和意见</text>
+<path d="M826 190 H848 V190 H860" fill="none" stroke="#46546D" stroke-width="2"/><path d="M868 190 l-10 -6 v12 Z" fill="#46546D"/>
+<text x="944" y="196" fill="#19233B" font-size="21" font-weight="700" text-anchor="middle">Q → DS</text>
+<path d="M230 240 H253 V336 H266" fill="none" stroke="#46546D" stroke-width="2"/><path d="M274 336 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="276" y="298" width="234" height="76" rx="10" fill="#FFF2E7"/>
+<text x="393.0" y="331" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">DeepSeek</text>
+<text x="393.0" y="358" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">初稿和对应的审阅意见</text>
+<path d="M510 336 H552 V290 H584" fill="none" stroke="#46546D" stroke-width="2"/><path d="M592 290 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="594" y="252" width="232" height="76" rx="10" fill="#FFF2E7"/>
+<text x="710.0" y="285" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">Qwen 修订</text>
+<text x="710.0" y="312" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用左侧初稿和意见</text>
+<path d="M826 290 H848 V290 H860" fill="none" stroke="#46546D" stroke-width="2"/><path d="M868 290 l-10 -6 v12 Z" fill="#46546D"/>
+<text x="944" y="296" fill="#19233B" font-size="21" font-weight="700" text-anchor="middle">DS → Q</text>
+<path d="M510 336 H552 V382 H584" fill="none" stroke="#46546D" stroke-width="2"/><path d="M592 382 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="594" y="344" width="232" height="76" rx="10" fill="#FFF2E7"/>
+<text x="710.0" y="377" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">DeepSeek 修订</text>
+<text x="710.0" y="404" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用左侧初稿和意见</text>
+<path d="M826 382 H848 V382 H860" fill="none" stroke="#46546D" stroke-width="2"/><path d="M868 382 l-10 -6 v12 Z" fill="#46546D"/>
+<text x="944" y="388" fill="#19233B" font-size="21" font-weight="700" text-anchor="middle">DS → DS</text>
+<line x1="24" y1="436" x2="1016" y2="436" stroke="#E5EAF3" stroke-width="1"/>
+<text x="520" y="465" fill="#46546D" font-size="18" font-weight="400" text-anchor="middle">箭头左边是初稿和审阅来源，右边是修订模型。Q 代表 Qwen，DS 代表 DeepSeek。</text>
 </svg>

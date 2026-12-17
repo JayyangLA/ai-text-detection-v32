@@ -5,9 +5,9 @@
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">同一行换修订模型，同一列换初稿和审阅来源</text>
 <text x="1010" y="40" fill="#46546D" font-size="17" font-weight="400" text-anchor="end">ASQA 后 35 题   /   Desklib</text>
 <text x="134" y="85" fill="#19233B" font-size="18" font-weight="700" text-anchor="middle">初稿和审阅来源</text>
-<text x="395" y="85" fill="#19233B" font-size="18" font-weight="700" text-anchor="middle">Qwen 修订</text>
-<text x="628" y="85" fill="#19233B" font-size="18" font-weight="700" text-anchor="middle">DeepSeek 修订</text>
-<text x="888" y="85" fill="#19233B" font-size="18" font-weight="700" text-anchor="middle">横向比较</text>
+<text x="395" y="85" fill="#403990" font-size="18" font-weight="700" text-anchor="middle">Qwen 修订</text>
+<text x="628" y="85" fill="#9B4219" font-size="18" font-weight="700" text-anchor="middle">DeepSeek 修订</text>
+<text x="888" y="85" fill="#006457" font-size="18" font-weight="700" text-anchor="middle">横向比较</text>
 <rect x="28" y="101" width="212" height="76" rx="10" fill="#F2F5FA"/>
 <text x="134.0" y="134" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">Qwen</text>
 <text x="134.0" y="161" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">同一份初稿和意见</text>
@@ -16,12 +16,12 @@
 <text x="395.0" y="134" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">95.93%</text>
 <text x="395.0" y="161" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">AUROC</text>
 <text x="512" y="146" fill="#403990" font-size="23" font-weight="700" text-anchor="middle">−</text>
-<rect x="525" y="101" width="206" height="76" rx="10" fill="#EFEEFF"/>
-<text x="628.0" y="134" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">75.06%</text>
+<rect x="525" y="101" width="206" height="76" rx="10" fill="#FFF2E7"/>
+<text x="628.0" y="134" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">75.06%</text>
 <text x="628.0" y="161" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">AUROC</text>
 <path d="M731 139 H747 V139 H754" fill="none" stroke="#46546D" stroke-width="2"/><path d="M762 139 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="764" y="101" width="248" height="76" rx="10" fill="#EFEEFF"/>
-<text x="888.0" y="134" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+20.87 个百分点</text>
+<rect x="764" y="101" width="248" height="76" rx="10" fill="#DBF5EF"/>
+<text x="888.0" y="134" fill="#006457" font-size="20" font-weight="700" text-anchor="middle">+20.87 个百分点</text>
 <text x="888.0" y="161" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">换修订模型</text>
 <rect x="28" y="195" width="212" height="76" rx="10" fill="#F2F5FA"/>
 <text x="134.0" y="228" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">DeepSeek</text>
@@ -31,15 +31,14 @@
 <text x="395.0" y="228" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">94.77%</text>
 <text x="395.0" y="255" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">AUROC</text>
 <text x="512" y="240" fill="#403990" font-size="23" font-weight="700" text-anchor="middle">−</text>
-<rect x="525" y="195" width="206" height="76" rx="10" fill="#EFEEFF"/>
-<text x="628.0" y="228" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">71.31%</text>
+<rect x="525" y="195" width="206" height="76" rx="10" fill="#FFF2E7"/>
+<text x="628.0" y="228" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">71.31%</text>
 <text x="628.0" y="255" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">AUROC</text>
 <path d="M731 233 H747 V233 H754" fill="none" stroke="#46546D" stroke-width="2"/><path d="M762 233 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="764" y="195" width="248" height="76" rx="10" fill="#EFEEFF"/>
-<text x="888.0" y="228" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+23.46 个百分点</text>
+<rect x="764" y="195" width="248" height="76" rx="10" fill="#DBF5EF"/>
+<text x="888.0" y="228" fill="#006457" font-size="20" font-weight="700" text-anchor="middle">+23.46 个百分点</text>
 <text x="888.0" y="255" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">换修订模型</text>
 <text x="134" y="318" fill="#9B4219" font-size="18" font-weight="700" text-anchor="middle">纵向比较 · 换来源</text>
 <text x="395" y="318" fill="#9B4219" font-size="19" font-weight="700" text-anchor="middle">+1.16 个百分点</text>
 <text x="628" y="318" fill="#9B4219" font-size="19" font-weight="700" text-anchor="middle">+3.74 个百分点</text>
-<text x="888" y="318" fill="#46546D" font-size="16" font-weight="400" text-anchor="middle">差值按未舍入数据计算</text>
 </svg>

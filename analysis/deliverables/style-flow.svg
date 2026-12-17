@@ -1,34 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="346" viewBox="0 0 1040 346" role="img" aria-labelledby="title desc">
-<title id="title">两轮都从原文改写，第二轮多了一次检查和纠偏</title><desc id="desc">每轮由 Qwen 独立写三种版本。第二轮沿用 151 份首次稿，另外 89 份各改一次。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="706" viewBox="0 0 1040 706" role="img" aria-labelledby="title desc">
+<title id="title">同一批原文，两套改写流程</title><desc id="desc">Style 1 直接保留改写稿。Style 2 从原文重新改写，首次稿单独留存和评分。程序检查后，未通过的稿件只纠偏一次，复查仍有标记也保留。</desc>
 <style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
-<rect width="1040" height="346" fill="#FFFFFF"/>
-<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">两轮都从原文改写，第二轮多了一次检查和纠偏</text>
-<rect x="28" y="140" width="196" height="76" rx="10" fill="#F2F5FA"/>
-<text x="126.0" y="173" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">80 个原文任务</text>
-<text x="126.0" y="200" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每份由 Qwen 写三稿</text>
-<path d="M224 178 H253 V103 H272" fill="none" stroke="#46546D" stroke-width="2"/><path d="M280 103 l-10 -6 v12 Z" fill="#46546D"/>
-<path d="M224 178 H253 V238 H272" fill="none" stroke="#46546D" stroke-width="2"/><path d="M280 238 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="282" y="65" width="210" height="76" rx="10" fill="#F2F5FA"/>
-<text x="387.0" y="98" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">第一轮 · 基础提示</text>
-<text x="387.0" y="125" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">中性、正式、通俗</text>
-<rect x="282" y="200" width="210" height="76" rx="10" fill="#FFF2E7"/>
-<text x="387.0" y="233" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">第二轮 · 收紧规则</text>
-<text x="387.0" y="260" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">检查 240 份首次稿</text>
-<path d="M492 103 H656 V103 H810" fill="none" stroke="#46546D" stroke-width="2"/><path d="M818 103 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="820" y="65" width="192" height="76" rx="10" fill="#F2F5FA"/>
-<text x="916.0" y="98" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">第一轮 240 份</text>
-<text x="916.0" y="125" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">直接保留</text>
-<path d="M492 238 H525 V191 H548" fill="none" stroke="#46546D" stroke-width="2"/><path d="M556 191 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="558" y="153" width="196" height="76" rx="10" fill="#FFF2E7"/>
-<text x="656.0" y="186" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">151 份未触发</text>
-<text x="656.0" y="213" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用首次稿</text>
-<path d="M754 191 H787 V238 H810" fill="none" stroke="#46546D" stroke-width="2"/><path d="M818 238 l-10 -6 v12 Z" fill="#46546D"/>
-<path d="M492 238 H525 V285 H548" fill="none" stroke="#46546D" stroke-width="2"/><path d="M556 285 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="558" y="247" width="196" height="76" rx="10" fill="#FFF2E7"/>
-<text x="656.0" y="280" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">89 份触发检查</text>
-<text x="656.0" y="307" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">再改一次</text>
-<path d="M754 285 H787 V238 H810" fill="none" stroke="#46546D" stroke-width="2"/><path d="M818 238 l-10 -6 v12 Z" fill="#46546D"/>
-<rect x="820" y="200" width="192" height="76" rx="10" fill="#FFF2E7"/>
-<text x="916.0" y="233" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">第二轮 240 份</text>
-<text x="916.0" y="260" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">全部保留</text>
+<rect width="1040" height="706" fill="#FFFFFF"/>
+<rect x="320" y="16" width="400" height="76" rx="10" fill="#F2F5FA"/>
+<text x="520.0" y="49" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">同一批 v3 原文</text>
+<text x="520.0" y="76" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">40 份直接初稿 D 和 40 份历史修订稿 M</text>
+<line x1="520" y1="92" x2="520" y2="112" stroke="#46546D" stroke-width="2"/>
+<line x1="226" y1="112" x2="754" y2="112" stroke="#46546D" stroke-width="2"/>
+<line x1="226" y1="112" x2="226" y2="130" stroke="#46546D" stroke-width="2"/>
+<path d="M226 138 l-6 -10 h12 Z" fill="#46546D"/>
+<line x1="226" y1="216" x2="226" y2="239" stroke="#46546D" stroke-width="2"/>
+<path d="M226 247 l-6 -10 h12 Z" fill="#46546D"/>
+<line x1="754" y1="112" x2="754" y2="130" stroke="#46546D" stroke-width="2"/>
+<path d="M754 138 l-6 -10 h12 Z" fill="#46546D"/>
+<line x1="754" y1="216" x2="754" y2="239" stroke="#46546D" stroke-width="2"/>
+<path d="M754 247 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="46" y="140" width="360" height="76" rx="10" fill="#E8EFFF"/>
+<text x="226.0" y="173" fill="#294E9B" font-size="20" font-weight="700" text-anchor="middle">Style 1 · 基础提示词</text>
+<text x="226.0" y="200" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">要求保留原意，词数浮动不超过 10%</text>
+<rect x="574" y="140" width="360" height="76" rx="10" fill="#F2EBFF"/>
+<text x="754.0" y="173" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">Style 2 · 改进提示词</text>
+<text x="754.0" y="200" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">明确目标词数，限制中性稿的改动幅度</text>
+<rect x="46" y="249" width="360" height="76" rx="10" fill="#E8EFFF"/>
+<text x="226.0" y="282" fill="#294E9B" font-size="20" font-weight="700" text-anchor="middle">按三种风格改写</text>
+<text x="226.0" y="309" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每份原文分三次改写：中性、正式、通俗</text>
+<rect x="574" y="249" width="360" height="76" rx="10" fill="#F2EBFF"/>
+<text x="754.0" y="282" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">首次改写</text>
+<text x="754.0" y="309" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">240 份首次稿全部留存，单独评分</text>
+<line x1="226" y1="325" x2="226" y2="335" stroke="#46546D" stroke-width="2"/>
+<path d="M226 343 l-6 -10 h12 Z" fill="#46546D"/>
+<line x1="754" y1="325" x2="754" y2="335" stroke="#46546D" stroke-width="2"/>
+<path d="M754 343 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="46" y="345" width="360" height="76" rx="10" fill="#E8EFFF"/>
+<text x="226.0" y="378" fill="#294E9B" font-size="20" font-weight="700" text-anchor="middle">直接保留</text>
+<text x="226.0" y="405" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每种写法只生成一次，不做纠偏</text>
+<line x1="226" y1="421" x2="226" y2="600" stroke="#46546D" stroke-width="2"/>
+<path d="M226 608 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="574" y="345" width="360" height="76" rx="10" fill="#F2EBFF"/>
+<text x="754.0" y="378" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">程序检查</text>
+<text x="754.0" y="405" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">核对词数、编辑幅度、数字和限定词等</text>
+<line x1="754" y1="421" x2="754" y2="442" stroke="#46546D" stroke-width="2"/>
+<line x1="623" y1="442" x2="885" y2="442" stroke="#46546D" stroke-width="2"/>
+<line x1="623" y1="442" x2="623" y2="460" stroke="#46546D" stroke-width="2"/>
+<path d="M623 468 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="507" y="470" width="232" height="76" rx="10" fill="#F2EBFF"/>
+<text x="623.0" y="503" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">151 份通过</text>
+<text x="623.0" y="530" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用首次稿</text>
+<line x1="623" y1="546" x2="623" y2="576" stroke="#46546D" stroke-width="2"/>
+<line x1="885" y1="442" x2="885" y2="460" stroke="#46546D" stroke-width="2"/>
+<path d="M885 468 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="769" y="470" width="232" height="76" rx="10" fill="#FFF2E7"/>
+<text x="885.0" y="503" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">89 份未通过</text>
+<text x="885.0" y="530" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">按检查结果纠偏一次</text>
+<line x1="885" y1="546" x2="885" y2="576" stroke="#46546D" stroke-width="2"/>
+<line x1="623" y1="576" x2="885" y2="576" stroke="#46546D" stroke-width="2"/>
+<line x1="754" y1="576" x2="754" y2="600" stroke="#46546D" stroke-width="2"/>
+<path d="M754 608 l-6 -10 h12 Z" fill="#46546D"/>
+<rect x="46" y="610" width="360" height="76" rx="10" fill="#E8EFFF"/>
+<text x="226.0" y="643" fill="#294E9B" font-size="20" font-weight="700" text-anchor="middle">第一轮结果</text>
+<text x="226.0" y="670" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">240 份改写稿</text>
+<rect x="574" y="610" width="360" height="76" rx="10" fill="#F2EBFF"/>
+<text x="754.0" y="643" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">第二轮最终结果</text>
+<text x="754.0" y="670" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">151 份首次稿 ＋ 89 份纠偏稿</text>
 </svg>

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI 文本检测 v32 · 多模型协作与写作风格</title>
+<title>AI 文本检测 v32 · 增加多模型协作与写作风格改写</title>
 <style>
 summary{cursor:pointer;color:#135f5b;font-weight:650;padding:.65em 0}
 details{border-top:1px solid #cedcd9}
@@ -22,8 +22,7 @@ a:hover{color:#a0451b}
 strong{color:#133943;font-weight:680}
 h1,h2,h3{color:#103541;line-height:1.45;text-wrap:balance;margin:0}
 h1{font-size:clamp(28px,4vw,40px);letter-spacing:-.02em}
-h1+p{font-size:clamp(18px,2vw,22px);margin:13px 0 6px}
-h1+p strong{color:#006b60}
+h1+h2{border:0;margin-top:18px;padding-top:0}
 p{margin:13px 0}
 h2{border-top:1px solid #b7ccc9;margin:44px 0 18px;padding-top:27px;font-size:clamp(23px,3vw,29px)}
 h3{font-size:21px;margin-top:32px;color:#006b60}
@@ -53,7 +52,7 @@ footer{padding-bottom:40px;font-size:15px}
 @media(max-width:760px){
   h1{font-size:clamp(21px,6.7vw,28px)}h1 span{display:none}h1 b{display:block}
   body{font-size:16px}nav div,main,footer{padding-left:17px;padding-right:17px}
-  nav div{font-size:14px;gap:14px}nav a:first-child{font-size:16px}
+  nav div{font-size:14px;gap:10px;flex-wrap:wrap}nav a:first-child{font-size:16px}
   main{padding-top:22px}.duo{grid-template-columns:1fr;gap:12px}
   article{padding:13px 16px}article b{font-size:16px}article a{font-size:19px}
   table{min-width:550px;font-size:15px}th,td{padding:10px 12px}h2{margin-top:30px}h3{font-size:19px}
@@ -64,220 +63,236 @@ footer{padding-bottom:40px;font-size:15px}
   .scroll,.figure,pre{overflow:visible}img,table{min-width:0}table,article{font-size:10pt}
   pre{white-space:pre-wrap;color:black}th,td{padding:6px}a{text-decoration:none}}
 </style></head><body id="top">
-<nav aria-label="目录"><div><a href="#top">v32</a><a href="#baseline">从 v3 出发</a>
-<a href="#cross">多模型协作</a><a href="#style">Style</a><a href="#methods">复算</a></div></nav>
-<main><h1>AI 文本检测 v32<span> · </span><b>多模型协作与写作风格</b></h1>
-<p><strong>谁来修订、用什么语气写，会怎样影响 AI 文本检测？</strong></p>
-<p>我们用 ASQA 和 LFRQA 两个数据集、六个检测器做了 12 组比较。<strong>AUROC 越高，检测器越容易区分模型答案和人类答案。</strong> 下文的差值都用百分点表示。</p>
-<div class="duo"><article><b><strong><a href="../../analysis/cross_40/deliverables/CROSS.html">多模型协作</a></strong></b><small>每个数据集 40 题，先试 5 题，再用 35 题复验</small>复验中，<strong>12 组有 11 组</strong>在更换修订模型时，AUROC 的变化幅度大于更换初稿和审阅来源时。</article><article><b><strong><a href="../../analysis/feedback_style/deliverables/INDEX.html#style">Style 风格改写</a></strong></b><small>每个数据集前 5 题，两轮各 240 份改写稿</small>收紧改写规则后，MAGE 在两个数据集上的结果都反转了。第一轮更容易识别通俗稿，第二轮更容易识别正式稿。</article></div>
-<p class="links"><a href="../../analysis/deliverables/WALKTHROUGH.html">跟着算一遍</a>　·　<a href="../../analysis/deliverables/PROGRESS_ZH.md">一页简报</a>　·　<a href="../../analysis/cross_40/deliverables/FINDINGS_ZH.md">交叉修订</a>　·　<a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">空反馈与风格改写</a>　·　<a href="../../WORKSPACE_PATHS.md">项目导航</a>　·　<a href="../../RUNBOOK_ZH.md">离线复算</a></p>
-<h2 id="baseline">从 v3 到 v32，怎样分开看模型和写法的影响？</h2>
+<nav aria-label="目录"><div><a href="#top">v32</a>
+<a href="#compare">模块比较</a><a href="#cross">多模型协作</a><a href="#style">Style</a><a href="#methods">复算</a></div></nav>
+<main><h1>AI 文本检测 v32<span> · </span><b>增加多模型协作与写作风格改写</b></h1>
+<h2 id="overview">v32 的两条研究路线</h2>
 <p>在 <a href="../../analysis/baseline/deliverables/REPORT.html">v3 基线</a>中，从 Qwen3.6 Plus 换成 DeepSeek V4 Flash 后，48 组比较里有 47 组的 AUROC 下降。这 48 组覆盖 2 个数据集、4 种写作流程和 6 个检测器。</p>
-<p>其中，审阅修订流程由同一个模型写初稿、提意见、改终稿。三个环节一起换，很难判断差异来自哪一步。v32 先把最后一次修订单独拿出来比较，另用 v3 原文研究写法。</p>
-<a class="figure" href="../../analysis/deliverables/routes.svg"><img src="../../analysis/deliverables/routes.svg" alt="交叉修订使用 v3 初稿和审阅记录。Style 独立使用 v3 初稿 D 和历史修订稿 M。" /></a>
-<h2 id="cross">01　多模型协作 · 谁写初稿，谁改终稿？</h2>
-<p>每道题由两个模型各用两个随机种子写出 4 份初稿。我们取出 v3 的 <strong>320 份初稿</strong>，把每份初稿连同问题、审阅意见和词数报告分别交给 Qwen 和 DeepSeek。两次请求只换模型，共得到 <strong>640 份终稿</strong>。</p>
-<h3>用一个例子读懂交叉修订</h3>
+<p>我们用 ASQA 和 LFRQA 两个数据集、六个检测器做了 12 组比较。<strong>AUROC 越高，代表检测器区分模型答案和人类答案的能力越强。</strong> 下文的差值都用百分点表示。</p>
+<a class="figure" href="../../analysis/deliverables/experiment-overview.svg"><img src="../../analysis/deliverables/experiment-overview.svg" alt="v3 发现更换生成模型明显影响检测结果。多模型协作通过交叉修订和空反馈对照研究谁来修订、建议是否起作用。Style 通过风格改写研究不同写法，并控制篇幅和内容。三项实验共用六个检测器。" /></a>
+<div class="duo"><article><b><strong><a href="../../analysis/cross_40/deliverables/FINDINGS_ZH.md">多模型协作</a></strong></b><small>每个数据集 40 题</small>用每个数据集的后 35 题复验，<strong>12 组中有 11 组</strong>在更换修订模型时，AUROC 的变化幅度大于更换初稿和审阅来源时。</article><article><b><strong><a href="../../analysis/deliverables/STYLE_COMPARISON_ZH.md">Style 风格改写</a></strong></b><small>每个数据集前 5 题</small>以直接写作为基准，通俗改写使 AUROC 变化的幅度接近更换生成模型，正式和中性改写的变化较小。</article></div>
+<h2 id="compare">不同模块的比较方法</h2>
+<p>以 <strong>D（直接写作）</strong> 为共同基准，分别比较更换生成模型、加入检索、审阅修订、规划或风格改写后的结果。为覆盖所有写法，我们取 ASQA 和 LFRQA 各前 5 题，固定题目、随机种子、人类参照答案和检测器。Style 使用第二轮受控改写的最终稿。</p>
+<a class="figure" href="../../analysis/deliverables/style-design.svg"><img src="../../analysis/deliverables/style-design.svg" alt="直接写作 D 与更换生成模型、检索、审阅修订、规划和三种 Style 改写分别比较。" /></a>
+<h3>实验结果</h3>
+<p>每个数据集和检测器算一组。对各个模块，先分别算出 Qwen 和 DeepSeek 相对各自 D 的 AUROC 变化，取绝对值后等权平均，再取 12 组的中位数。<strong>幅度只表示变化有多大，升高和降低都算。</strong> 换模型一列直接比较两种模型的 D。</p>
+<a class="figure" href="../../analysis/deliverables/style-comparison.svg"><img src="../../analysis/deliverables/style-comparison.svg" alt="同题比较。更换生成模型、R 检索、M 审阅修订、S 规划、中性、正式、通俗改写的 AUROC 变化幅度中位数分别为 11.50、7.00、6.80、6.48、1.60、3.83 和 10.88 个百分点。" /></a>
+<p><strong>三种写法与其他模块的相对位置不同。</strong> 通俗改写的变化幅度中位数为 <strong>10.88</strong> 个百分点，高于检索（7.00）、审阅修订（6.80）和规划（6.48），接近直接换模型（11.50）。正式改写（3.83）和中性改写（1.60）都低于这三个模块。</p>
+<p>逐组比较，通俗改写的变化幅度在 <strong>6/12</strong> 组超过检索、<strong>8/12</strong> 组超过审阅修订、<strong>7/12</strong> 组超过规划。例如，Qwen 的 ASQA 答案改成通俗稿后，Fast-GPT2 的 AUROC 上升 18.80 个百分点，Desklib 却下降 20.40 个百分点。</p>
+<p><strong>数据集会改变排序。</strong> 在 ASQA 上，通俗改写的变化幅度最大（16.03）。在 LFRQA 上，它只有 3.90，低于 R、M、S 和换模型。每次去掉一道题重算，10 次里有 5 次通俗改写超过换模型，另 5 次顺序相反。这批题还不足以判断两者谁的影响稳定更大。</p>
+<details><summary>查看对照条件和计算示例</summary>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>改变的变量</th>
+<th>对照方法</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>生成模型</td>
+<td>固定直接写作流程，比较 Qwen 和 DeepSeek 的答案</td>
+</tr>
+<tr>
+<td>R、M、S</td>
+<td>固定生成模型，分别比较检索后写作（R）、审阅后修订（M）、先规划再写（S）与直接写作（D）</td>
+</tr>
+<tr>
+<td>Style</td>
+<td>由 Qwen 把同一份 D 原文分别写成中性、正式、通俗三稿，每稿都和原文比较</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>怎样读数？</strong> 每个数据集和检测器算一组 AUROC 差值，取绝对值衡量变化幅度。R、M、S 和 Style 都先在两种初稿来源内分别计算，再平均两个绝对值。最后取 12 组的中位数。数值越大，说明检测结果变化越大，升降方向见<a href="../../analysis/deliverables/STYLE_COMPARISON_ZH.md">逐组结果与逐题复查</a>。</p>
+<p>例如，在 ASQA 的 Fast-GPT2 上，通俗改写让 Qwen 初稿的 AUROC 上升 18.80 个百分点，DeepSeek 初稿上升 15.10 个百分点。这一组的变化幅度为 <strong>(18.80 + 15.10) ÷ 2 = 16.95</strong> 个百分点。</p>
+<p>Style 统一由 Qwen 改写，因此改写 DeepSeek 初稿时也换了执笔模型。这里衡量的是接入整步改写后的变化，包含措辞、篇幅和内容变化。现有实验只对 D 和 M 做过 Style 改写，尚未测量在 R 或 S 后追加 Style 的效果。</p>
+</details>
+<h2 id="cross">01　多模型协作 · 初稿来源与修订模型的影响</h2>
+<p>在 v3 的审阅修订流程中，同一个模型写初稿、提意见、改终稿。三个环节一起换，很难判断检测结果的变化来自哪一步。v32 把同一份初稿和意见分别交给两个模型修订。</p>
+<a class="figure" href="../../analysis/deliverables/routes.svg"><img src="../../analysis/deliverables/routes.svg" alt="以一道题为例，Qwen 和 DeepSeek 分别写初稿并自行审阅。每份初稿和意见分别交给两个模型修订，得到四种组合。" /></a>
+<p>每道题用两个随机种子各做一次。两个数据集共 80 题，得到 <strong>320 份初稿、640 份终稿</strong>。</p>
+<h3>交叉修订的一个例子</h3>
 <p>下图用 ASQA 后 35 题演示。每个百分数都是 Desklib 在这一批题上的 AUROC。</p>
 <a class="figure" href="../../analysis/deliverables/cross-design.svg"><img src="../../analysis/deliverables/cross-design.svg" alt="横向固定初稿和意见，换修订模型。纵向固定修订模型，一起换初稿和审阅来源。" /></a>
+<p>以第一行为例，Qwen 写的初稿由 Qwen 修订时，AUROC 为 95.93%，由 DeepSeek 修订时为 75.06%，相差 <strong>20.87 个百分点</strong>。<a href="../../analysis/deliverables/WALKTHROUGH.html">查看四个数的计算过程</a></p>
+<h3>六个检测器的复验结果</h3>
+<p class="links"><a href="../../analysis/pilot_05/deliverables/CROSS_ZH.md">每个数据集前 5 题的小试</a>中，12 组的 Qwen 修订稿 AUROC 都更高。我们用各自剩下的 35 题复验，沿用上图的两种比较方法，差值都按 Qwen 减 DeepSeek 计算。</p>
 <ul>
-<li><strong>横着看谁改终稿。</strong> 例如，Qwen 的初稿交给 Qwen 修订，AUROC 为 95.93%，交给 DeepSeek 则为 75.06%。两行分别相减后取平均，修订模型差为 <strong>+22.16</strong>。</li>
-<li><strong>竖着看谁写初稿、提意见。</strong> 固定每列的修订模型，上下相减后取两列平均，来源差为 <strong>+2.45</strong>。这里初稿和意见一起换，无法单独估计审阅意见的作用。</li>
+<li><strong>修订差</strong>用蓝色圆点表示。固定初稿和审阅意见，只换修订模型。横向计算每一行的 AUROC 差值，再取两行的平均值。上例为 <strong>+22.16</strong>。</li>
+<li><strong>来源差</strong>用橙色菱形表示。固定修订模型，一起换掉写初稿和提意见的模型。纵向计算每一列的 AUROC 差值，再取两列的平均值。上例为 <strong>+2.45</strong>。</li>
 </ul>
-<p>两种差值都按 Qwen 减 DeepSeek 计算。<a href="../../analysis/deliverables/WALKTHROUGH.html">查看四个数的计算过程</a></p>
-<h3>其他检测器也有同样的结果吗？</h3>
-<p class="links"><a href="../../analysis/pilot_05/deliverables/CROSS_ZH.md">每个数据集前 5 题的小试</a>中，12 组的 Qwen 修订稿 AUROC 都更高。用各自剩下的 35 题复验时，可以从两个角度读图。</p>
+<p>下图每行对应一个检测器。哪个点离零线更远，换掉对应模型时 AUROC 的变化幅度就更大。</p>
 <a class="figure" href="../../analysis/deliverables/reviser.svg"><img src="../../analysis/deliverables/reviser.svg" alt="每域后 35 题，换修订模型与换初稿及审阅来源的 AUROC 差值对比" /></a>
 <ul>
-<li><strong>看幅度，比较两个点离零线的距离。</strong> 11 组的修订模型差更大。唯一例外是 ASQA 的 RADAR（3.19 对 3.32）。</li>
-<li><strong>看方向，比较修订模型差与零的位置。</strong> 11 组的 Qwen 修订稿 AUROC 更高，其中 8 组的同时 95% 置信区间完全高于零。唯一负值来自 ASQA 的 Fast-GPT2（−1.61），区间包含零。</li>
+<li><strong>从幅度看</strong>，11 组的修订差绝对值更大。唯一例外是 ASQA 的 RADAR（3.19 对 3.32）。</li>
+<li><strong>从方向看</strong>，11 组的 Qwen 修订稿 AUROC 更高，其中 8 组的同时 95% 置信区间完全高于零。唯一负值来自 ASQA 的 Fast-GPT2（−1.61），区间包含零。</li>
 </ul>
 <details><summary>复验数据 · 置信区间、固定阈值与实际检出数</summary>
 <p>ASQA 上，Desklib 的修订差为 +22.16 个百分点，同时 95% 区间为 [+12.94, +31.38]。LFRQA 上，修订差为 +26.57，同时 95% 区间为 [+18.33, +34.81]。</p>
 <p>AUROC 衡量排序，实际检出数还取决于阈值。LFRQA 后 35 题中，每个模型各修订 140 份。Desklib 将分数严格高于 5.479930400848389 的答案判为机器生成，检出 DeepSeek 稿 32 份、Qwen 稿 115 份，相差 <strong>83 份</strong>。SuperAnnotate 在自己的固定阈值下只多检出 1 份。</p>
-<p class="links"><a href="../../analysis/cross_40/deliverables/FINDINGS_ZH.md">查看全部区间</a> · <a href="../../analysis/cross_40/deliverables/CROSS.html#examples">按题查看初稿和两份修订</a> · <a href="../../experiments/cross/n40/deliverables/REPORT.html">合并 40 题的分层结果</a></p>
+<p class="links"><a href="../../analysis/cross_40/deliverables/FINDINGS_ZH.md">查看全部区间</a> · 按题查看初稿和两份修订（本地） · 合并 40 题的分层结果（本地）</p>
 </details>
-<h3>去掉审阅建议，两个修订模型还有差异吗？</h3>
-<p><strong>有。</strong> 在两个数据集各 40 题的空反馈对照中，12 组的 Qwen 修订稿 AUROC 都更高，其中 8 组的同时 95% 置信区间完全高于零。这里仅清空内容建议，模型仍能看到问题、初稿、修订要求和词数报告。</p>
+<h3>空反馈对照实验</h3>
+<a class="figure" href="../../analysis/deliverables/review-flow.svg"><img src="../../analysis/deliverables/review-flow.svg" alt="v3 中，写初稿的模型引用原句并提出建议，程序校验建议并统计词数。v32 分别保留或清空内容建议，交给两个模型修订，再比较检测结果。" /></a>
+<p>在两个数据集各 40 题的空反馈对照中，12 组的 Qwen 修订稿 AUROC 都更高，其中 8 组的同时 95% 置信区间完全高于零。</p>
 <a class="figure" href="../../analysis/deliverables/feedback-flow.svg"><img src="../../analysis/deliverables/feedback-flow.svg" alt="320 份初稿中，123 份删除建议后新生成 246 份终稿，197 份原本无建议，复用 394 份终稿。" /></a>
 <p><strong>建议本身有什么影响？</strong> 只看原本有建议的 123 份初稿，固定修订模型，用保留建议时的 AUROC 减去清空建议时的 AUROC。12 组中只有两组的同时 95% 置信区间不含零，且方向相反。两组都来自 LFRQA，Fast-GPT2 为 <strong>+4.88</strong>，Desklib 为 <strong>−7.92</strong>。</p>
 <details><summary>看一个例子 · 一条建议怎样改变两份终稿</summary>
 <p class="links"><a href="../../analysis/feedback_style/deliverables/READING_ZH.md">ASQA 第 27 题</a>的初稿写的是“第六集”。审阅意见建议核查是否为“第五集”，两个模型都改成了第五集。清空建议后，两者都保留了第六集。题库记录的是第三集。</p>
-<p class="links"><a href="../../analysis/feedback_style/deliverables/INDEX.html">空反馈交互报告</a> · <a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">配对结果与区间</a></p>
+<p class="links">空反馈交互报告（本地） · <a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">配对结果与区间</a></p>
 </details>
-<h2 id="style">02　Style · 正式稿和通俗稿，哪种更容易被检测？</h2>
-<p>固定由 Qwen 改写，每份 v3 原文分别写成中性、正式和通俗三稿。中性稿用来观察轻微改述的影响，正式稿和通俗稿直接配对比较。<strong>两轮都从相同的 v3 原文开始。</strong></p>
-<a class="figure" href="../../analysis/deliverables/style-flow.svg"><img src="../../analysis/deliverables/style-flow.svg" alt="两轮各改写 80 个原文任务。第二轮保留 151 份首次稿，另外 89 份各纠偏一次，共 240 份最终稿。" /></a>
-<details><summary>实验设计 · 10 道题如何得到每轮 240 份改写稿</summary>
+<h2 id="style">02　Style · 同一份初稿的风格改写与审阅修订</h2>
+<p>交叉修订表明，最后由谁执笔会影响检测。为了进一步比较<strong>最后一步做什么</strong>，我们取同一批直接初稿 D，固定由 Qwen 执笔，让它分别按审阅结果修订、清空建议后修订，或写成中性、正式、通俗三稿。每份输出都和它自己的 D 比。</p>
+<a class="figure" href="../../analysis/deliverables/style-variants.svg"><img src="../../analysis/deliverables/style-variants.svg" alt="同一份原文分别交给 Qwen 做三次独立改写，得到中性稿、正式稿和通俗稿。" /></a>
+<h3>Style 1 · 中性稿改动过大，通俗稿经常超长</h3>
+<p>第一轮要求 Qwen 每次独立读取原文，保留原有信息，把词数控制在原文的 ±10% 以内。我们用中性稿估计轻微改写本身的影响，再观察正式和通俗两种写法会带来多大变化。</p>
+<p><strong>中性稿没有起到轻微改写的对照作用。</strong> 中性稿平均词编辑率为 <strong>37.1%</strong>，几乎与正式稿（37.4%）相同，通俗稿为 42.2%。以直接初稿 D 为基准，中性改写的 AUROC 变化幅度中位数达到 <strong>12.25 个百分点</strong>，甚至超过更换生成模型的 <strong>11.50</strong>。这让我们很难分清检测变化有多少来自写作风格，有多少来自大幅重写。</p>
+<p><strong>篇幅也随写法变化。</strong> 原文平均 87.8 词，正式稿 96.4 词，通俗稿 106.7 词。80 份通俗稿中有 63 份超长。例如，<a href="../../analysis/pilot_05/deliverables/CONTENT_AUDIT_ZH.md">ASQA 第 1 题</a>的原文有 90 词，通俗稿补了两句关于作品主题的解释，写到 <strong>127 词</strong>。检测器最多读前 128 个 token，扩写还可能把原有信息挤出检测范围。</p>
+<p><strong>词数合规也可能改变原意。</strong> 例如，<a href="../../analysis/feedback_style/deliverables/READING_ZH.md">ASQA 第 4 题</a>的一份改写把 <em>curb inflation</em>（抑制通胀）改成 <em>stop inflation</em>（阻止通胀），语气更强。用第二轮规则回查第一轮的 240 份稿件，107 份超长，另有 99 份词数合规却触发其他检查。检查项也包括编辑幅度和改写不足，206 份是触发规则的稿件数，不能当作事实错误数。</p>
+<h3>Style 2 · 从原文重新改写，检查后最多纠偏一次</h3>
+<p><strong>两轮都从同一批 v3 原文出发。</strong> 第二轮改了提示词，也增加了程序检查。为了分清变化出现在首次改写还是纠偏之后，我们把第二轮的首次稿和最终稿分别留存、评分。</p>
+<a class="figure" href="../../analysis/deliverables/style-flow.svg"><img src="../../analysis/deliverables/style-flow.svg" alt="Style 1 使用基础提示词，直接保留结果。Style 2 从相同原文重新改写，程序检查后保留 151 份首次稿，另有 89 份各纠偏一次。" /></a>
+<ul>
+<li><strong>限制中性稿的改动。</strong> 将词级编辑次数上限设为原文词数的 20%，同时检查句数。</li>
+<li><strong>明确目标词数。</strong> 以魔戒那道题为例，提示中写明目标为 90 词、允许 81～99 词，要求通俗稿不补例子或总结。第二轮首次稿写了 <strong>92 词</strong>。</li>
+<li><strong>检查内容。</strong> 程序核对数字、单位、否定词、条件和语气强弱（如 <em>may</em> 和 <em>must</em>）。触发规则时，Qwen 根据原文、首次稿和具体问题再改一次。89 份纠偏稿中，45 份通过复查，44 份仍有标记，全部保留。</li>
+</ul>
+<h3>两轮改写的质量变化</h3>
+<p>质量检查覆盖 <strong>80 个原文任务</strong>，包括 40 份直接初稿 D 和 40 份历史审阅稿 M。每份原文各写三稿，每轮共 240 份。</p>
+<a class="figure" href="../../analysis/deliverables/style-quality.svg"><img src="../../analysis/deliverables/style-quality.svg" alt="第二轮中性稿改动更少：词编辑率 37.1% → 3.0% → 3.4%。三稿篇幅均合规的原文从 10/80 增到 45/80，再到 62/80。" /></a>
+<details><summary>查看改写质量的完整数值</summary>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>版本</th>
-<th>怎么写</th>
-<th>为什么保留这一版</th>
+<th>指标</th>
+<th style="text-align:right">Style 1</th>
+<th style="text-align:right">Style 2 首次稿</th>
+<th style="text-align:right">Style 2 最终稿</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>原文 Original</td>
-<td>沿用 v3 的 D 或 M</td>
-<td>给每份改写提供起点</td>
+<td>单稿词数合规率</td>
+<td style="text-align:right">55.42%</td>
+<td style="text-align:right">81.25%</td>
+<td style="text-align:right"><strong>91.67%</strong></td>
 </tr>
 <tr>
-<td>中性 Neutral</td>
-<td>尽量保持原有语气，做少量改述</td>
-<td>看单是再写一遍，检测结果会变多少</td>
-</tr>
-<tr>
-<td>正式 Formal</td>
-<td>用更精确的词和完整分句</td>
-<td>与通俗版比较同一内容的不同表达</td>
-</tr>
-<tr>
-<td>通俗 Plain</td>
-<td>用常见词和直接的动词，必要时拆句</td>
-<td>与正式版配对，减少原文差异的影响</td>
-</tr>
-</tbody>
-</table></div>
-<p>ASQA 和 LFRQA 各 5 题，每题有 2 个来源模型、2 个种子和 D、M 两种原文，共 <strong>80 个原文任务</strong>。其中 4 对 D、M 正文相同，实际有 76 篇不同文本。两轮各保留 240 份改写稿，共用 <strong>10 道独立题目</strong>。</p>
-</details>
-<h3>第一轮 · MAGE 更容易区分通俗稿，通俗稿也更长</h3>
-<p>通俗稿平均 106.7 词，正式稿平均 96.4 词。80 份通俗稿里有 <strong>63 份超长</strong>。</p>
-<p>例如，<a href="../../analysis/pilot_05/deliverables/CONTENT_AUDIT_ZH.md">ASQA 第 1 题</a>问谁铸造了魔戒。原文 90 词，按 ±10% 的要求最多写 99 词。通俗稿补了两句解释主题和象征意义的话，写到 <strong>127 词</strong>。检测器最多读前 128 个 token，扩写还可能把原有信息挤出检测范围。</p>
-<h3>第二轮 · 收紧规则后，MAGE 更容易区分正式稿</h3>
-<p>第二轮直接写明目标词数，要求通俗稿不补例子或总结，限制中性稿的改动幅度，并检查数字、单位和限定词。魔戒这道题的通俗稿缩到了 <strong>92 词</strong>。</p>
-<p>下表把首次稿和纠偏后的最终稿分开。<strong>AUROC 差值按正式稿减通俗稿计算</strong>，正值表示正式稿更容易区分，负值表示通俗稿更容易区分。</p>
-<div class="scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>同一批原文上的比较</th>
-<th style="text-align:right">第一轮</th>
-<th style="text-align:right">第二轮首次稿</th>
-<th style="text-align:right">第二轮最终稿</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>单稿词数合规</td>
-<td style="text-align:right">133/240（55.42%）</td>
-<td style="text-align:right">195/240（81.25%）</td>
-<td style="text-align:right"><strong>220/240（91.67%）</strong></td>
-</tr>
-<tr>
-<td>同一原文的三稿词数均合规</td>
+<td>同一原文的三稿均合规</td>
 <td style="text-align:right">10/80（12.5%）</td>
 <td style="text-align:right">45/80（56.25%）</td>
 <td style="text-align:right"><strong>62/80（77.5%）</strong></td>
 </tr>
 <tr>
-<td>MAGE · ASQA（百分点）</td>
-<td style="text-align:right">−14.35</td>
-<td style="text-align:right"><strong>+16.25</strong></td>
-<td style="text-align:right">+14.14</td>
+<td>通俗稿超长</td>
+<td style="text-align:right">63/80</td>
+<td style="text-align:right">15/80</td>
+<td style="text-align:right"><strong>6/80</strong></td>
 </tr>
 <tr>
-<td>MAGE · LFRQA（百分点）</td>
-<td style="text-align:right">−16.06</td>
-<td style="text-align:right"><strong>+14.34</strong></td>
-<td style="text-align:right">+15.28</td>
-</tr>
-</tbody>
-</table></div>
-<p><strong>两个数据集上的排序都在纠偏前反转了。</strong> 第二轮首次改写时，三稿同时合规的组数从 10 增至 45，MAGE 已经对正式稿给出更高的 AUROC。纠偏又增加了 17 组合规稿，两个数据集的排序都没变。</p>
-<a class="figure" href="../../analysis/deliverables/style.svg"><img src="../../analysis/deliverables/style.svg" alt="MAGE 正式减通俗的 AUROC 差值。ASQA 从负 14.35 变为正 14.14，LFRQA 从负 16.06 变为正 15.28" /></a>
-<details><summary>改写检查 · 哪些稿件需要纠偏，哪些变化仍会漏掉？</summary>
-<p>用第二轮规则<a href="../../experiments/style_v2/deliverables/CHECKS.html">回查第一轮的 240 份稿件</a>，107 份超长，另有 99 份词数合规却触发其他检查。第二轮给中性稿设定 20% 的词级编辑上限，对数字、单位、否定、条件和语气限定词进行检查，疑似专名变化单独标记。</p>
-<p>纠偏后仍有 44 份触发至少一项检查，全部保留。检测分数不参与选稿。</p>
-<div class="scroll" tabindex="0"><table>
-<thead>
-<tr>
-<th>检查项</th>
-<th style="text-align:right">第一轮</th>
-<th style="text-align:right">第二轮首次稿</th>
-<th style="text-align:right">第二轮最终稿</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td>通俗版过长稿件</td>
-<td style="text-align:right">63 份</td>
-<td style="text-align:right">15 份</td>
-<td style="text-align:right"><strong>6 份</strong></td>
-</tr>
-<tr>
-<td>中性版平均词编辑率</td>
+<td>中性稿平均词编辑率</td>
 <td style="text-align:right">37.1%</td>
 <td style="text-align:right">3.0%</td>
 <td style="text-align:right"><strong>3.4%</strong></td>
 </tr>
 <tr>
-<td>正式版与通俗版的平均句长差（词）</td>
-<td style="text-align:right">7.18</td>
-<td style="text-align:right">3.57</td>
-<td style="text-align:right">3.22</td>
-</tr>
-<tr>
-<td>正式版与通俗版的平均词长差（字符）</td>
-<td style="text-align:right">0.62</td>
-<td style="text-align:right">0.60</td>
-<td style="text-align:right">0.50</td>
+<td>正式稿与通俗稿的平均句长差</td>
+<td style="text-align:right">7.18 词</td>
+<td style="text-align:right">3.57 词</td>
+<td style="text-align:right">3.22 词</td>
 </tr>
 </tbody>
 </table></div>
-<p>正式稿和通俗稿的平均句长差也从 7.18 词缩小到 3.22 词。个别改写还会改变原意。比如 <a href="../../analysis/feedback_style/deliverables/READING_ZH.md">ASQA 第 4 题</a>把 <em>curb inflation</em>（抑制通胀）改成 <em>stop inflation</em>（阻止通胀），语气更强，规则却没有标出来。</p>
 </details>
-<h3>如果检测器只读前 64 个 token 呢？</h3>
-<p>把人类答案和模型答案的输入上限一起从 128 缩到 64 个 token 后，MAGE 两轮之间的变化幅度明显缩小。ASQA 从 <strong>28.49</strong> 降到 <strong>3.03</strong> 个百分点，95% 置信区间跨零。LFRQA 从 <strong>31.34</strong> 降到 <strong>14.85</strong> 个百分点，区间仍高于零。</p>
-<details><summary>检测结果 · MAGE 在两个窗口下的差值与 95% 置信区间</summary>
-<p>每一列的风格差均按正式稿减通俗稿计算，单位为 AUROC 百分点。最后一列用第二轮最终稿的风格差减去第一轮的风格差，方括号内为配对变化的逐项 95% 区间。</p>
+<p>第二轮中性稿更接近原文，篇幅也更稳定。同时，正式稿与通俗稿的平均句长差缩小了，说明两种写法在句长上的区别也减弱了。</p>
+<h3>两轮改写对检测结果的影响</h3>
+<p>为与 R、M、S 比较，下面只用 <strong>40 份直接初稿 D</strong>（两个数据集各 5 题 × 2 个来源模型 × 2 个种子）。每稿与对应的 D 比较。每组先将两个来源模型各自的 AUROC 差值取绝对值，再等权平均。表中列出 12 组的中位数（百分点）。</p>
+<a class="figure" href="../../analysis/deliverables/style-detection.svg"><img src="../../analysis/deliverables/style-detection.svg" alt="对 40 份 D 初稿，三阶段 AUROC 变化幅度（百分点）：中性 12.25、1.90、1.60；正式 5.98、3.73、3.83；通俗 5.20、10.40、10.88。" /></a>
+<details><summary>查看三种写法的完整数值</summary>
 <div class="scroll" tabindex="0"><table>
 <thead>
 <tr>
-<th>数据集</th>
-<th style="text-align:right">窗口上限</th>
-<th style="text-align:right">第一轮</th>
-<th style="text-align:right">第二轮最终稿</th>
-<th style="text-align:right">两轮变化 [95% 区间]</th>
+<th>写法</th>
+<th style="text-align:right">Style 1</th>
+<th style="text-align:right">Style 2 首次稿</th>
+<th style="text-align:right">Style 2 最终稿</th>
 </tr>
 </thead>
 <tbody>
 <tr>
-<td>ASQA</td>
-<td style="text-align:right">128</td>
-<td style="text-align:right">−14.35</td>
-<td style="text-align:right">+14.14</td>
-<td style="text-align:right">+28.49 [+16.29, +41.48]</td>
+<td>中性 Neutral</td>
+<td style="text-align:right"><strong>12.25</strong></td>
+<td style="text-align:right">1.90</td>
+<td style="text-align:right">1.60</td>
 </tr>
 <tr>
-<td>ASQA</td>
-<td style="text-align:right">64</td>
-<td style="text-align:right">−1.69</td>
-<td style="text-align:right">+1.34</td>
-<td style="text-align:right">+3.03 [−9.35, +16.93]</td>
+<td>正式 Formal</td>
+<td style="text-align:right">5.98</td>
+<td style="text-align:right">3.73</td>
+<td style="text-align:right">3.83</td>
 </tr>
 <tr>
-<td>LFRQA</td>
-<td style="text-align:right">128</td>
-<td style="text-align:right">−16.06</td>
-<td style="text-align:right">+15.28</td>
-<td style="text-align:right">+31.34 [+23.21, +40.39]</td>
-</tr>
-<tr>
-<td>LFRQA</td>
-<td style="text-align:right">64</td>
-<td style="text-align:right">−7.24</td>
-<td style="text-align:right">+7.61</td>
-<td style="text-align:right">+14.85 [+5.70, +23.09]</td>
+<td>通俗 Plain</td>
+<td style="text-align:right">5.20</td>
+<td style="text-align:right"><strong>10.40</strong></td>
+<td style="text-align:right"><strong>10.88</strong></td>
 </tr>
 </tbody>
 </table></div>
-<p>在 128 token 窗口下，从第二轮首次稿到最终稿，ASQA 的差值变化为 −2.11 个百分点，LFRQA 为 +0.94，两项变化的逐项 95% 区间都包含零。</p>
 </details>
-<p><strong>六个检测器的结果有多一致？</strong> 在默认的 128 token 窗口下，正式稿 AUROC 更高的组合从第一轮的 9/12 增至第二轮最终稿的 10/12。最终稿中有 5 组的同时 95% 置信区间完全高于零。MAGE 的变化最大，也对输入长度敏感。两轮共用 10 道题，篇幅、措辞和句长差一起变化，这次小试还无法分清它们各自对检测结果的影响。</p>
-<p class="links"><a href="../../analysis/feedback_style/deliverables/INDEX.html#style">两轮逐稿对照</a> · <a href="../../analysis/pilot_05/deliverables/STYLE_ZH.md">第一轮结果</a> · <a href="../../experiments/style_v2/README.md">第二轮规则</a> · <a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">短输入复查与完整区间</a></p>
+<p><strong>排序在第二轮首次改写时就反转了：中性稿从变化最大变成最小，通俗稿反过来。</strong> 后续纠偏主要改善篇幅合规，排序没再变。图中比较的是点估计；横条长短只表示变化大小，不区分 AUROC 升降。</p>
+<h3>由 Qwen 执笔时的修订与改写结果</h3>
+<a class="figure" href="../../analysis/deliverables/style-qwen.svg"><img src="../../analysis/deliverables/style-qwen.svg" alt="固定 Qwen 执笔，以各自 D 为基准；Qwen 初稿的通俗改写变化最大，DeepSeek 初稿的清空建议后修订变化最大。" /></a>
+<details><summary>查看固定 Qwen 执笔的完整数值</summary>
+<div class="scroll" tabindex="0"><table>
+<thead>
+<tr>
+<th>初稿来源</th>
+<th style="text-align:right">按原审阅结果修订</th>
+<th style="text-align:right">清空建议后修订</th>
+<th style="text-align:right">中性</th>
+<th style="text-align:right">正式</th>
+<th style="text-align:right">通俗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Qwen</td>
+<td style="text-align:right">4.65</td>
+<td style="text-align:right">4.10</td>
+<td style="text-align:right">1.75</td>
+<td style="text-align:right">4.00</td>
+<td style="text-align:right"><strong>11.80</strong></td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td style="text-align:right">8.98</td>
+<td style="text-align:right"><strong>10.45</strong></td>
+<td style="text-align:right">1.10</td>
+<td style="text-align:right">1.95</td>
+<td style="text-align:right">6.15</td>
+</tr>
+<tr>
+<td>两种来源等权</td>
+<td style="text-align:right">8.49</td>
+<td style="text-align:right">8.66</td>
+<td style="text-align:right">1.60</td>
+<td style="text-align:right">3.83</td>
+<td style="text-align:right"><strong>10.88</strong></td>
+</tr>
+</tbody>
+</table></div>
+</details>
+<p><strong>只看 Qwen 写、Qwen 改的初稿，通俗改写比两种修订带来的变化都大。换成 DeepSeek 初稿，排序相反。</strong> 图中使用 v32 同一批前 5 题的 Qwen 修订稿，首页的 M 则使用 v3 由原模型自行修订的历史稿。两种来源等权时先在每组内平均，再取中位数。</p>
+<p>这些结果描述了接入整步改写后的变化。两轮同时调整了措辞、篇幅和编辑幅度，独立问题也只有 10 道。现有数据可以比较不同处理方式，尚不能确定单独改变语体能带来多大变化。<a href="../../analysis/deliverables/STYLE_COMPARISON_ZH.md">查看逐组结果、方向和删题复查</a></p>
+<details><summary>补充分析 · 正式稿与通俗稿的检测差异</summary>
+<p>这项分析使用 D 和 M 两类原文，考察改写规则和检测输入长度会怎样影响两种写法的差距。默认最多读前 128 个 token，正式稿 AUROC 更高的组合从第一轮的 9/12 增至第二轮的 10/12。</p>
+<p>以变化最大的 MAGE 为例，正式稿减通俗稿的 AUROC 差值在第二轮首次稿就由负转正。把人答和机答都缩短到前 64 个 token 后，两轮之间的变化在 ASQA 上从 28.49 缩小到 3.03 个百分点，95% 区间跨零。LFRQA 从 31.34 缩小到 14.85 个百分点，区间仍高于零。缩短窗口也改变了检测器读到的内容。</p>
+<a class="figure" href="../../analysis/deliverables/style.svg"><img src="../../analysis/deliverables/style.svg" alt="MAGE 在两轮改写中的正式稿与通俗稿差值" /></a>
+<p class="links">两轮逐稿对照（本地） · <a href="../../analysis/pilot_05/deliverables/STYLE_ZH.md">第一轮结果</a> · <a href="../../experiments/style_v2/README.md">第二轮规则</a> · <a href="../../analysis/feedback_style/deliverables/FINDINGS_ZH.md">短输入复查与完整区间</a></p>
+</details>
 <h2 id="methods">数据与复现</h2>
-<p><strong>两轮改写共用一个 <a href="../../source/style.py">Style 模块</a>。</strong> 批量实验和多模型写作链默认使用 <code>controlled</code>，先检查首次稿，触发规则时由同一个模型纠偏一次。要复现第一轮，指定 <code>--protocol basic</code>。两种配置都从原文独立改写。</p>
+<p><strong>两轮改写共用一个 <a href="../../source/style.py">Style 模块</a>。</strong> 批量实验和多模型写作链默认使用 <code>controlled</code>，对应 Style 2，先检查首次稿，触发规则时由同一个模型纠偏一次。要复现第一轮，指定 <code>--protocol basic</code>。两种配置都从原文独立改写。</p>
 <pre><code class="language-powershell"># 公开仓库可直接运行的离线测试（安装依赖后）
 python -I -B -X utf8 verification/test_style_unified.py
 
@@ -288,13 +303,14 @@ python -I -B -X utf8 v32.py status --route style --protocol basic
 <p class="links"><a href="../../RUNBOOK_ZH.md">运行指南</a>列出了两种配置的结果目录、请求预算和断点恢复方法。</p>
 <p>权重、原始数据和逐稿报告保存在本机。请在完整项目目录中打开这些链接，HTML 报告支持离线阅读。</p>
 <ul>
-<li><strong>基线</strong>　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。<a href="../../analysis/baseline/results/metrics.json">基线结果</a> · <a href="../../verification/REPORT_ZH.md">验证记录</a></li>
+<li><strong>基线</strong>　1,280 份模型答案和 400 份人类答案。复算的 96 组指标与 144 个配对区间均与历史值吻合。基线结果（本地） · <a href="../../verification/REPORT_ZH.md">验证记录</a></li>
 <li><strong>统计</strong>　每个数据集使用 100 份人类测试答案，另有 100 份用于校准。按题配对重抽 10,000 次，同一题的各版本一起抽取。同时区间把一组实验中的 12 项比较一起考虑。<a href="../../experiments/PROTOCOL_ZH.md">实验协议</a></li>
 <li><strong>复算</strong>　<a href="../../analysis/pilot_05/README.md">前 5 题</a> · <a href="../../analysis/cross_40/README.md">后 35 题与合并结果</a> · <a href="../../analysis/feedback_style/README.md">空反馈与风格改写</a> · <a href="../../analysis/source/readme_figures.py">图表代码</a></li>
 </ul>
 <p>在项目根目录使用已安装依赖的 Python 3.11 环境执行以下命令，均为离线检查。</p>
 <pre><code class="language-powershell">python -I -B -X utf8 v32.py verify --assets
 python -I -B -X utf8 analysis/source/readme_figures.py --check
+python -I -B -X utf8 analysis/source/style_comparison.py --check
 </code></pre>
 <p class="links"><a href="../../RUNBOOK_ZH.md">环境与完整验证步骤</a>　·　<a href="../../WORKSPACE_PATHS.md">数据、源码和报告位置</a></p>
 </main>

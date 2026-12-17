@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="302" viewBox="0 0 1040 302" role="img" aria-labelledby="title desc">
+<title id="title">同一份原文，三次独立改写</title><desc id="desc">Qwen 从同一份 v3 答案分别生成中性稿、正式稿和通俗稿。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="302" fill="#FFFFFF"/>
+<rect x="24" y="113" width="224" height="76" rx="10" fill="#F2F5FA"/>
+<text x="136.0" y="146" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">一份 v3 原文</text>
+<text x="136.0" y="173" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">初稿 D 或历史修订稿 M</text>
+<path d="M248 151 H281 V151 H304" fill="none" stroke="#46546D" stroke-width="2"/><path d="M312 151 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="314" y="113" width="224" height="76" rx="10" fill="#E8EFFF"/>
+<text x="426.0" y="146" fill="#294E9B" font-size="20" font-weight="700" text-anchor="middle">Qwen 改写</text>
+<text x="426.0" y="173" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每次都从原文开始</text>
+<path d="M538 151 H594 V57 H640" fill="none" stroke="#46546D" stroke-width="2"/><path d="M648 57 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="650" y="19" width="362" height="76" rx="10" fill="#F2F5FA"/>
+<text x="831.0" y="52" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">中性稿</text>
+<text x="831.0" y="79" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">尽量保留原有语气，只做少量改述</text>
+<path d="M538 151 H594 V151 H640" fill="none" stroke="#46546D" stroke-width="2"/><path d="M648 151 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="650" y="113" width="362" height="76" rx="10" fill="#F2EBFF"/>
+<text x="831.0" y="146" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">正式稿</text>
+<text x="831.0" y="173" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">选用更精确的词，写成完整分句</text>
+<path d="M538 151 H594 V245 H640" fill="none" stroke="#46546D" stroke-width="2"/><path d="M648 245 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="650" y="207" width="362" height="76" rx="10" fill="#DBF5EF"/>
+<text x="831.0" y="240" fill="#006457" font-size="20" font-weight="700" text-anchor="middle">通俗稿</text>
+<text x="831.0" y="267" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">使用常见词，必要时拆开长句</text>
+</svg>

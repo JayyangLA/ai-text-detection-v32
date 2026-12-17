@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="342" viewBox="0 0 1040 342" role="img" aria-labelledby="title desc">
+<title id="title">首次改写时，中性稿与通俗稿的变化幅度排序已反转</title><desc id="desc">三阶段相对 D 的 AUROC 变化幅度：中性 12.25、1.90、1.60；正式 5.98、3.73、3.83；通俗 5.20、10.40、10.88 个百分点。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="342" fill="#FFFFFF"/>
+<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">首次改写时，中性稿与通俗稿的变化幅度排序已反转</text>
+<text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">仅用 40 份直接初稿 D · 12 组 AUROC 变化幅度的中位数（百分点，升降都计入）</text>
+<line x1="31" y1="88" x2="1009" y2="88" stroke="#E5EAF3" stroke-width="1"/>
+<text x="348" y="120" fill="#19233B" font-size="18" font-weight="700" text-anchor="start">Style 1</text>
+<text x="568" y="120" fill="#19233B" font-size="18" font-weight="700" text-anchor="start">Style 2 首次稿</text>
+<text x="788" y="120" fill="#19233B" font-size="18" font-weight="700" text-anchor="start">Style 2 最终稿</text>
+<rect x="22" y="134" width="996" height="52" rx="8" fill="#F4F7FB"/>
+<text x="34" y="165" fill="#516681" font-size="18" font-weight="700" text-anchor="start">中性稿</text>
+<text x="348" y="157" fill="#516681" font-size="23" font-weight="700" text-anchor="start">12.25</text>
+<rect x="348" y="168" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="348" y="168" width="116.78" height="8" rx="4" fill="#516681"/>
+<text x="568" y="157" fill="#516681" font-size="23" font-weight="700" text-anchor="start">1.90</text>
+<rect x="568" y="168" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="568" y="168" width="18.11" height="8" rx="4" fill="#516681"/>
+<text x="788" y="157" fill="#516681" font-size="23" font-weight="700" text-anchor="start">1.60</text>
+<rect x="788" y="168" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="788" y="168" width="15.25" height="8" rx="4" fill="#516681"/>
+<line x1="32" y1="245" x2="1008" y2="245" stroke="#E5EAF3" stroke-width="1"/>
+<text x="34" y="224" fill="#19233B" font-size="18" font-weight="600" text-anchor="start">正式稿</text>
+<text x="348" y="216" fill="#62419A" font-size="23" font-weight="700" text-anchor="start">5.98</text>
+<rect x="348" y="227" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="348" y="227" width="56.96" height="8" rx="4" fill="#62419A"/>
+<text x="568" y="216" fill="#62419A" font-size="23" font-weight="700" text-anchor="start">3.73</text>
+<rect x="568" y="227" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="568" y="227" width="35.51" height="8" rx="4" fill="#62419A"/>
+<text x="788" y="216" fill="#62419A" font-size="23" font-weight="700" text-anchor="start">3.83</text>
+<rect x="788" y="227" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="788" y="227" width="36.47" height="8" rx="4" fill="#62419A"/>
+<rect x="22" y="252" width="996" height="52" rx="8" fill="#F4F7FB"/>
+<text x="34" y="283" fill="#007565" font-size="18" font-weight="700" text-anchor="start">通俗稿</text>
+<text x="348" y="275" fill="#007565" font-size="23" font-weight="700" text-anchor="start">5.20</text>
+<rect x="348" y="286" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="348" y="286" width="49.57" height="8" rx="4" fill="#007565"/>
+<text x="568" y="275" fill="#007565" font-size="23" font-weight="700" text-anchor="start">10.40</text>
+<rect x="568" y="286" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="568" y="286" width="99.15" height="8" rx="4" fill="#007565"/>
+<text x="788" y="275" fill="#007565" font-size="23" font-weight="700" text-anchor="start">10.88</text>
+<rect x="788" y="286" width="143" height="8" rx="4" fill="#EAF0F7"/>
+<rect x="788" y="286" width="103.67" height="8" rx="4" fill="#007565"/>
+<text x="29" y="319" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">横条同刻度（0–15 个百分点）；比较变化大小，不表示 AUROC 上升或下降。</text>
+</svg>

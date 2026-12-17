@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="470" viewBox="0 0 1040 470" role="img" aria-labelledby="title desc">
+<title id="title">以直接写作为共同基准</title><desc id="desc">固定同一批问题与种子，每次对照直接写作，分别改变生成模型、写作流程或追加改写。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="470" fill="#FFFFFF"/>
+<text x="137" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">共同基准</text>
+<text x="510" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">每次改变一项</text>
+<text x="874" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">与 D 比较</text>
+<rect x="24" y="206" width="226" height="76" rx="10" fill="#F2F5FA"/>
+<text x="137.0" y="239" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">D · 直接写作</text>
+<text x="137.0" y="266" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">同一批问题和种子</text>
+<path d="M250 244 H294 V102 H328" fill="none" stroke="#46546D" stroke-width="2"/><path d="M336 102 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="338" y="64" width="344" height="76" rx="10" fill="#EFEEFF"/>
+<text x="510.0" y="97" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">更换生成模型</text>
+<text x="510.0" y="124" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">Qwen 和 DeepSeek 分别直接写</text>
+<path d="M682 102 H708 V102 H724" fill="none" stroke="#46546D" stroke-width="2"/><path d="M732 102 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="734" y="64" width="280" height="76" rx="10" fill="#EFEEFF"/>
+<text x="874.0" y="97" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">两个模型的 D</text>
+<text x="874.0" y="124" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">比较直接写作结果</text>
+<path d="M250 244 H294 V244 H328" fill="none" stroke="#46546D" stroke-width="2"/><path d="M336 244 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="338" y="206" width="344" height="76" rx="10" fill="#F2F5FA"/>
+<text x="510.0" y="239" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">更换写作流程</text>
+<text x="510.0" y="266" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">R 检索、M 审阅修订、S 规划</text>
+<path d="M682 244 H708 V244 H724" fill="none" stroke="#46546D" stroke-width="2"/><path d="M732 244 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="734" y="206" width="280" height="76" rx="10" fill="#F2F5FA"/>
+<text x="874.0" y="239" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">R、M、S 各自对 D</text>
+<text x="874.0" y="266" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">固定生成模型</text>
+<path d="M250 244 H294 V386 H328" fill="none" stroke="#46546D" stroke-width="2"/><path d="M336 386 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="338" y="348" width="344" height="76" rx="10" fill="#DBF5EF"/>
+<text x="510.0" y="381" fill="#006457" font-size="20" font-weight="700" text-anchor="middle">在 D 后加入 Style</text>
+<text x="510.0" y="408" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">Qwen 从每份初稿独立改写三次</text>
+<path d="M682 386 H708 V386 H724" fill="none" stroke="#46546D" stroke-width="2"/><path d="M732 386 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="734" y="348" width="280" height="76" rx="10" fill="#DBF5EF"/>
+<text x="874.0" y="381" fill="#006457" font-size="20" font-weight="700" text-anchor="middle">中性、正式、通俗</text>
+<text x="874.0" y="408" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">分别与同一份原文比较</text>
+</svg>

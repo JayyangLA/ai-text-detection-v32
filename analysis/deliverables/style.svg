@@ -1,52 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="426" viewBox="0 0 1040 426" role="img" aria-labelledby="title desc">
-<title id="title">第二轮首次改写时，MAGE 的 AUROC 差值已由负转正</title><desc id="desc">两域正式稿减通俗稿的 AUROC 差值都在纠偏前由负转正。</desc>
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="446" viewBox="0 0 1040 446" role="img" aria-labelledby="title desc">
+<title id="title">第二轮首次改写时，MAGE 的 AUROC 差值已由负转正</title><desc id="desc">正式稿减通俗稿的 AUROC 差值在两域都于纠偏前由负转正。紫色圆点为正式稿更高，青绿色菱形为通俗稿更高。</desc>
 <style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
-<rect width="1040" height="426" fill="#FFFFFF"/>
+<rect width="1040" height="446" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">第二轮首次改写时，MAGE 的 AUROC 差值已由负转正</text>
-<text x="29" y="73" fill="#46546D" font-size="17" font-weight="400" text-anchor="start">正式稿 − 通俗稿   /   AUROC 百分点   /   每域 5 题，最多取前 128 个 token</text>
-<line x1="28" y1="89" x2="1012" y2="89" stroke="#E5EAF3" stroke-width="1"/>
-<text x="29" y="122" fill="#46546D" font-size="16" font-weight="600" text-anchor="start">差值（百分点）</text>
-<text x="29" y="197" fill="#403990" font-size="16" font-weight="700" text-anchor="start">正式稿更高</text>
-<text x="29" y="321" fill="#CF433E" font-size="16" font-weight="700" text-anchor="start">通俗稿更高</text>
-<text x="368" y="119" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">ASQA</text>
-<line x1="174" y1="351.0" x2="560" y2="351.0" stroke="#E5EAF3" stroke-width="1"/>
-<text x="160" y="357.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">−20</text>
-<line x1="174" y1="302.0" x2="560" y2="302.0" stroke="#E5EAF3" stroke-width="1"/>
-<text x="160" y="308.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">−10</text>
-<line x1="174" y1="253.0" x2="560" y2="253.0" stroke="#9BAAC3" stroke-width="1.5"/>
-<text x="160" y="259.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">0</text>
-<line x1="174" y1="204.0" x2="560" y2="204.0" stroke="#E5EAF3" stroke-width="1"/>
-<text x="160" y="210.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">10</text>
-<line x1="174" y1="155.0" x2="560" y2="155.0" stroke="#E5EAF3" stroke-width="1"/>
-<text x="160" y="161.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">20</text>
-<text x="230" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第一轮</text>
-<line x1="230" y1="323.32" x2="294.25" y2="253.0" stroke="#F46F43" stroke-width="3.5"/>
-<line x1="294.25" y1="253.0" x2="367" y2="173.37" stroke="#80A6E2" stroke-width="3.5"/>
-<text x="367" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第二轮首次稿</text>
-<line x1="367" y1="173.37" x2="504" y2="183.73" stroke="#80A6E2" stroke-width="3.5"/>
-<text x="504" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第二轮最终稿</text>
-<path d="M230 316.32l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
-<text x="230" y="352.32" fill="#CF433E" font-size="20" font-weight="700" text-anchor="middle">−14.35</text>
-<circle cx="367" cy="173.37" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
-<text x="367" y="158.37" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+16.25</text>
-<circle cx="504" cy="183.73" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
-<text x="504" y="168.73" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+14.14</text>
-<text x="806" y="119" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">LFRQA</text>
-<line x1="612" y1="351.0" x2="998" y2="351.0" stroke="#E5EAF3" stroke-width="1"/>
-<line x1="612" y1="302.0" x2="998" y2="302.0" stroke="#E5EAF3" stroke-width="1"/>
-<line x1="612" y1="253.0" x2="998" y2="253.0" stroke="#9BAAC3" stroke-width="1.5"/>
-<line x1="612" y1="204.0" x2="998" y2="204.0" stroke="#E5EAF3" stroke-width="1"/>
-<line x1="612" y1="155.0" x2="998" y2="155.0" stroke="#E5EAF3" stroke-width="1"/>
-<text x="668" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第一轮</text>
-<line x1="668" y1="331.71" x2="740.39" y2="253.0" stroke="#F46F43" stroke-width="3.5"/>
-<line x1="740.39" y1="253.0" x2="805" y2="182.75" stroke="#80A6E2" stroke-width="3.5"/>
-<text x="805" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第二轮首次稿</text>
-<line x1="805" y1="182.75" x2="942" y2="178.15" stroke="#80A6E2" stroke-width="3.5"/>
-<text x="942" y="401" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">第二轮最终稿</text>
-<path d="M668 324.71l7 7 -7 7 -7 -7Z" fill="#FBDD85" stroke="#CF433E" stroke-width="2"/>
-<text x="668" y="360.71" fill="#CF433E" font-size="20" font-weight="700" text-anchor="middle">−16.06</text>
-<circle cx="805" cy="182.75" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
-<text x="805" y="167.75" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+14.34</text>
-<circle cx="942" cy="178.15" r="7" fill="#403990" stroke="white" stroke-width="1.5"/>
-<text x="942" y="163.15" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">+15.28</text>
+<text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">每域 5 题 · 正式稿 − 通俗稿（AUROC 百分点） · 检测器最多读取前 128 个 token</text>
+<line x1="31" y1="88" x2="1009" y2="88" stroke="#E5EAF3" stroke-width="1"/>
+<circle cx="39" cy="111" r="6.5" fill="#62419A" stroke="white" stroke-width="1.3"/>
+<text x="52" y="117" fill="#62419A" font-size="16" font-weight="700" text-anchor="start">正式稿更高</text>
+<path d="M182 104.5l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" fill="#007565" stroke="white" stroke-width="1.3"/>
+<text x="195" y="117" fill="#007565" font-size="16" font-weight="700" text-anchor="start">通俗稿更高</text>
+<text x="1010" y="117" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">两域共用同一刻度；点为估计值</text>
+<line x1="550" y1="138" x2="550" y2="400" stroke="#E5EAF3" stroke-width="1"/>
+<rect x="69" y="138" width="443" height="265" rx="8" fill="#F4F7FB"/>
+<text x="288" y="153" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">ASQA</text>
+<line x1="78" y1="354.0" x2="503" y2="354.0" stroke="#E5EAF3" stroke-width="1"/>
+<text x="61" y="360.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">−20</text>
+<line x1="78" y1="308.5" x2="503" y2="308.5" stroke="#E5EAF3" stroke-width="1"/>
+<text x="61" y="314.5" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">−10</text>
+<line x1="78" y1="263.0" x2="503" y2="263.0" stroke="#9BAAC3" stroke-width="1.5"/>
+<text x="61" y="269.0" fill="#46546D" font-size="16" font-weight="700" text-anchor="end">0</text>
+<line x1="78" y1="217.5" x2="503" y2="217.5" stroke="#E5EAF3" stroke-width="1"/>
+<text x="61" y="223.5" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">10</text>
+<line x1="78" y1="172.0" x2="503" y2="172.0" stroke="#E5EAF3" stroke-width="1"/>
+<text x="61" y="178.0" fill="#46546D" font-size="16" font-weight="400" text-anchor="end">20</text>
+<text x="140" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 1</text>
+<line x1="140" y1="328.29" x2="210.81" y2="263.0" stroke="#007565" stroke-width="3"/>
+<line x1="210.81" y1="263.0" x2="291" y2="189.06" stroke="#62419A" stroke-width="3"/>
+<text x="291" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 2 首次稿</text>
+<line x1="291" y1="189.06" x2="442" y2="198.67" stroke="#62419A" stroke-width="3"/>
+<text x="442" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 2 最终稿</text>
+<path d="M140 321.79l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" fill="#007565" stroke="white" stroke-width="1.3"/>
+<text x="140" y="313.29" fill="#007565" font-size="20" font-weight="700" text-anchor="middle">−14.35</text>
+<circle cx="291" cy="189.06" r="6.5" fill="#62419A" stroke="white" stroke-width="1.3"/>
+<text x="291" y="174.06" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">+16.25</text>
+<circle cx="442" cy="198.67" r="6.5" fill="#62419A" stroke="white" stroke-width="1.3"/>
+<text x="442" y="183.67" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">+14.14</text>
+<rect x="562" y="138" width="443" height="265" rx="8" fill="#F4F7FB"/>
+<text x="781" y="153" fill="#19233B" font-size="19" font-weight="700" text-anchor="middle">LFRQA</text>
+<line x1="571" y1="354.0" x2="996" y2="354.0" stroke="#E5EAF3" stroke-width="1"/>
+<line x1="571" y1="308.5" x2="996" y2="308.5" stroke="#E5EAF3" stroke-width="1"/>
+<line x1="571" y1="263.0" x2="996" y2="263.0" stroke="#9BAAC3" stroke-width="1.5"/>
+<line x1="571" y1="217.5" x2="996" y2="217.5" stroke="#E5EAF3" stroke-width="1"/>
+<line x1="571" y1="172.0" x2="996" y2="172.0" stroke="#E5EAF3" stroke-width="1"/>
+<text x="633" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 1</text>
+<line x1="633" y1="336.08" x2="712.78" y2="263.0" stroke="#007565" stroke-width="3"/>
+<line x1="712.78" y1="263.0" x2="784" y2="197.76" stroke="#62419A" stroke-width="3"/>
+<text x="784" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 2 首次稿</text>
+<line x1="784" y1="197.76" x2="935" y2="193.5" stroke="#62419A" stroke-width="3"/>
+<text x="935" y="387" fill="#19233B" font-size="17" font-weight="600" text-anchor="middle">Style 2 最终稿</text>
+<path d="M633 329.58l6.5 6.5 -6.5 6.5 -6.5 -6.5Z" fill="#007565" stroke="white" stroke-width="1.3"/>
+<text x="633" y="321.08" fill="#007565" font-size="20" font-weight="700" text-anchor="middle">−16.06</text>
+<circle cx="784" cy="197.76" r="6.5" fill="#62419A" stroke="white" stroke-width="1.3"/>
+<text x="784" y="182.76" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">+14.34</text>
+<circle cx="935" cy="193.5" r="6.5" fill="#62419A" stroke="white" stroke-width="1.3"/>
+<text x="935" y="178.5" fill="#62419A" font-size="20" font-weight="700" text-anchor="middle">+15.28</text>
+<text x="29" y="431" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">正值表示正式稿 AUROC 更高；这里比较两种写法，不是各自相对直接初稿 D 的变化。</text>
 </svg>
