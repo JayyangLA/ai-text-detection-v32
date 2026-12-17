@@ -42,7 +42,7 @@ class Figure:
             f'viewBox="0 0 1040 {h}" role="img" aria-labelledby="title desc">',
             f'<title id="title">{title}</title><desc id="desc">{desc}</desc>',
             '<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;'
-            'font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>',
+            'font-variant-numeric:tabular-nums}</style>',
             f'<rect width="1040" height="{h}" fill="{BG}"/>',
         ]
         if self.show_title:

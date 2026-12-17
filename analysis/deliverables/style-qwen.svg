@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="342" viewBox="0 0 1040 342" role="img" aria-labelledby="title desc">
 <title id="title">固定 Qwen 执笔，初稿不同，变化最大的一步也不同</title><desc id="desc">Qwen 初稿中通俗改写的变化最大；DeepSeek 初稿中，清空建议后修订的变化最大。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="342" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">固定 Qwen 执笔，初稿不同，变化最大的一步也不同</text>
 <text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">仅用 40 份 D · Style 使用第二轮最终稿 · 相对各自 D 的 AUROC 变化幅度（百分点）</text>

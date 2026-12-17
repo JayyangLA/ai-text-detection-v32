@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="521" viewBox="0 0 1040 521" role="img" aria-labelledby="title desc">
 <title id="title">12 组中有 11 组：更换修订模型的 AUROC 变化更大</title><desc id="desc">每域后 35 题。比较 Qwen 减 DeepSeek 的 AUROC 差值。修订差用蓝色圆点，来源差用橙色菱形。仅 ASQA 的 RADAR 来源差绝对值更大。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="521" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">12 组中有 11 组：更换修订模型的 AUROC 变化更大</text>
 <text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">每域后 35 题 · Qwen − DeepSeek · AUROC 百分点 · 两个数据集共用同一刻度</text>

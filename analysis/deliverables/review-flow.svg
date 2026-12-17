@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="506" viewBox="0 0 1040 506" role="img" aria-labelledby="title desc">
 <title id="title">审阅建议从哪里来</title><desc id="desc">v3 生成初稿和审阅记录，v32 从记录中取出有效意见，比较保留和清空意见后的终稿。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="506" fill="#FFFFFF"/>
 <text x="520" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v3 生成初稿和审阅记录</text>
 <rect x="24" y="67" width="272" height="76" rx="10" fill="#F2F5FA"/>

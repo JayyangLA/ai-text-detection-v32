@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="342" viewBox="0 0 1040 342" role="img" aria-labelledby="title desc">
 <title id="title">首次改写时，中性稿与通俗稿的变化幅度排序已反转</title><desc id="desc">三阶段相对 D 的 AUROC 变化幅度：中性 12.25、1.90、1.60；正式 5.98、3.73、3.83；通俗 5.20、10.40、10.88 个百分点。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="342" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">首次改写时，中性稿与通俗稿的变化幅度排序已反转</text>
 <text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">仅用 40 份直接初稿 D · 12 组 AUROC 变化幅度的中位数（百分点，升降都计入）</text>

@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="256" viewBox="0 0 1040 256" role="img" aria-labelledby="title desc">
 <title id="title">从 v3 的发现到 v32 的三项实验</title><desc id="desc">多模型协作包括交叉修订和空反馈对照。Style 比较三种写法，并控制篇幅和内容。两条路线共用六个检测器。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="256" fill="#FFFFFF"/>
 <rect x="16" y="70" width="172" height="116" rx="10" fill="#F2F5FA"/>
 <text x="102" y="102" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v3 的发现</text>

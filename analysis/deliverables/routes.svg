@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="480" viewBox="0 0 1040 480" role="img" aria-labelledby="title desc">
 <title id="title">交叉修订</title><desc id="desc">同一道题、同一个种子。两个模型各写一份初稿并自行审阅，每份分别交给两个模型修订。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="480" fill="#FFFFFF"/>
 <text x="127" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">同一道题</text>
 <text x="393" y="40" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">谁写初稿、提意见？</text>

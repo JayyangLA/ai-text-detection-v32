@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="302" viewBox="0 0 1040 302" role="img" aria-labelledby="title desc">
 <title id="title">同一份原文，三次独立改写</title><desc id="desc">Qwen 从同一份 v3 答案分别生成中性稿、正式稿和通俗稿。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="302" fill="#FFFFFF"/>
 <rect x="24" y="113" width="224" height="76" rx="10" fill="#F2F5FA"/>
 <text x="136.0" y="146" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">一份 v3 原文</text>

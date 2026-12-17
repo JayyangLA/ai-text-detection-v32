@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="517" viewBox="0 0 1040 517" role="img" aria-labelledby="title desc">
 <title id="title">与直接写作相比，哪项改动的检测变化最大？</title><desc id="desc">每个数据集前五题。各列为 AUROC 变化幅度的中位数，三列共用同一刻度。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="517" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">与直接写作相比，哪项改动的检测变化最大？</text>
 <text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">AUROC 变化幅度的中位数（百分点） · 每域 5 题，6 个检测器</text>

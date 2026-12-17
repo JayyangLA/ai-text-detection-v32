@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="446" viewBox="0 0 1040 446" role="img" aria-labelledby="title desc">
 <title id="title">第二轮首次改写时，MAGE 的 AUROC 差值已由负转正</title><desc id="desc">正式稿减通俗稿的 AUROC 差值在两域都于纠偏前由负转正。紫色圆点为正式稿更高，青绿色菱形为通俗稿更高。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="446" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">第二轮首次改写时，MAGE 的 AUROC 差值已由负转正</text>
 <text x="29" y="71" fill="#46546D" font-size="16" font-weight="400" text-anchor="start">每域 5 题 · 正式稿 − 通俗稿（AUROC 百分点） · 检测器最多读取前 128 个 token</text>

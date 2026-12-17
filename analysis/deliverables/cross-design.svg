@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1040" height="359" viewBox="0 0 1040 359" role="img" aria-labelledby="title desc">
 <title id="title">同一行换修订模型，同一列换初稿和审阅来源</title><desc id="desc">ASQA 后 35 题，Desklib。两行的差值平均衡量修订模型的影响，两列的差值平均衡量来源的影响。</desc>
-<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums}</style>
 <rect width="1040" height="359" fill="#FFFFFF"/>
 <text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">同一行换修订模型，同一列换初稿和审阅来源</text>
 <text x="1010" y="40" fill="#46546D" font-size="17" font-weight="400" text-anchor="end">ASQA 后 35 题   /   Desklib</text>
