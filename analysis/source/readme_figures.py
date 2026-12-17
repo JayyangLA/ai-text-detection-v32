@@ -1,6 +1,7 @@
 """Build the README figures from local estimates. Run with --check for a read-only audit."""
 
 import csv
+import json
 from decimal import Decimal, ROUND_HALF_UP
 from html import escape
 from pathlib import Path
@@ -153,6 +154,86 @@ def style():
     figure.save('style.svg')
 
 
+class Flow(Figure):
+    def box(self, x, y, w, title, detail, tone=0):
+        bg, fg = [('#F2F5FA', INK), ('#EFEEFF', INDIGO), ('#FFF2E7', '#9B4219')][tone]
+        self.items.append(f'<rect x="{x}" y="{y-38}" width="{w}" height="76" rx="10" fill="{bg}"/>')
+        self.text(x+w/2, y-5, title, 20, fg, 700, 'middle')
+        self.text(x+w/2, y+22, detail, 17, MUTED, 400, 'middle')
+
+    def arrow(self, x, y, end, dest=None):
+        dest = y if dest is None else dest
+        self.items.append(f'<path d="M{x} {y} H{(x+end)//2} V{dest} H{end-10}" '
+                          f'fill="none" stroke="{MUTED}" stroke-width="2"/>'
+                          f'<path d="M{end-2} {dest} l-10 -6 v12 Z" fill="{MUTED}"/>')
+
+
+def flows():
+    f = Flow(262, '两项实验分别从 v3 取材', '交叉修订用初稿和审阅记录。Style 直接改写 v3 的初稿和历史修订稿。')
+    f.box(28, 155, 184, 'v3 答案与记录', 'ASQA 与 LFRQA')
+    for y, i, label, sample, task, change, output, count in [
+        (105, 1, '初稿 D 和审阅记录', '每个数据集 40 题', '交叉修订', '换修订模型', '比较两份终稿', '另做空反馈对照'),
+        (205, 2, '初稿 D、历史修订稿 M', '每个数据集前 5 题', 'Style 改写', '固定 Qwen，换写法', '比较三种写法', '中性、正式、通俗')]:
+        f.arrow(212, 155, 270, y)
+        f.box(270, y, 246, label, sample)
+        f.arrow(516, y, 562)
+        f.box(562, y, 210, task, change, i)
+        f.arrow(772, y, 818)
+        f.box(818, y, 194, output, count, i)
+    f.save('routes.svg')
+
+    path = ROOT / '../experiments/cross/rest35/results/metrics.json'
+    cells = json.loads(path.read_text(encoding='utf8'))['detectors']['desklib']['domains']['ASQA']['cells']
+    a, b, c, d = [100*cells[k]['auroc']['estimate'] for k in ('Q>Q','Q>DS','DS>Q','DS>DS')]
+    f = Flow(359, '同一行换修订模型，同一列换初稿和审阅来源',
+             'ASQA 后 35 题，Desklib。两行的差值平均衡量修订模型的影响，两列的差值平均衡量来源的影响。')
+    f.text(1010, 40, 'ASQA 后 35 题   /   Desklib', 17, MUTED, 400, 'end')
+    for x, label in [(134, '初稿和审阅来源'), (395, 'Qwen 修订'), (628, 'DeepSeek 修订'), (888, '横向比较')]:
+        f.text(x, 85, label, 18, INK, 700, 'middle')
+    for y, name, u, v in [(139, 'Qwen', a, b), (233, 'DeepSeek', c, d)]:
+        f.box(28, y, 212, name, '同一份初稿和意见')
+        f.arrow(240, y, 292)
+        f.box(292, y, 206, f'{u:.2f}%', 'AUROC', 1)
+        f.text(512, y+7, '−', 23, INDIGO, 700, 'middle')
+        f.box(525, y, 206, f'{v:.2f}%', 'AUROC', 1)
+        f.arrow(731, y, 764)
+        f.box(764, y, 248, signed(u-v)+' 个百分点', '换修订模型', 1)
+    f.text(134, 318, '纵向比较 · 换来源', 18, '#9B4219', 700, 'middle')
+    for x, val in [(395, a-c), (628, b-d)]:
+        f.text(x, 318, signed(val)+' 个百分点', 19, '#9B4219', 700, 'middle')
+    f.text(888, 318, '差值按未舍入数据计算', 16, MUTED, 400, 'middle')
+    f.save('cross-design.svg')
+
+    f = Flow(262, '空反馈对照只需新生成 246 份终稿', '197 份原本无建议的初稿复用终稿，123 份清空建议后重新修订。')
+    f.box(28, 155, 190, '320 份初稿', '原来有内容建议吗？')
+    for y, i, n, action, label, result in [
+        (105, 1, '有建议 · 123 份', '清空建议', '两个模型分别重写', '新生成 246 份'),
+        (205, 0, '无建议 · 197 份', '输入完全相同', '沿用交叉修订结果', '复用 394 份')]:
+        f.arrow(218, 155, 278, y)
+        f.box(278, y, 204, n, action, i)
+        f.arrow(482, y, 530)
+        f.box(530, y, 222, result, label, i)
+        f.arrow(752, y, 810, 155)
+    f.box(810, 155, 202, '640 份终稿', '每个修订模型 320 份')
+    f.save('feedback-flow.svg')
+
+    f = Flow(346, '两轮都从原文改写，第二轮多了一次检查和纠偏', '每轮由 Qwen 独立写三种版本。第二轮沿用 151 份首次稿，另外 89 份各改一次。')
+    f.box(28, 178, 196, '80 个原文任务', '每份由 Qwen 写三稿')
+    f.arrow(224, 178, 282, 103)
+    f.arrow(224, 178, 282, 238)
+    f.box(282, 103, 210, '第一轮 · 基础提示', '中性、正式、通俗')
+    f.box(282, 238, 210, '第二轮 · 收紧规则', '检查 240 份首次稿', 2)
+    f.arrow(492, 103, 820)
+    f.box(820, 103, 192, '第一轮 240 份', '直接保留')
+    for y, n, action in [(191, '151 份未触发', '沿用首次稿'), (285, '89 份触发检查', '再改一次')]:
+        f.arrow(492, 238, 558, y)
+        f.box(558, y, 196, n, action, 2)
+        f.arrow(754, y, 820, 238)
+    f.box(820, 238, 192, '第二轮 240 份', '全部保留', 2)
+    f.save('style-flow.svg')
+
+
 if __name__ == '__main__':
+    flows()
     cross()
     style()

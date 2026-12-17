@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="262" viewBox="0 0 1040 262" role="img" aria-labelledby="title desc">
+<title id="title">空反馈对照只需新生成 246 份终稿</title><desc id="desc">197 份原本无建议的初稿复用终稿，123 份清空建议后重新修订。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="262" fill="#FFFFFF"/>
+<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">空反馈对照只需新生成 246 份终稿</text>
+<rect x="28" y="117" width="190" height="76" rx="10" fill="#F2F5FA"/>
+<text x="123.0" y="150" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">320 份初稿</text>
+<text x="123.0" y="177" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">原来有内容建议吗？</text>
+<path d="M218 155 H248 V105 H268" fill="none" stroke="#46546D" stroke-width="2"/><path d="M276 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="278" y="67" width="204" height="76" rx="10" fill="#EFEEFF"/>
+<text x="380.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">有建议 · 123 份</text>
+<text x="380.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">清空建议</text>
+<path d="M482 105 H506 V105 H520" fill="none" stroke="#46546D" stroke-width="2"/><path d="M528 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="530" y="67" width="222" height="76" rx="10" fill="#EFEEFF"/>
+<text x="641.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">新生成 246 份</text>
+<text x="641.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">两个模型分别重写</text>
+<path d="M752 105 H781 V155 H800" fill="none" stroke="#46546D" stroke-width="2"/><path d="M808 155 l-10 -6 v12 Z" fill="#46546D"/>
+<path d="M218 155 H248 V205 H268" fill="none" stroke="#46546D" stroke-width="2"/><path d="M276 205 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="278" y="167" width="204" height="76" rx="10" fill="#F2F5FA"/>
+<text x="380.0" y="200" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">无建议 · 197 份</text>
+<text x="380.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">输入完全相同</text>
+<path d="M482 205 H506 V205 H520" fill="none" stroke="#46546D" stroke-width="2"/><path d="M528 205 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="530" y="167" width="222" height="76" rx="10" fill="#F2F5FA"/>
+<text x="641.0" y="200" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">复用 394 份</text>
+<text x="641.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">沿用交叉修订结果</text>
+<path d="M752 205 H781 V155 H800" fill="none" stroke="#46546D" stroke-width="2"/><path d="M808 155 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="810" y="117" width="202" height="76" rx="10" fill="#F2F5FA"/>
+<text x="911.0" y="150" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">640 份终稿</text>
+<text x="911.0" y="177" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每个修订模型 320 份</text>
+</svg>

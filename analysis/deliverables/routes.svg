@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1040" height="262" viewBox="0 0 1040 262" role="img" aria-labelledby="title desc">
+<title id="title">两项实验分别从 v3 取材</title><desc id="desc">交叉修订用初稿和审阅记录。Style 直接改写 v3 的初稿和历史修订稿。</desc>
+<style>text{font-family:Arial,"Microsoft YaHei","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:white;stroke-width:3px;stroke-linejoin:round}</style>
+<rect width="1040" height="262" fill="#FFFFFF"/>
+<text x="29" y="41" fill="#19233B" font-size="24" font-weight="700" text-anchor="start">两项实验分别从 v3 取材</text>
+<rect x="28" y="117" width="184" height="76" rx="10" fill="#F2F5FA"/>
+<text x="120.0" y="150" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">v3 答案与记录</text>
+<text x="120.0" y="177" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">ASQA 与 LFRQA</text>
+<path d="M212 155 H241 V105 H260" fill="none" stroke="#46546D" stroke-width="2"/><path d="M268 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="270" y="67" width="246" height="76" rx="10" fill="#F2F5FA"/>
+<text x="393.0" y="100" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">初稿 D 和审阅记录</text>
+<text x="393.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每个数据集 40 题</text>
+<path d="M516 105 H539 V105 H552" fill="none" stroke="#46546D" stroke-width="2"/><path d="M560 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="562" y="67" width="210" height="76" rx="10" fill="#EFEEFF"/>
+<text x="667.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">交叉修订</text>
+<text x="667.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">换修订模型</text>
+<path d="M772 105 H795 V105 H808" fill="none" stroke="#46546D" stroke-width="2"/><path d="M816 105 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="818" y="67" width="194" height="76" rx="10" fill="#EFEEFF"/>
+<text x="915.0" y="100" fill="#403990" font-size="20" font-weight="700" text-anchor="middle">比较两份终稿</text>
+<text x="915.0" y="127" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">另做空反馈对照</text>
+<path d="M212 155 H241 V205 H260" fill="none" stroke="#46546D" stroke-width="2"/><path d="M268 205 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="270" y="167" width="246" height="76" rx="10" fill="#F2F5FA"/>
+<text x="393.0" y="200" fill="#19233B" font-size="20" font-weight="700" text-anchor="middle">初稿 D、历史修订稿 M</text>
+<text x="393.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">每个数据集前 5 题</text>
+<path d="M516 205 H539 V205 H552" fill="none" stroke="#46546D" stroke-width="2"/><path d="M560 205 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="562" y="167" width="210" height="76" rx="10" fill="#FFF2E7"/>
+<text x="667.0" y="200" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">Style 改写</text>
+<text x="667.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">固定 Qwen，换写法</text>
+<path d="M772 205 H795 V205 H808" fill="none" stroke="#46546D" stroke-width="2"/><path d="M816 205 l-10 -6 v12 Z" fill="#46546D"/>
+<rect x="818" y="167" width="194" height="76" rx="10" fill="#FFF2E7"/>
+<text x="915.0" y="200" fill="#9B4219" font-size="20" font-weight="700" text-anchor="middle">比较三种写法</text>
+<text x="915.0" y="227" fill="#46546D" font-size="17" font-weight="400" text-anchor="middle">中性、正式、通俗</text>
+</svg>
