@@ -2,7 +2,7 @@
 
 ## v32 的两条研究路线
 
-在 [v3 基线](analysis/baseline/deliverables/REPORT.html)中，从 Qwen3.6 Plus 换成 DeepSeek V4 Flash 后，48 组比较里有 47 组的 AUROC 下降。这 48 组覆盖 2 个数据集、4 种写作流程和 6 个检测器。
+在 [v3](analysis/baseline/deliverables/REPORT.html)中，从 Qwen3.6 Plus 换成 DeepSeek V4 Flash 后，48 组比较里有 47 组的 AUROC 下降。这 48 组覆盖 2 个数据集、4 种写作流程和 6 个检测器。
 
 我们用 ASQA 和 LFRQA 两个数据集、六个检测器做了 12 组比较。**AUROC 越高，代表检测器区分模型答案和人类答案的能力越强。** 下文的差值都用百分点表示。
 
