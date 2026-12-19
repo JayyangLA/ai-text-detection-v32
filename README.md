@@ -185,7 +185,7 @@ AUROC 衡量排序，实际检出数还取决于阈值。LFRQA 后 35 题中，�
 
 **只看 Qwen 写、Qwen 改的初稿，通俗改写比两种修订带来的变化都大。换成 DeepSeek 初稿，排序相反。** 图中使用 v32 同一批前 5 题的 Qwen 修订稿，首页的 M 则使用 v3 由原模型自行修订的历史稿。两种来源等权时先在每组内平均，再取中位数。
 
-这些结果描述了接入整步改写后的变化。两轮同时调整了措辞、篇幅和编辑幅度，独立问题也只有 10 道。[查看逐组结果、方向和删题复查](analysis/deliverables/STYLE_COMPARISON_ZH.md)
+这些结果描述了接入整步改写后的变化。[查看逐组结果、方向和删题复查](analysis/deliverables/STYLE_COMPARISON_ZH.md)
 
 <details><summary>补充分析 · 正式稿与通俗稿的检测差异</summary>
 
