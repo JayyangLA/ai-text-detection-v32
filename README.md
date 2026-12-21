@@ -232,4 +232,4 @@ python -I -B -X utf8 analysis/source/style_comparison.py --check
 
 ## v3 Archive
 
-- [v3 experiment archive](archive/README.md)
+- [v3 experiment archive](V3_ARCHIVE_ZH.md)
