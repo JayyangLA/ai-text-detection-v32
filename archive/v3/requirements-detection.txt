@@ -1,0 +1,9 @@
+# AI Text Detection v3 reference environment for running detectors.
+# Preparation scripts do not install these dependencies.
+torch==2.4.1
+transformers==4.44.2
+numpy==1.26.4
+safetensors==0.8.0
+Markdown==3.7
+beautifulsoup4==4.12.3
+nltk==3.9.1

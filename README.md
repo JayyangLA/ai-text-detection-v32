@@ -229,3 +229,7 @@ python -I -B -X utf8 analysis/source/style_comparison.py --check
 ~~~
 
 [环境与完整验证步骤](RUNBOOK_ZH.md)　·　[数据、源码和报告位置](WORKSPACE_PATHS.md)
+
+## v3 Archive
+
+- [v3 experiment archive](archive/README.md)

@@ -1,0 +1,13 @@
+{
+  "experiment_id": "v3",
+  "zip": "deliverables/AI_Text_Detection_v3_Code_and_Inputs.zip",
+  "bytes": 457491,
+  "sha256": "9104e29724f7c78cc030dbc1ab1eacab661372823acf16291000200d2a8db2c9",
+  "payload_files": 40,
+  "zip_integrity": true,
+  "all_payload_hashes_match": true,
+  "source_commit": "ef18bdd3d7ca5e5dcc2b64d6c6c0883e3f96f2db",
+  "model_weights_included": false,
+  "actual_api_calls": 0,
+  "actual_detector_inference": 0
+}
