@@ -1,6 +1,7 @@
 # v3 实验归档
 
 - [原 v3 README](archive%20v3/README.md) · [实现归档](archive%20v3/V3_IMPLEMENTATION_ARCHIVE_ZH.md)
+- [生成器切换 AUROC 图](archive%20v3/deliverables/figures/generator-switch-auroc.svg) · [单组件 AUROC 图](archive%20v3/deliverables/figures/single-module-auroc.svg) · [完整对照结果（JSON）](archive%20v3/formal/module_transfer_40/results/factor_effects.json)
 
 归档来源：JayyangLA/ai-text-detection-v3，原 main 的最终快照 c2b73faa15af6d555c63a3c3bf38c5f0ca2d2c6f。
 
